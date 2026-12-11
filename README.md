@@ -691,6 +691,26 @@ or
 > **Note:** You might need to clear config cache using `php artisan cache:clear` command after you publish or restore
 > the components.
 
+## Local development
+
+Everything needed to work on the package runs in Docker. Start the containers with:
+
+    docker compose up -d
+
+Include the browser used by browser tests with:
+
+    docker compose --profile browser up -d
+
+Open a shell in the PHP container with:
+
+    docker compose exec php sh
+
+Stop the containers with:
+
+    docker compose --profile browser down
+
+To use other ports, or a user ID other than `1000`, copy `.env.example` to `.env` and change the values there.
+
 ## License
 
 The MIT License (MIT). Please see [License File](LICENSE) for more information.

@@ -3,3 +3,7 @@
 /vendor/
 .phpunit.result.cache
 composer.lock
+/.env
+/docker-compose.override.yml
+/.ai/
+/CLAUDE.md
