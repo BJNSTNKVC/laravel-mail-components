@@ -36,9 +36,9 @@ class RestoresComponents extends Command
     {
         $arguments = collect($this->argument('component'))->map(function (string $data) {
             return Str::slug(Str::snake($data));
-        });
+        })->all();
 
-        $components = $arguments->isNotEmpty()
+        $components = $arguments !== []
             ? Arr::only(config('mail_components.components'), $arguments)
             : Arr::only(config('mail_components.components'), $this->getPublishedComponents($publisher));
 
@@ -63,7 +63,7 @@ class RestoresComponents extends Command
      */
     private function getPublishedComponents(Publisher $publisher): array
     {
-        $published_components = scandir($publisher->publishedPath);
+        $published_components = scandir($publisher->classPath);
 
         return collect($published_components)
             ->splice(2)

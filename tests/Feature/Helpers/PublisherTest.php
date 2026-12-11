@@ -15,6 +15,16 @@ use PHPUnit\Framework\Attributes\Test;
 class PublisherTest extends TestCase
 {
     #[Test]
+    public function it_publishes_into_the_application_directories(): void
+    {
+        $publisher = new Publisher;
+
+        $this->assertSame(config_path('mail_components.php'), $publisher->configPath);
+        $this->assertSame(app_path('View/Components/Form/Button.php'), $publisher->publishClass('Button'));
+        $this->assertSame(resource_path('views/components/mail/button.blade.php'), $publisher->publishView('button'));
+    }
+
+    #[Test]
     #[DataProvider('configs')]
     public function it_points_the_config_to_the_published_class(string $config, string $expected): void
     {
