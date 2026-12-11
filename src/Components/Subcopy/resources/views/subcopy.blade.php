@@ -2,7 +2,7 @@
 
 <table
     {{ $attributes->merge([
-        'class' => 'subcopy',
+        'class' => trim("subcopy $dark"),
         'style' => "width: 100%; table-layout: fixed; background-color: $background; font-size: 12px;",
     ]) }}
     role="presentation"

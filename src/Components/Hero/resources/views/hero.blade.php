@@ -3,7 +3,7 @@
 @php($image = Str::contains($background, [':', '//']))
 
 <table
-    class="hero"
+    @class(['hero', 'hero--image' => $image, $dark => $dark])
     role="presentation"
     width="100%"
     height="{{ $height }}"

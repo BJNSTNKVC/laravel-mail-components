@@ -51,6 +51,16 @@ class Button extends Component
     public string $border;
 
     /**
+     * Classes for the background and border in dark mode.
+     */
+    public string $dark = '';
+
+    /**
+     * Class for the text in dark mode.
+     */
+    public string $darkText = '';
+
+    /**
      * Corner radius in pixels.
      */
     public int $radius;
@@ -72,16 +82,26 @@ class Button extends Component
 
         $this->color = $color;
 
-        [$this->background, $this->text] = $this->colors(Str::chopEnd($color, '-t'));
+        $name = Str::chopEnd($color, '-t');
+        $outlined = Str::endsWith($color, '-t');
 
-        $this->border = $this->background;
+        [$background, $label] = $this->colors($name);
 
-        if (Str::endsWith($color, '-t')) {
-            [$this->background, $this->text] = [Theme::color('surface'), $this->background];
+        $this->background = Theme::color($outlined ? 'surface' : $background);
+        $this->border = Theme::color($background);
+        $this->text = Theme::color($textColor ?: ($outlined ? $background : $label));
+
+        if (Theme::dark('text', "buttons.$name.background") !== '') {
+            [$background, $label] = ["buttons.$name.background", "buttons.$name.text"];
         }
 
-        if ($textColor) {
-            $this->text = Theme::color($textColor);
+        // A button without a dark version keeps all of its colors, so its text stays readable.
+        if ($border = Theme::dark('border', $background)) {
+            $this->dark = Theme::dark('bg', $outlined ? 'surface' : $background).' '.$border;
+            $this->darkText = Theme::dark('text', $textColor)
+                ?: Theme::dark('text', $outlined ? $background : $label)
+                ?: Theme::dark('text', $background.'_text')
+                ?: Theme::dark('text', 'text');
         }
 
         /** @var int|string $corners */
@@ -91,7 +111,7 @@ class Button extends Component
     }
 
     /**
-     * Background and text color behind a color name.
+     * Background and text color of a button color.
      *
      * @return array{string, string}
      */
@@ -101,8 +121,8 @@ class Button extends Component
         $named = config('mail_components.theme.buttons.'.$color) ?: [];
 
         return [
-            Theme::color($named['background'] ?? (Str::contains($color, ['#', '(']) ? $color : 'primary')),
-            Theme::color($named['text'] ?? 'primary_text'),
+            $named['background'] ?? (Str::contains($color, ['#', '(']) ? $color : 'primary'),
+            $named['text'] ?? 'primary_text',
         ];
     }
 

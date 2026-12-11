@@ -22,6 +22,36 @@ class ThemedComponentsTest extends TestCase
     }
 
     #[Test]
+    #[DataProvider('backgrounds')]
+    public function it_turns_a_theme_background_dark(string $blade): void
+    {
+        $this->blade($blade)->assertSee('dark-bg-surface', false);
+    }
+
+    #[Test]
+    #[DataProvider('backgrounds')]
+    public function it_keeps_a_background_of_its_own_in_dark_mode(string $blade): void
+    {
+        $html = (string) $this->blade(str_replace('surface', '#fef3c7', $blade));
+
+        $this->assertMatchesRegularExpression('/class="[^"]*dark-keep/', $html);
+        $this->assertDoesNotMatchRegularExpression('/class="[^"]*dark-bg-fef3c7/', $html);
+    }
+
+    #[Test]
+    #[DataProvider('backgrounds')]
+    public function it_leaves_dark_mode_out_when_turned_off(string $blade): void
+    {
+        config(['mail_components.dark_mode' => false]);
+
+        $this->blade($blade)
+            ->assertDontSee('dark-', false)
+            ->assertDontSee('color-scheme', false)
+            ->assertDontSee('data-ogs', false)
+            ->assertDontSee('class=""', false);
+    }
+
+    #[Test]
     public function it_leaves_none_of_the_default_theme_in_a_branded_email(): void
     {
         $defaults = ['#000000', '#ffffff', '#f2f2f2', '#eae9e9', '#dcdbdb', 'BlinkMacSystemFont', '24px;"'];
@@ -36,6 +66,15 @@ class ThemedComponentsTest extends TestCase
             'mail_components.theme.border' => '#a5b4fc',
             'mail_components.theme.font' => 'Georgia',
             'mail_components.theme.radius' => 8,
+            'mail_components.theme.dark' => [
+                'primary' => '#818cf8',
+                'primary_text' => '#1e1b4b',
+                'text' => '#e0e7ff',
+                'background' => '#0f0e24',
+                'surface' => '#1a1838',
+                'muted' => '#272451',
+                'border' => '#3b3780',
+            ],
         ]);
 
         $html = (string) $this->blade(<<<'BLADE'
@@ -55,7 +94,7 @@ class ThemedComponentsTest extends TestCase
             $this->assertStringNotContainsString($default, $html);
         }
 
-        foreach (['#4f46e5', '#eef2ff', '#1e1b4b', '#e0e7ff', '#fafafa', '#c7d2fe', '#a5b4fc', 'Georgia', 'border-radius: 8px;'] as $brand) {
+        foreach (['#4f46e5', '#eef2ff', '#1e1b4b', '#e0e7ff', '#fafafa', '#c7d2fe', '#a5b4fc', '#818cf8', '#0f0e24', '#1a1838', '#272451', '#3b3780', 'Georgia', 'border-radius: 8px;'] as $brand) {
             $this->assertStringContainsString($brand, $html);
         }
     }

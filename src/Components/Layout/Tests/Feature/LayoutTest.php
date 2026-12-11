@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\MailComponents\Components\Layout\Tests\Feature;
 
 use Bjnstnkvc\MailComponents\Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class LayoutTest extends TestCase
@@ -57,6 +58,52 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
+    public function it_turns_dark_with_the_theme(): void
+    {
+        config(['mail_components.theme.dark.background' => '#0f0e24', 'mail_components.theme.dark.text' => '#e0e7ff']);
+
+        $this->blade('<x-email::layout />')
+            ->assertSee('<meta name="color-scheme" content="light dark">', false)
+            ->assertSee('@media (prefers-color-scheme: dark)', false)
+            ->assertSee('.dark-bg-background { background-color: #0f0e24 !important; color: #e0e7ff !important; color-scheme: dark; }', false)
+            ->assertSee('[data-ogsb] .dark-bg-background { background-color: #0f0e24 !important; }', false)
+            ->assertSee('[data-ogsc] .dark-text-text { color: #e0e7ff !important; }', false);
+    }
+
+    #[Test]
+    #[DataProvider('darkTexts')]
+    public function it_keeps_text_readable_on_its_background(string $attributes, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::layout '.$attributes.' />');
+
+        $this->assertMatchesRegularExpression(sprintf('/<td\s+class="%s"\s+align="center"/', $expected), $html);
+    }
+
+    #[Test]
+    #[DataProvider('imageBackgrounds')]
+    public function it_keeps_the_text_of_an_image_readable_until_it_loads(string $background, string $expected): void
+    {
+        $this->blade('<x-email::layout :background="$background" />', ['background' => $background])
+            ->assertSee(sprintf(' .hero--image { background-color: %s !important; }', $expected), false);
+    }
+
+    #[Test]
+    public function it_pairs_a_dark_background_with_its_text_color(): void
+    {
+        $this->blade('<x-email::layout><x-email::content background="primary" /></x-email::layout>')
+            ->assertSee('.dark-bg-primary { background-color: #ffffff !important; color: #000000 !important;', false);
+    }
+
+    #[Test]
+    public function it_prints_only_the_dark_colors_in_use(): void
+    {
+        $this->blade('<x-email::layout><p class="dark-text-muted">Lorem ipsum</p></x-email::layout>')
+            ->assertSee('.dark-text-muted {', false)
+            ->assertDontSee('.dark-bg-muted', false)
+            ->assertDontSee('.dark-bg-surface', false);
+    }
+
+    #[Test]
     public function it_links_a_font_only_when_given(): void
     {
         $this->blade('<x-email::layout />')->assertDontSee('<link', false);
@@ -79,6 +126,24 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
+    public function it_stays_under_the_style_limit_of_gmail(): void
+    {
+        $html = (string) $this->blade(<<<'BLADE'
+            <x-email::layout>
+                <x-email::content background="surface">Lorem ipsum</x-email::content>
+                <x-email::table headers="Name" columns="1:John,2:Jane" />
+                <x-email::button url="https://example.com" />
+                <x-email::button url="https://example.com" color="primary-t" />
+                <x-email::button url="https://example.com" color="black" />
+                <x-email::button url="https://example.com" color="black-t" />
+                <x-email::button url="https://example.com" color="disabled" />
+            </x-email::layout>
+            BLADE);
+
+        $this->assertLessThan(8192, strlen((string) strstr((string) strstr($html, '<style'), '</style>', true)));
+    }
+
+    #[Test]
     public function it_keeps_component_styles_out_of_the_head(): void
     {
         $html = (string) $this->blade('<x-email::layout />');
@@ -86,5 +151,34 @@ class LayoutTest extends TestCase
         $this->assertStringContainsString('@media', $html);
         $this->assertStringNotContainsString('.button', $html);
         $this->assertStringNotContainsString('font-family', strstr($html, '<body', true) ?: $html);
+    }
+
+    /**
+     * Layout colors and the class of its text.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function darkTexts(): array
+    {
+        return [
+            'theme colors' => ['', 'dark-text-text'],
+            'theme text color' => ['color="primary"', 'dark-text-primary'],
+            'text color of its own' => ['color="#333333"', 'dark-text-text'],
+            'background of its own' => ['background="#fef3c7"', 'dark-keep'],
+            'transparent background' => ['background="transparent"', 'dark-text-text'],
+        ];
+    }
+
+    /**
+     * Layout backgrounds and the color behind images in dark mode.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function imageBackgrounds(): array
+    {
+        return [
+            'theme color' => ['background', '#f2f2f2'],
+            'transparent' => ['transparent', '#ffffff'],
+        ];
     }
 }

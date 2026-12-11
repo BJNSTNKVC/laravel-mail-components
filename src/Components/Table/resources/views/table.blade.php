@@ -25,7 +25,7 @@
         >
             <div style="overflow-x: auto;">
                 <table
-                    class="table table__small"
+                    @class(['table table__small', $dark => $dark])
                     align="center"
                     cellpadding="0"
                     cellspacing="0"
@@ -37,6 +37,7 @@
                         <tr>
                             @if($rowIndex)
                                 <th
+                                    @if($darkHeader || $darkBorder) class="{{ trim("$darkHeader $darkBorder") }}" @endif
                                     align="center"
                                     @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
                                     style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid {{ $borderColor }};"
@@ -44,6 +45,7 @@
                             @endif
                             @foreach($headers as $header)
                                 <th
+                                    @if($darkHeader || $darkBorder) class="{{ trim("$darkHeader $darkBorder") }}" @endif
                                     align="center"
                                     @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
                                     style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid {{ $borderColor }};"
@@ -56,12 +58,14 @@
                             <tr>
                                 @if($rowIndex)
                                     <td
+                                        @if($darkBorder) class="{{ $darkBorder }}" @endif
                                         align="left"
                                         style="{{ $cell }} border-bottom: 1px solid {{ $borderColor }};"
                                     >{{ $loop->iteration }}</td>
                                 @endif
                                 @foreach($headers as $header)
                                     <td
+                                        @if($darkBorder) class="{{ $darkBorder }}" @endif
                                         align="left"
                                         style="{{ $cell }} border-bottom: 1px solid {{ $borderColor }};"
                                     >{{ $model ? $column[$header] : (is_string($column) ? $column : $column[$loop->index]) }}</td>

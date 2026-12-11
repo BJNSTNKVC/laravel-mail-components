@@ -15,6 +15,11 @@ class Subcopy extends Component
     public $background;
 
     /**
+     * Class for the background in dark mode.
+     */
+    public string $dark;
+
+    /**
      * Create a new component instance.
      *
      * @return void
@@ -22,6 +27,7 @@ class Subcopy extends Component
     public function __construct($background = null)
     {
         $this->background = Theme::color($background ?: config('mail_components.subcopy.background'));
+        $this->dark = Theme::dark('bg', $background ?: config('mail_components.subcopy.background'));
     }
 
     /**

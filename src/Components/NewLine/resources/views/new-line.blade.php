@@ -8,6 +8,7 @@
 >
     <tr>
         <td
+            @if($dark) class="{{ $dark }}" @endif
             height="{{ $height }}"
             @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
             style="height: {{ $height }}px; background-color: {{ $background }}; font-size: {{ $height }}px; line-height: {{ $height }}px;"

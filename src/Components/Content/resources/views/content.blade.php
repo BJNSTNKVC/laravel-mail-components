@@ -2,7 +2,7 @@
 
 <table
     {{ $attributes->merge([
-        'class' => 'content',
+        'class' => trim("content $dark"),
         'style' => "width: 100%; table-layout: fixed; background-color: $background; font-size: 16px;",
     ]) }}
     role="presentation"

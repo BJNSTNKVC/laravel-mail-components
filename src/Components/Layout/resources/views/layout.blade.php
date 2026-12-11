@@ -1,9 +1,18 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
+
+@php($palette = Theme::palette())
+@php($used = Theme::used("$dark $darkText $slot"))
+
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html lang="en">
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        @if($palette)
+            <meta name="color-scheme" content="light dark">
+            <meta name="supported-color-schemes" content="light dark">
+        @endif
 
         <!-- Email Title -->
         <title>{{ $title }}</title>
@@ -58,13 +67,49 @@
                     padding-bottom: 8px !important;
                 }
             }
+
+            @if($palette)
+                :root {
+                    color-scheme: light dark;
+                    supported-color-schemes: light dark;
+                }
+
+                @media (prefers-color-scheme: dark) {
+                    .hero--image { background-color: {{ $background === 'transparent' ? '#ffffff' : $background }} !important; }
+                    .dark-keep { color: {{ $color }} !important; color-scheme: light; }
+                    @foreach($used['bg'] as $name => $value)
+                        .dark-bg-{{ $name }} { background-color: {{ $value }} !important; color: {{ $palette["$name-text"] ?? $palette['text'] ?? $color }} !important; color-scheme: dark; }
+                    @endforeach
+                    @foreach($used['text'] as $name => $value)
+                        .dark-text-{{ $name }} { color: {{ $value }} !important; }
+                    @endforeach
+                    @foreach($used['border'] as $name => $value)
+                        .dark-border-{{ $name }} { border-color: {{ $value }} !important; }
+                    @endforeach
+                }
+
+                @foreach($used['bg'] as $name => $value)
+                    [data-ogsb] .dark-bg-{{ $name }} { background-color: {{ $value }} !important; }
+                    [data-ogsc] .dark-bg-{{ $name }} { color: {{ $palette["$name-text"] ?? $palette['text'] ?? $color }} !important; }
+                @endforeach
+                @foreach($used['text'] as $name => $value)
+                    [data-ogsc] .dark-text-{{ $name }} { color: {{ $value }} !important; }
+                @endforeach
+                @foreach($used['border'] as $name => $value)
+                    [data-ogsb] .dark-border-{{ $name }} { border-color: {{ $value }} !important; }
+                @endforeach
+                [data-ogsb] .hero--image { background-color: {{ $background === 'transparent' ? '#ffffff' : $background }} !important; }
+                [data-ogsc] .hero--image { color: {{ $color }} !important; }
+            @endif
         </style>
     </head>
     <body
+        @if($dark) class="{{ $dark }}" @endif
         bgcolor="{{ $background }}"
         style="margin: 0; padding: 0; background-color: {{ $background }}; color: {{ $color }};"
     >
         <table
+            @if($dark) class="{{ $dark }}" @endif
             role="presentation"
             width="100%"
             cellpadding="0"
@@ -88,6 +133,7 @@
                     >
                         <tr>
                             <td
+                                @if($darkText) class="{{ $darkText }}" @endif
                                 align="center"
                                 valign="top"
                                 style="font-family: {{ $fontFamily }}, sans-serif; font-size: 16px; line-height: 1.6; color: {{ $color }};"
