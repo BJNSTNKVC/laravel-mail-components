@@ -18,7 +18,7 @@
             class="content__body"
             align="center"
             valign="top"
-            style="padding: 8px 16px; font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6;"
+            style="padding: 8px 16px; font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6; word-break: break-word;"
         >
             {{ $slot }}
         </td>
