@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Button component's `color` accepts any hex, `rgb()` or `hsl()` color, names added to the theme's `buttons`, and `-t` after every name for an outline.
 - Dark mode. Emails switch to the theme's `dark` colors in the email clients that allow it, and components with a background of their own stay readable. Set `dark_mode` to `false` in the config file to turn it off.
 - Classic Outlook for Windows shows buttons with their shape, color and rounded corners, the Hero component's background image, and the email at its 600px width.
+- A `mail-components::theme` theme for Laravel's markdown emails and notifications, which makes them look like the components in light and dark mode. It comes from the package, uses the same settings as the components and needs no publishing. Turn it on with `MAIL_MARKDOWN_THEME=mail-components::theme`.
+- Laravel's markdown button accepts every button color of the theme, e.g. `color="blue-t"`, when using the package's theme.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed
@@ -26,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component tags start with `email::` instead of `mail::`, e.g. `<x-email::button>`. A config file published before needs `'prefix' => 'email'`, and a prefix and separator that form `mail::` fall back to `email::`. Run `php artisan view:clear` after upgrading, so emails compiled before stop using the old tags.
 - Component views are named `mail-components::<name>` instead of `mail-components::mail.<name>`.
 - Components carry their styles inline, so emails look the same in clients that strip stylesheets. The Layout component's `<style>` tag holds only client fixes and the media queries that adapt emails to phones.
-- The stylesheet published with the `mail-styles` tag applies to Laravel's markdown emails only, so changes made to it no longer affect the components.
+- A `mail-components.css` stylesheet published before applies to Laravel's markdown emails only, so changes made to it no longer affect the components. To follow the config instead, change the markdown theme from `mail-components` to `mail-components::theme` and delete the file.
 - Headings, paragraphs, lists and links of your own keep the styles email clients give them, as the stylesheet that reset them is gone. Classes such as `clr-red`, `bg-white` and `btn-black` no longer style your own HTML, so use the `style` attribute or the Button component instead.
 - The Button component renders a table around its link, so buttons next to each other stack. Use the Grid component to place them side by side.
 - Outlined buttons, such as `blue-t`, have an outline in the color of their text, instead of a white one.
@@ -37,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `mail-styles` publish tag and the `mail-components.css` stylesheet behind it, as the `mail-components::theme` theme replaces them.
 - `is-markdown` attribute of the Layout component, as it no longer prints the stylesheet.
 - `as-table` attribute and `as_table` config value of the New Line component, which always renders its own table.
 
@@ -50,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Button component's `width` takes effect below `200` too.
 - The New Line component no longer renders two `style` attributes, which made browsers drop the one setting its line height.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
-- Buttons in Laravel's markdown emails have a background when using the `mail-components` theme.
+- Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.
 - `components:publish` and `components:restore` work on Linux and macOS, where their Windows-style paths didn't resolve.
 - Passing component names to `components:publish` and `components:restore` no longer fails.

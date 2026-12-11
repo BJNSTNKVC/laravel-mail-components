@@ -78,6 +78,24 @@ class ThemeTest extends TestCase
         ], Theme::used('<td class="dark-bg-surface"><p class="lead dark-text-text dark-text-unknown">'));
     }
 
+    /**
+     * @param  array<string, string>  $expected
+     */
+    #[Test]
+    #[DataProvider('styles')]
+    public function it_turns_dark_classes_into_styles(string $classes, array $expected): void
+    {
+        $this->assertSame($expected, Theme::styles($classes));
+    }
+
+    #[Test]
+    public function it_keeps_the_text_color_without_a_dark_one(): void
+    {
+        config(['mail_components.theme.dark' => ['surface' => '#1e1e1e']]);
+
+        $this->assertSame('#000000', Theme::styles('dark-bg-surface')['color']);
+    }
+
     #[Test]
     #[DataProvider('fonts')]
     public function it_picks_a_font_for_classic_outlook(string $family, string $expected, bool $replaced): void
@@ -166,6 +184,23 @@ class ThemeTest extends TestCase
             'hsl' => ['hsl(210, 50%, 40%)', '#336699'],
             'hsl with degrees' => ['hsl(0deg 100% 50%)', '#ff0000'],
             'grey hsl' => ['hsl(120, 0%, 100%)', '#ffffff'],
+        ];
+    }
+
+    /**
+     * Dark classes and their styles.
+     *
+     * @return array<string, array{string, array<string, string>}>
+     */
+    public static function styles(): array
+    {
+        return [
+            'background' => ['dark-bg-surface', ['background-color' => '#1e1e1e', 'color' => '#f2f2f2', 'color-scheme' => 'dark']],
+            'background with a text color' => ['dark-bg-primary', ['background-color' => '#ffffff', 'color' => '#000000', 'color-scheme' => 'dark']],
+            'text over background' => ['dark-bg-surface dark-text-primary-text', ['background-color' => '#1e1e1e', 'color' => '#000000', 'color-scheme' => 'dark']],
+            'border' => ['dark-border-border', ['border-color' => '#404040']],
+            'background of its own' => ['dark-keep', ['color' => '#000000', 'color-scheme' => 'light']],
+            'nothing' => [' ', []],
         ];
     }
 }

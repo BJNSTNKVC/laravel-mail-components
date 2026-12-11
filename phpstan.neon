@@ -10,5 +10,7 @@ parameters:
         - rector.php
     excludePaths:
         - src/Components/*/resources/views
+        - src/resources/views
+        - tests/Fixtures/views
     tmpDir: build/phpstan
     reportUnmatchedIgnoredErrors: true

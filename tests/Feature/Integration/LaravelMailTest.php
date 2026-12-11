@@ -70,17 +70,6 @@ class LaravelMailTest extends TestCase
         $this->assertStringNotContainsString('<table', $text);
     }
 
-    #[Test]
-    #[WithConfig('mail.markdown.theme', 'mail-components')]
-    #[WithConfig('mail.markdown.paths', [__DIR__.'/../../../src/resources/views/vendor/mail'])]
-    public function it_gives_laravel_buttons_a_background_in_the_package_theme(): void
-    {
-        $this->assertMatchesRegularExpression(
-            '/class="button button-primary"[^>]*background-color: rgba\(0, 0, 0, 1\)/',
-            (string) $this->passwordReset()->render(),
-        );
-    }
-
     /**
      * Assert the email uses Laravel's layout and button.
      */

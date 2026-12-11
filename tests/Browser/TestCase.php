@@ -78,4 +78,38 @@ abstract class TestCase extends Testbench
 
         return $browser;
     }
+
+    /**
+     * Texts without enough contrast to read.
+     *
+     * @return list<string>
+     */
+    protected function unreadable(Browser $browser): array
+    {
+        /** @var list<string> $texts */
+        $texts = $browser->script(<<<'JS'
+            const channels = (color) => color.match(/[\d.]+/g).map(Number);
+            const luminance = (color) => channels(color).slice(0, 3)
+                .map((value) => value / 255)
+                .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+                .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+            const background = (element) => {
+                const color = getComputedStyle(element).backgroundColor;
+
+                return channels(color)[3] === 0 ? background(element.parentElement) : color;
+            };
+
+            return [...document.body.querySelectorAll('*')]
+                .filter((element) => [...element.childNodes].some((node) => node.nodeType === 3 && node.data.trim()))
+                .map((element) => {
+                    const [dark, light] = [luminance(getComputedStyle(element).color), luminance(background(element))].sort((a, b) => a - b);
+
+                    return [element.textContent.trim(), (light + 0.05) / (dark + 0.05)];
+                })
+                .filter(([, contrast]) => contrast < 4.5)
+                .map(([text]) => text);
+            JS)[0];
+
+        return $texts;
+    }
 }

@@ -4,7 +4,9 @@ namespace Bjnstnkvc\MailComponents;
 
 use Bjnstnkvc\MailComponents\Console\Commands\PublishesComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\RestoresComponents;
+use Bjnstnkvc\MailComponents\Helpers\MarkdownTheme;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class MailComponentsServiceProvider extends ServiceProvider
@@ -48,11 +50,16 @@ class MailComponentsServiceProvider extends ServiceProvider
     }
 
     /**
-     * Boot the views kept in each component's folder.
+     * Boot the markdown theme and the views of each component.
      */
     private function bootResources(): void
     {
-        $this->loadViewsFrom(glob(__DIR__.'/Components/*/resources/views', GLOB_ONLYDIR) ?: [], 'mail-components');
+        $this->loadViewsFrom([
+            __DIR__.'/resources/views',
+            ...glob(__DIR__.'/Components/*/resources/views', GLOB_ONLYDIR) ?: [],
+        ], 'mail-components');
+
+        View::composer('mail::layout', MarkdownTheme::class);
     }
 
     /**
@@ -108,9 +115,5 @@ class MailComponentsServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/config/mail_components.php' => config_path('mail_components.php'),
         ], 'mail-config');
-
-        $this->publishes([
-            __DIR__.'/resources/views/vendor/mail/html/themes/mail-components.css' => resource_path('/views/vendor/mail/html/themes/mail-components.css'),
-        ], 'mail-styles');
     }
 }

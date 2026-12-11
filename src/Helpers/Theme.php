@@ -122,6 +122,37 @@ class Theme
     }
 
     /**
+     * Dark styles behind the classes of a component.
+     *
+     * @return array<string, string>
+     */
+    public static function styles(string $classes): array
+    {
+        $palette = self::palette();
+        $text = self::color(config('mail_components.layout.color', 'text'));
+        $styles = [];
+
+        foreach (Str::of($classes)->explode(' ') as $class) {
+            $name = Str::after($class, '-');
+            $color = Str::after($name, '-');
+
+            $styles = [...$styles, ...match (Str::before($name, '-')) {
+                'keep' => ['color' => $text, 'color-scheme' => 'light'],
+                'bg' => [
+                    'background-color' => $palette[$color],
+                    'color' => $palette["$color-text"] ?? $palette['text'] ?? $text,
+                    'color-scheme' => 'dark',
+                ],
+                'text' => ['color' => $palette[$color]],
+                'border' => ['border-color' => $palette[$color]],
+                default => [],
+            }];
+        }
+
+        return $styles;
+    }
+
+    /**
      * First font of a family that classic Outlook can show.
      */
     public static function outlookFont(string $family): string
