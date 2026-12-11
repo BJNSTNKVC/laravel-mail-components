@@ -4,54 +4,33 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Tests\Feature\Console\Commands;
 
-use Bjnstnkvc\MailComponents\Helpers\Publisher;
+use Bjnstnkvc\MailComponents\Tests\Concerns\CompilesViewsApart;
 use Bjnstnkvc\MailComponents\Tests\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Testing\PendingCommand;
 use Override;
+use Symfony\Component\Finder\SplFileInfo;
 
 abstract class TestCase extends BaseTestCase
 {
+    use CompilesViewsApart;
+
     /**
-     * Temporary application the components are published into.
+     * Temporary app the components are copied into.
      */
     protected string $root;
 
     /**
-     * Publisher pointed at the temporary application.
-     */
-    protected Publisher $publisher;
-
-    /**
-     * Publish into a temporary application holding the package config.
+     * Copy components into a temporary app.
      */
     #[Override]
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->root = sys_get_temp_dir().'/mail-components-'.uniqid();
+        $this->root = $this->directory.'/app';
 
-        $this->publisher = new Publisher;
-        $this->publisher->configPath = $this->root.'/config/mail_components.php';
-        $this->publisher->classPath = $this->root.'/app/View/Components/Form/';
-        $this->publisher->viewPath = $this->root.'/resources/views/components/mail/';
-
-        File::ensureDirectoryExists(dirname($this->publisher->configPath));
-        File::copy($this->packageConfigPath(), $this->publisher->configPath);
-
-        $this->instance(Publisher::class, $this->publisher);
-    }
-
-    /**
-     * Remove the temporary application.
-     */
-    #[Override]
-    protected function tearDown(): void
-    {
-        File::deleteDirectory($this->root);
-
-        parent::tearDown();
+        $this->app?->setBasePath($this->root);
     }
 
     /**
@@ -69,18 +48,48 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Path to the config shipped with the package.
+     * Write a file of the temporary app.
      */
-    protected function packageConfigPath(): string
+    protected function write(string $path, string $contents): void
     {
-        return dirname(__DIR__, 4).'/src/config/mail_components.php';
+        File::ensureDirectoryExists(dirname($this->root.'/'.$path));
+        File::put($this->root.'/'.$path, $contents);
     }
 
     /**
-     * Contents of the temporary application's config.
+     * Contents of a file in the temporary app.
      */
-    protected function publishedConfig(): string
+    protected function read(string $path): string
     {
-        return File::get($this->publisher->configPath);
+        return File::get($this->root.'/'.$path);
+    }
+
+    /**
+     * Files in the temporary app.
+     *
+     * @return list<string>
+     */
+    protected function files(): array
+    {
+        return array_map(
+            fn (SplFileInfo $file): string => str_replace($this->root.'/', '', $file->getPathname()),
+            array_values(File::isDirectory($this->root) ? File::allFiles($this->root) : []),
+        );
+    }
+
+    /**
+     * Number of emails and components compiled so far.
+     */
+    protected function compiled(): int
+    {
+        return count(glob($this->compiled.'/*.php') ?: []);
+    }
+
+    /**
+     * Contents of a file in the package.
+     */
+    protected function package(string $path): string
+    {
+        return File::get(dirname(__DIR__, 4).'/src/'.$path);
     }
 }

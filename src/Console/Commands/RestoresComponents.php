@@ -1,75 +1,65 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\MailComponents\Console\Commands;
 
 use Bjnstnkvc\MailComponents\Helpers\Publisher;
-use Illuminate\Console\Command;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
-use Illuminate\Filesystem\Filesystem;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use Override;
 
-class RestoresComponents extends Command
+class RestoresComponents extends ComponentsCommand
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'components:restore {component?* } {--delete : Deletes Form component files. }';
+    protected $signature = 'mail-components:restore
+        { component?* : Components to restore, or every copied one when left out }
+        { --delete : Delete the copies from the app }';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Restores published components classes.';
+    protected $description = 'Switch copied mail components back to the package ones';
 
     /**
-     * Execute the console command.
-     *
-     * @return void
-     *
-     * @throws FileNotFoundException
+     * Components to restore when none are given.
      */
-    public function handle(Filesystem $filesystem, Publisher $publisher)
+    #[Override]
+    protected function components(Publisher $publisher): array
     {
-        $arguments = collect($this->argument('component'))->map(function (string $data) {
-            return Str::slug(Str::snake($data));
-        })->all();
-
-        $components = $arguments !== []
-            ? Arr::only(config('mail_components.components'), $arguments)
-            : Arr::only(config('mail_components.components'), $this->getPublishedComponents($publisher));
-
-        foreach ($components as $view => $class) {
-            $class_name = Str::of($class)->explode('\\')->last();
-            $config = $filesystem->get($publisher->configPath);
-            $restored_config_file = $publisher->restoreClass($class_name, $config);
-
-            if ($this->option('delete')) {
-                $filesystem->delete($publisher->publishClass($class_name));
-                $filesystem->delete($publisher->publishView($view));
-            }
-
-            $filesystem->put($publisher->configPath, $restored_config_file);
-
-            $this->info("Successfully restored {$class_name} component class!");
-        }
+        return $publisher->copied();
     }
 
     /**
-     * Returns an array of all published components.
+     * Switch the config back and delete the copies when asked.
+     *
+     * @throws FileNotFoundException
      */
-    private function getPublishedComponents(Publisher $publisher): array
+    #[Override]
+    protected function change(Publisher $publisher, array $components): void
     {
-        $published_components = scandir($publisher->classPath);
+        $copied = $publisher->copied();
 
-        return collect($published_components)
-            ->splice(2)
-            ->map(function (string $data) {
-                return Str::slug(Str::snake(Str::replaceFirst('.php', '', $data)));
-            })
-            ->toArray();
+        if ($components === []) {
+            $this->info('There are no copied components to restore.');
+        }
+
+        foreach ($components as $view) {
+            if (! in_array($view, $copied, true)) {
+                $this->warn('The '.Str::studly($view).' component has no copy to restore.');
+
+                continue;
+            }
+
+            $publisher->restore($view, (bool) $this->option('delete'));
+
+            $this->info('Successfully restored '.Str::studly($view).' component!');
+        }
     }
 }
