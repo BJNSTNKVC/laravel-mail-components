@@ -52,7 +52,7 @@ class ButtonTest extends TestCase
     #[DataProvider('labels')]
     public function it_keeps_comments_in_the_label_from_showing_the_shape_elsewhere(string $label, string $expected): void
     {
-        $html = (string) $this->blade('<x-email::button url="https://example.com" :title="$label" />', ['label' => $label]);
+        $html = (string) $this->blade('<x-email::button url="https://example.com">{!! $label !!}</x-email::button>', ['label' => $label]);
 
         $this->assertStringContainsString($expected, $this->outlook($html));
         $this->assertSame(1, substr_count($this->others($html), '<td'));
@@ -202,7 +202,7 @@ class ButtonTest extends TestCase
     public function it_renders_the_attributes_on_the_link(): void
     {
         $this->blade('<x-email::button url="https://example.com" id="open" style="letter-spacing: 1px" />')
-            ->assertSeeInOrder(['<a', 'text-decoration: none; letter-spacing: 1px;"', 'id="open"', 'href="https://example.com"'], false);
+            ->assertSeeInOrder(['<a', 'word-break: normal; letter-spacing: 1px;"', 'id="open"', 'href="https://example.com"'], false);
     }
 
     #[Test]

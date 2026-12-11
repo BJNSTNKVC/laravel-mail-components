@@ -47,6 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `blue`, `green`, `orange`, `pink` and `purple` buttons are darker, text is black on `yellow`, white on `grey` and darker on `disabled`, so every default button color is readable. A config file published before keeps its colors.
 - Buttons in a color without a text color of its own use black or white text when the theme's `primary_text` is hard to read on it.
 - Buttons without a color use the theme's `primary`, which is black by default.
+- The Button component's `title` is plain text, also when it comes from the Hero component's `button`, so HTML in it shows as written. Use the slot for HTML.
+- The Button component's `width`, `height` and `radius` take whole numbers only, also in the config file, and a `url` of `null` is an error instead of a button that opens nothing.
 - Emails use the font of the reader's device instead of loading Roboto from Google Fonts. To keep it, set the theme's `font` to `Roboto` and the layout's `font_link` to its address.
 - The layout's `font_family` config value is now the theme's `font`. In a config file published before, the colors of the layout, table and button sections win over the theme, so set them to the names in the package's config, such as `'color' => 'primary'`, to follow it.
 - The content of the Header and Footer components has the same spacing on every screen size.
@@ -72,6 +74,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Long links and words in the Content component break instead of running past the edge of the email.
 - In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the Spacer component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.
+- The Button component escapes its `url`, so quotes in an address no longer break the link.
+- `target` and `rel` attributes on the Button component replace its own, instead of being added a second time.
 - The Spacer component no longer renders two `style` attributes like New Line did, which made browsers drop the one setting its line height.
 - Attributes such as `id`, `class` and `style` on the Spacer component reach its table, instead of being dropped.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
