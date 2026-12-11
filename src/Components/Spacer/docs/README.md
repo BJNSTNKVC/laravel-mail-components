@@ -4,6 +4,10 @@ The Spacer component adds vertical space between the parts of an email. Email cl
 differently, so it uses a table cell with a fixed height, which is the same everywhere. With a background, it doubles as
 a line or a band of color.
 
+| Light                                          | Dark                                         |
+|------------------------------------------------|----------------------------------------------|
+| ![Spacers and a line, light](images/light.png) | ![Spacers and a line, dark](images/dark.png) |
+
 ## Usage
 
 Place it between components, or between the HTML inside of one:
