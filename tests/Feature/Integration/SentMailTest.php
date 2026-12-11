@@ -26,7 +26,10 @@ class SentMailTest extends TestCase
         $sent = Mail::mailer('array')->to('john@example.com')->send((new Mailable)->subject('Welcome')->html($html));
 
         $this->assertNotNull($sent);
-        $this->assertStringContainsString('To: john@example.com', $sent->toString());
-        $this->assertStringContainsString('Hello John Doe', $sent->toString());
+
+        $message = quoted_printable_decode($sent->toString());
+
+        $this->assertStringContainsString('To: john@example.com', $message);
+        $this->assertStringContainsString('Hello John Doe', $message);
     }
 }
