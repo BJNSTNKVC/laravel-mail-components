@@ -1,4 +1,4 @@
-@aware(['fontFamily' => config('mail_components.layout.font_family')])
+@aware(['fontFamily' => config('mail_components.theme.font')])
 
 <table
     role="presentation"
@@ -14,11 +14,11 @@
             width="{{ $width }}"
             height="{{ $height }}"
             bgcolor="{{ $background }}"
-            style="width: {{ $width }}px; height: {{ $height }}px; background-color: {{ $background }}; border: 2px solid {{ $border }}; border-radius: 24px;"
+            style="width: {{ $width }}px; height: {{ $height }}px; background-color: {{ $background }}; border: 2px solid {{ $border }}; border-radius: {{ $radius }}px;"
         >
             <a
                 {{ $attributes->merge([
-                    'class' => "button btn-$color",
+                    'class' => Str::contains($color, ['#', '(']) ? 'button' : "button btn-$color",
                     'style' => 'display: block; padding: '.max(0, ((int) $height - 24) / 2)."px 10px; font-family: $fontFamily, sans-serif; font-size: 16px; font-weight: 700; line-height: 24px; color: $text; text-decoration: none;",
                 ]) }}
                 href="{!! $url !!}"

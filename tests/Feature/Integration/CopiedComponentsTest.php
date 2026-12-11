@@ -28,6 +28,6 @@ class CopiedComponentsTest extends TestCase
     #[WithConfig('mail_components.components', ['hero' => Hero::class], defer: false)]
     public function it_uses_the_package_components_when_the_config_leaves_them_out(): void
     {
-        $this->blade('<x-email::hero button="Open" button-url="https://example.com" />')->assertSee('btn-black', false);
+        $this->blade('<x-email::hero button="Open" button-url="https://example.com" />')->assertSee('btn-primary', false);
     }
 }

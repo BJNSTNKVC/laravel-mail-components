@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents\Components\Table\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
@@ -18,6 +19,11 @@ class Table extends Component
      * @var string Table Header background color.
      */
     public $headerBackground;
+
+    /**
+     * Color of the lines between rows.
+     */
+    public string $borderColor;
 
     /**
      * @var bool Determine whether to show table row index column.
@@ -44,10 +50,11 @@ class Table extends Component
      *
      * @return void
      */
-    public function __construct($background = null, $headerBackground = null, $rowIndex = false, $model = null, $headers = null, $columns = null)
+    public function __construct($background = null, $headerBackground = null, ?string $borderColor = null, $rowIndex = false, $model = null, $headers = null, $columns = null)
     {
-        $this->background = $background ?: config('mail_components.table.background');
-        $this->headerBackground = $headerBackground ?: config('mail_components.table.header_background');
+        $this->background = Theme::color($background ?: config('mail_components.table.background'));
+        $this->headerBackground = Theme::color($headerBackground ?: config('mail_components.table.header_background'));
+        $this->borderColor = Theme::color($borderColor ?: config('mail_components.table.border_color', 'border'));
         $this->rowIndex = filter_var($rowIndex ?: config('mail_components.table.row_index'), FILTER_VALIDATE_BOOLEAN);
         $this->model = $model;
         $this->columns = $this->model ?: $this->toArray($columns);

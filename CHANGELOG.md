@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A changelog recording notable changes for each release.
 - Text and HTML of your own can go between components, and components can go inside each other, as each one renders its own table.
+- A `theme` in the config file sets the colors, font and corner radius of every component in one place. Background properties accept its color names too, e.g. `background="surface"`.
+- The Button component's `color` accepts any hex, `rgb()` or `hsl()` color, names added to the theme's `buttons`, and `-t` after every name for an outline.
+- `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed
 
@@ -25,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Headings, paragraphs, lists and links of your own keep the styles email clients give them, as the stylesheet that reset them is gone. Classes such as `clr-red`, `bg-white` and `btn-black` no longer style your own HTML, so use the `style` attribute or the Button component instead.
 - The Button component renders a table around its link, so buttons next to each other stack. Use the Grid component to place them side by side.
 - Outlined buttons, such as `blue-t`, have an outline in the color of their text, instead of a white one.
+- Buttons without a color use the theme's `primary`, which is black by default.
+- Emails use the font of the reader's device instead of loading Roboto from Google Fonts. To keep it, set the theme's `font` to `Roboto` and the layout's `font_link` to its address.
+- The layout's `font_family` config value is now the theme's `font`. In a config file published before, the colors of the layout, table and button sections win over the theme, so set them to the names in the package's config, such as `'color' => 'primary'`, to follow it.
 - The content of the Header and Footer components has the same spacing on every screen size.
 
 ### Removed

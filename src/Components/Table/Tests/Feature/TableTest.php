@@ -34,6 +34,28 @@ class TableTest extends TestCase
     }
 
     #[Test]
+    public function it_renders_a_custom_border_color(): void
+    {
+        $this->blade('<x-email::table border-color="#cccccc" headers="Name" columns="1:John,2:Jane" />')
+            ->assertSee('border-bottom: 2px solid #cccccc;', false)
+            ->assertSee('border-bottom: 1px solid #cccccc;', false);
+    }
+
+    #[Test]
+    public function it_follows_the_theme(): void
+    {
+        config([
+            'mail_components.theme.surface' => '#fafafa',
+            'mail_components.theme.muted' => '#e0e7ff',
+            'mail_components.theme.border' => '#c7d2fe',
+        ]);
+
+        $this->blade('<x-email::table headers="Name" />')
+            ->assertSee('style="background-color: #fafafa;"', false)
+            ->assertSee('background-color: #e0e7ff; border-bottom: 2px solid #c7d2fe;', false);
+    }
+
+    #[Test]
     public function it_numbers_the_rows(): void
     {
         $this->blade('<x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" />')

@@ -45,11 +45,44 @@ return [
     // Mail Components separator (E.g. <x-email::button>).
     'separator' => '::',
 
+    // Your brand. Components below can use its colors by name (E.g. 'surface'). Values you leave out keep their defaults.
+    'theme' => [
+        'primary' => '#000000',
+        'primary_text' => '#ffffff',
+        'text' => '#000000',
+        'background' => '#f2f2f2',
+        'surface' => '#ffffff',
+        'muted' => '#eae9e9',
+        'border' => '#dcdbdb',
+
+        // Font family, followed by 'sans-serif' in every email.
+        'font' => '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial',
+
+        // Corner radius in pixels.
+        'radius' => 24,
+
+        // Button colors besides 'primary'. Adding '-t' to a name outlines the button instead (E.g. 'blue-t').
+        'buttons' => [
+            'black' => ['background' => '#000000', 'text' => '#ffffff'],
+            'white' => ['background' => '#ffffff', 'text' => '#000000'],
+            'grey' => ['background' => '#736f6e', 'text' => '#000000'],
+            'blue' => ['background' => '#3fafef', 'text' => '#ffffff'],
+            'green' => ['background' => '#76bd57', 'text' => '#ffffff'],
+            'yellow' => ['background' => '#ffdb58', 'text' => '#ffffff'],
+            'brown' => ['background' => '#806517', 'text' => '#ffffff'],
+            'orange' => ['background' => '#ee9213', 'text' => '#ffffff'],
+            'red' => ['background' => '#d62d30', 'text' => '#ffffff'],
+            'pink' => ['background' => '#f66d9b', 'text' => '#ffffff'],
+            'purple' => ['background' => '#9561e2', 'text' => '#ffffff'],
+            'disabled' => ['background' => 'muted', 'text' => '#736f6e'],
+        ],
+    ],
+
     // Mail Layout component settings.
     'layout' => [
-        'font_link' => 'https://fonts.googleapis.com/css2?family=Roboto&display=swap',
-        'font_family' => 'Roboto',
-        'background' => '#F2F2F2',
+        'font_link' => null,
+        'background' => 'background',
+        'color' => 'text',
     ],
 
     // Mail Header component settings.
@@ -97,8 +130,9 @@ return [
     // Mail Table component settings.
     'table' => [
         'row_index' => false,
-        'background' => '#ffffff',
-        'header_background' => '#eae9e9',
+        'background' => 'surface',
+        'header_background' => 'muted',
+        'border_color' => 'border',
     ],
 
     // Mail Image component settings.
@@ -111,7 +145,7 @@ return [
     'button' => [
         'width' => 200,
         'height' => 40,
-        'color' => 'black',
+        'color' => 'primary',
     ],
 
     // Mail New Line component settings.

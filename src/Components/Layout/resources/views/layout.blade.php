@@ -11,7 +11,7 @@
         <!-- Email Fonts -->
         @if(Str::contains($font, '<link'))
             {{ $font }}
-        @else
+        @elseif($font)
             <link href="{{ $font }}" rel="stylesheet">
         @endif
 
@@ -62,7 +62,7 @@
     </head>
     <body
         bgcolor="{{ $background }}"
-        style="margin: 0; padding: 0; background-color: {{ $background }};"
+        style="margin: 0; padding: 0; background-color: {{ $background }}; color: {{ $color }};"
     >
         <table
             role="presentation"
@@ -90,7 +90,7 @@
                             <td
                                 align="center"
                                 valign="top"
-                                style="font-family: {{ $fontFamily }}, sans-serif; font-size: 16px; line-height: 1.6; color: #000000;"
+                                style="font-family: {{ $fontFamily }}, sans-serif; font-size: 16px; line-height: 1.6; color: {{ $color }};"
                             >
                                 {{ $slot }}
                             </td>

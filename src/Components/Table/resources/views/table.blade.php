@@ -1,4 +1,4 @@
-@aware(['fontFamily' => config('mail_components.layout.font_family')])
+@aware(['fontFamily' => config('mail_components.theme.font')])
 
 @php($cell = "padding: 8px 16px; font-family: $fontFamily, sans-serif; font-size: 14px; line-height: 20px; white-space: nowrap;")
 
@@ -39,14 +39,14 @@
                                 <th
                                     align="center"
                                     @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
-                                    style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid #dcdbdb;"
+                                    style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid {{ $borderColor }};"
                                 >#</th>
                             @endif
                             @foreach($headers as $header)
                                 <th
                                     align="center"
                                     @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
-                                    style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid #dcdbdb;"
+                                    style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid {{ $borderColor }};"
                                 >{{ Str::ucfirst(str_replace(['_'], [' '], $header)) }}</th>
                             @endforeach
                         </tr>
@@ -57,13 +57,13 @@
                                 @if($rowIndex)
                                     <td
                                         align="left"
-                                        style="{{ $cell }} border-bottom: 1px solid #dcdbdb;"
+                                        style="{{ $cell }} border-bottom: 1px solid {{ $borderColor }};"
                                     >{{ $loop->iteration }}</td>
                                 @endif
                                 @foreach($headers as $header)
                                     <td
                                         align="left"
-                                        style="{{ $cell }} border-bottom: 1px solid #dcdbdb;"
+                                        style="{{ $cell }} border-bottom: 1px solid {{ $borderColor }};"
                                     >{{ $model ? $column[$header] : (is_string($column) ? $column : $column[$loop->index]) }}</td>
                                 @endforeach
                             </tr>
