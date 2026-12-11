@@ -22,6 +22,33 @@ Publish the components' config file with:
 
 This will publish a file called ```mail_components.php``` in your config-directory.
 
+### Translations
+
+Text the components write on their own, such as the copyright line in the Footer, comes from translation files. Publish
+them with:
+
+    php artisan vendor:publish --provider="Bjnstnkvc\MailComponents\MailComponentsServiceProvider" --tag=mail-lang
+
+This copies them to `lang/vendor/mail-components`, where you can change the English text or add a folder for each
+language your app uses, e.g. `lang/vendor/mail-components/es/footer.php`:
+
+```php
+return [
+    'copyright' => '© :year :app. Todos los derechos reservados.',
+];
+```
+
+| File         | Key         | English                                        |
+|--------------|-------------|------------------------------------------------|
+| `footer.php` | `copyright` | `Copyright © :year :app. All rights reserved.` |
+| `header.php` | `logo`      | `:app logo`                                    |
+
+`:year` is the current year and `:app` your app's name. The `logo` line describes the logo to screen readers, and shows
+when images are blocked.
+
+The text follows your app's locale, or the one a Mailable is sent in with the `locale` method, in the HTML and
+plain-text versions alike. Languages without a translation use your app's fallback locale, then English.
+
 ### Styles
 
 Components carry their styles inline, so emails look the same in clients that strip stylesheets, and there is nothing
@@ -128,7 +155,8 @@ heading. There is nothing to set up, but a few things depend on your content:
 
 - **Language**: the email says it is written in your app's locale, so it is read with the right voice. A Mailable sent
   with the `locale` method uses that one. Languages such as Arabic and Hebrew are laid out from right to left. To write
-  an email in another language, set `lang` on the Layout, e.g. `lang="es"`.
+  an email in another language, set `lang` on the Layout, e.g. `lang="es"`. Text the components write themselves keeps
+  following the locale (see [Translations](#translations)).
 - **Headings**: use `<h1>` for the title of the email, and `<h2>` and `<h3>` below it, instead of large or bold text.
   Readers jump from one heading to the next.
 - **Images**: describe what an Image shows in its `alt`. Leave it out when the image is only decoration, and it is

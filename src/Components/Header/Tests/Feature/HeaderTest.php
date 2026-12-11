@@ -37,6 +37,16 @@ class HeaderTest extends TestCase
     }
 
     #[Test]
+    public function it_translates_the_logo_description(): void
+    {
+        config(['app.name' => 'Freddie']);
+
+        $this->translate('es', ['header.logo' => 'Logotipo de :app']);
+
+        $this->blade('<x-email::header logo="https://example.com/logo.png" />')->assertSee('alt="Logotipo de Freddie"', false);
+    }
+
+    #[Test]
     public function it_hides_the_logo(): void
     {
         $this->blade('<x-email::header show-logo="false">Lorem ipsum</x-email::header>')

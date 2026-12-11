@@ -56,7 +56,7 @@ class MailComponentsServiceProvider extends ServiceProvider
     }
 
     /**
-     * Boot the markdown theme and the views of each component.
+     * Boot the component views, translations and markdown theme.
      */
     private function bootResources(): void
     {
@@ -64,6 +64,8 @@ class MailComponentsServiceProvider extends ServiceProvider
             __DIR__.'/resources/views',
             ...glob(__DIR__.'/Components/*/resources/views', GLOB_ONLYDIR) ?: [],
         ], 'mail-components');
+
+        $this->loadTranslationsFrom(__DIR__.'/lang', 'mail-components');
 
         View::composer('mail::layout', MarkdownTheme::class);
     }
@@ -132,5 +134,9 @@ class MailComponentsServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/config/mail_components.php' => config_path('mail_components.php'),
         ], 'mail-config');
+
+        $this->publishes([
+            __DIR__.'/lang' => $this->app->langPath('vendor/mail-components'),
+        ], 'mail-lang');
     }
 }
