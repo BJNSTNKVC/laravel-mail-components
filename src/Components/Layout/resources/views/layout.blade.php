@@ -29,7 +29,7 @@
         @if($font)
             <!--[if !mso]><!-->
             @if(Str::contains($font, '<link'))
-                {{ $font }}
+                {!! $font !!}
             @else
                 <link href="{{ $font }}" rel="stylesheet">
             @endif

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Text the components write on their own, such as the Footer component's copyright line and the description of the Header component's logo, comes from translation files under the `mail-components` namespace, which apps can publish with the `mail-lang` tag to change or translate. Languages without a translation use English.
 - The Table component's headers are marked as such, so screen readers read them along with the cells.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
+- `:font="false"` on the Layout component leaves out the web font set in the config.
+- A docs page for the Layout component.
 
 ### Changed
 
@@ -60,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Image component no longer sends `auto` as its width or height, which isn't a valid size in email.
 - Screen readers no longer announce the tables that lay out an email as data, and skip the space between sections and the dot in the Footer component.
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
+- The Layout component's `font` accepts a `<link>` tag, instead of showing it as text.
 - Wide images and tables no longer stretch the email past the screen on phones.
 - In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the New Line component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.

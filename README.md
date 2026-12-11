@@ -245,38 +245,14 @@ package never registers them, so those emails keep working as Laravel ships them
 
 #### Layout
 
-Layout component is a base of every mail. It centers the mail content in a 600px wide column, and stacks grid columns on
-small screens in clients that support media queries.
-
-List of all properties Layout component accepts is as follows:
-
-| Property    | Description                                                                                                  |
-|-------------|--------------------------------------------------------------------------------------------------------------|
-| background  | Layout Background color (accepts all [color values](https://www.w3schools.com/cssref/css_colors_legal.asp)). |
-| color       | Text color (defaults to the theme's `text`).                                                                 |
-| title       | Layout title.                                                                                                |
-| font        | Layout font url, for a web font (none by default).                                                           |
-| font-family | Layout font family (defaults to the theme's `font`).                                                         |
-| lang        | Language of the email (defaults to the app's locale).                                                        |
-| dir         | Direction its text is read in, `ltr` or `rtl` (defaults to the one of the language).                         |
-
-In order to render the component, use the following syntax:
-
 ```blade
-<x-email::layout>
+<x-email::layout title="Welcome">
     ...
 </x-email::layout>
 ```
 
-If you'd like to add additional content to the `<head>` tag of the layout, use the following syntax:
-
-```blade
-<x-email::layout>
-    <x-slot:head>
-        ...
-    </x-slot>
-</x-email::layout>
-```
+The base of every email, which centers your content in a 600px wide column and sets its background, font and language.
+See the [Layout docs](src/Components/Layout/docs/README.md) for everything it does.
 
 #### Header
 
