@@ -143,6 +143,7 @@ class EmailClientRulesTest extends TestCase
             ],
             'layout' => [
                 '<x-email::layout>Lorem ipsum</x-email::layout>',
+                '<x-email::layout preview="Lorem & ipsum">Lorem ipsum</x-email::layout>',
                 '<x-email::layout background="transparent" font="https://example.com/font.css" lang="ar">Lorem ipsum</x-email::layout>',
                 '<x-email::layout background="rgb(254, 243, 199)" color="primary" font="<link href=\'https://example.com/font.css\' rel=\'stylesheet\'>" font-family="Roboto, Verdana">Lorem ipsum</x-email::layout>',
             ],

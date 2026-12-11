@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Layout\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Helpers\PlainText;
 use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
 use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
@@ -172,6 +173,51 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
+    public function it_starts_with_its_preview_text(): void
+    {
+        $html = (string) $this->blade('<x-email::layout title="Welcome" preview="Lorem ipsum">Dolor</x-email::layout>');
+
+        $this->assertMatchesRegularExpression('/<body[^>]*>\s*<div style="display: none;[^"]*mso-hide: all;">\s*Lorem ipsum &#847;/', $html);
+        $this->assertSame(1, substr_count($html, 'Lorem ipsum'));
+    }
+
+    #[Test]
+    #[DataProvider('missingPreviews')]
+    public function it_renders_no_preview_text_unless_given(string $attributes): void
+    {
+        $this->blade('<x-email::layout '.$attributes.' />')
+            ->assertDontSee('mso-hide', false)
+            ->assertDontSee('&#847;', false)
+            ->assertDontSee('preview', false);
+    }
+
+    #[Test]
+    public function it_escapes_its_preview_text(): void
+    {
+        $this->blade('<x-email::layout :preview="$preview" />', ['preview' => 'John & <b>Jane</b>'])
+            ->assertSee('John &amp; &lt;b&gt;Jane&lt;/b&gt;', false)
+            ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    #[DataProvider('previews')]
+    public function it_fills_a_short_preview_text(int $length, int $expected): void
+    {
+        $html = (string) $this->blade('<x-email::layout :preview="$preview" />', ['preview' => str_repeat('é', $length)]);
+
+        $this->assertSame($expected, substr_count($html, ' &#847;&zwnj;&nbsp;'));
+    }
+
+    #[Test]
+    public function it_leaves_its_preview_text_out_of_the_plain_text(): void
+    {
+        $blade = '<x-email::layout preview="Lorem ipsum"><p>Dolor</p></x-email::layout>';
+
+        $this->assertSame('Dolor', $this->text($blade));
+        $this->assertSame('Dolor', PlainText::from((string) $this->blade($blade)));
+    }
+
+    #[Test]
     public function it_links_a_font_only_when_given(): void
     {
         $this->blade('<x-email::layout />')->assertDontSee('<link', false);
@@ -300,6 +346,34 @@ class LayoutTest extends TestCase
             'text color of its own' => ['color="#333333"', 'dark-text-text'],
             'background of its own' => ['background="#fef3c7"', 'dark-keep'],
             'transparent background' => ['background="transparent"', 'dark-text-text'],
+        ];
+    }
+
+    /**
+     * Attributes that give no preview text.
+     *
+     * @return array<string, array{string}>
+     */
+    public static function missingPreviews(): array
+    {
+        return [
+            'none' => [''],
+            'empty' => ['preview=""'],
+            'null' => [':preview="null"'],
+        ];
+    }
+
+    /**
+     * Lengths of a preview text and the characters filling it.
+     *
+     * @return array<string, array{int, int}>
+     */
+    public static function previews(): array
+    {
+        return [
+            'short' => [50, 100],
+            'as long as inboxes show' => [150, 0],
+            'longer' => [200, 0],
         ];
     }
 

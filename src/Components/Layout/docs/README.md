@@ -59,6 +59,7 @@ email's font and text color. The Layout adds no space to the sides, so wrap long
 | `background`  | `layout.background` config | Background of the email, as a theme color's name or a CSS color.  |
 | `color`       | `layout.color` config      | Text color, as a theme color's name or a CSS color.               |
 | `title`       | The app's name             | Title of the email, which screen readers announce.                |
+| `preview`     | None                       | Text inboxes show next to the subject.                            |
 | `font`        | `layout.font_link` config  | Web font to load, as the address of its stylesheet or a `<link>`. |
 | `font-family` | `theme.font` config        | Font family of the email, followed by `sans-serif`.               |
 | `lang`        | The app's locale           | Language the email is written in, such as `es`.                   |
@@ -98,6 +99,24 @@ The config values live in `mail_components.php`. The Layout's own section looks 
 ```
 
 Some clients ignore the `<head>`, so use it to adapt the email and keep its main styles in `style` attributes.
+
+## Preview text
+
+Inboxes show a line of text next to each subject. Without a `preview`, they take the first text of the email, which is
+often the description of your logo. Set it to tell readers why the email matters before they open it:
+
+```blade
+<x-email::layout title="Verify your email" preview="Confirm your address to finish setting up your account.">
+    ...
+</x-email::layout>
+```
+
+To use values of your own, pass a variable with `:preview="$preview"`. It is plain text, so HTML in it shows as written.
+
+The text is hidden once the email is open, and screen readers and the plain-text version skip it. Inboxes cut it off at
+different lengths, often after 40 to 100 characters, so start with what matters most. When it is shorter than 150
+characters, the Layout adds invisible ones after it, which keep the first words of the email from showing up behind it.
+Some inboxes, such as Apple Mail, may show a summary of their own instead.
 
 ## Colors
 
@@ -168,8 +187,8 @@ See [Classic Outlook](../../../../README.md#classic-outlook) for what looks diff
 ## Plain text
 
 Emails built from the Layout are sent with a plain-text version, made from the same template. The Layout adds nothing to
-it, so it holds your content alone, without the `title`. See [Plain text](../../../../README.md#plain-text) for how it
-is made and for turning it off.
+it, so it holds your content alone, without the `title` and `preview`. See
+[Plain text](../../../../README.md#plain-text) for how it is made and for turning it off.
 
 ## Accessibility
 

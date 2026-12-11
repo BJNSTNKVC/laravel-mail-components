@@ -42,6 +42,8 @@ class Layout extends Component
         public ?string $color = null,
         /** Title of the email, defaulting to the app's name. */
         public ?string $title = null,
+        /** Text inboxes show next to the subject. */
+        public readonly ?string $preview = null,
         /** Address or link tag of a web font. */
         public ?string $font = null,
         /** Font family of the email, defaulting to the theme's. */
