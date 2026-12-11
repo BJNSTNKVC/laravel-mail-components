@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `:font="false"` on the Layout component leaves out the web font set in the config.
 - A `preview` attribute for the Layout component sets the preview text inboxes show next to the subject.
 - A docs page for the Layout component.
+- A docs page for the Spacer component.
 
 ### Changed
 
