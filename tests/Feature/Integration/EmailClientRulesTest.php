@@ -116,6 +116,7 @@ class EmailClientRulesTest extends TestCase
                 '<x-email::button url="https://example.com" color="blue-t" title="Open" />',
                 '<x-email::button url="https://example.com" color="rgb(79, 70, 229)" radius="8" title="Open" />',
                 '<x-email::button url="https://example.com" color="transparent" title="Open" />',
+                '<x-email::button url="https://example.com" width="120" height="50" text-color="text" target="_self"><strong>Open</strong></x-email::button>',
             ],
             'content' => [
                 '<x-email::content>Lorem ipsum</x-email::content>',

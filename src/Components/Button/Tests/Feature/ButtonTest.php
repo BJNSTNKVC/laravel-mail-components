@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Button\Tests\Feature;
 
-use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
+use Bjnstnkvc\MailComponents\Tests\Concerns\ChecksEmailClientRules;
 use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\Test;
 
 class ButtonTest extends TestCase
 {
-    use ReadsEmailsLikeOutlook;
+    use ChecksEmailClientRules;
     use SendsEmails;
 
     #[Test]
@@ -41,11 +41,13 @@ class ButtonTest extends TestCase
 
     #[Test]
     #[DataProvider('urls')]
-    public function it_links_to_the_same_url_in_classic_outlook(string $url, string $expected): void
+    public function it_links_to_the_same_url_in_every_client(string $url, string $expected): void
     {
-        $html = (string) $this->blade('<x-email::button :url="$url" />', ['url' => $url]);
+        $html = (string) $this->blade('<x-email::button :url="$url" title="Open" />', ['url' => $url]);
 
+        $this->assertStringContainsString(sprintf('href="%s"', $expected), $this->others($html));
         $this->assertStringContainsString(sprintf('href="%s"', $expected), $this->outlook($html));
+        $this->assertFollowsEmailClientRules($html);
     }
 
     #[Test]
@@ -59,9 +61,48 @@ class ButtonTest extends TestCase
     }
 
     #[Test]
-    public function it_renders_the_title_without_a_slot(): void
+    #[DataProvider('slots')]
+    public function it_renders_the_title_without_a_slot(string $slot, string $expected): void
     {
-        $this->blade('<x-email::button url="https://example.com" title="Open" />')->assertSee('Open');
+        $html = (string) $this->blade('<x-email::button url="https://example.com" title="Open">'.$slot.'</x-email::button>');
+
+        $this->assertSame($expected, trim(strip_tags($this->others($html))));
+        $this->assertSame($expected, trim(strip_tags($this->outlook($html))));
+    }
+
+    #[Test]
+    #[DataProvider('titles')]
+    public function it_escapes_the_title_but_not_its_slot(string $title, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::button url="https://example.com" :title="$title" />', ['title' => $title]);
+
+        $this->assertStringContainsString($expected, $this->others($html));
+        $this->assertStringContainsString($expected, $this->outlook($html));
+
+        $this->blade('<x-email::button url="https://example.com"><em>Open</em></x-email::button>')->assertSee('<em>Open</em>', false);
+    }
+
+    #[Test]
+    public function it_breaks_its_label_only_between_words(): void
+    {
+        $this->blade('<x-email::button url="https://example.com" title="Open" />')->assertSee('word-break: normal;', false);
+    }
+
+    #[Test]
+    public function it_uses_the_font_of_the_layout(): void
+    {
+        $this->blade('<x-email::layout font-family="Georgia"><x-email::button url="https://example.com" title="Open" /></x-email::layout>')
+            ->assertSee('font-family: Georgia, sans-serif; font-size: 16px; font-weight: bold;', false)
+            ->assertSee('padding: 8px 10px; font-family: Georgia, sans-serif;', false);
+    }
+
+    #[Test]
+    public function it_takes_its_settings_from_the_config(): void
+    {
+        config(['mail_components.button' => ['width' => 120, 'height' => 50, 'color' => 'red']]);
+
+        $this->blade('<x-email::button url="https://example.com" title="Open" />')
+            ->assertSee('width: 120px; height: 50px; background-color: #d62d30;', false);
     }
 
     #[Test]
@@ -206,6 +247,17 @@ class ButtonTest extends TestCase
     }
 
     #[Test]
+    public function it_opens_in_a_new_tab_unless_told_otherwise(): void
+    {
+        $this->blade('<x-email::button url="https://example.com" title="Open" />')->assertSee('rel="noopener" target="_blank"', false);
+
+        $html = (string) $this->blade('<x-email::button url="https://example.com" title="Open" rel="nofollow" target="_self" />');
+
+        $this->assertStringContainsString('rel="nofollow" target="_self"', $html);
+        $this->assertFollowsEmailClientRules($html);
+    }
+
+    #[Test]
     #[DataProvider('texts')]
     public function it_renders_its_label_and_url_as_text(string $blade, string $expected): void
     {
@@ -213,7 +265,7 @@ class ButtonTest extends TestCase
     }
 
     /**
-     * Addresses and how classic Outlook gets them.
+     * Addresses and how they end up in a link.
      *
      * @return array<string, array{string, string}>
      */
@@ -222,6 +274,37 @@ class ButtonTest extends TestCase
         return [
             'plain' => ['https://example.com?a=1&b=2', 'https://example.com?a=1&amp;b=2'],
             'escaped' => ['https://example.com?a=1&amp;b=2', 'https://example.com?a=1&amp;b=2'],
+            'quote' => ['https://example.com?a="><b>', 'https://example.com?a=&quot;&gt;&lt;b&gt;'],
+        ];
+    }
+
+    /**
+     * Slots and the label they give a button titled 'Open'.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function slots(): array
+    {
+        return [
+            'none' => ['', 'Open'],
+            'spaces' => [' ', 'Open'],
+            'only a comment' => ['<!-- Label -->', 'Open'],
+            'text' => ['Read more', 'Read more'],
+            'zero' => ['0', '0'],
+        ];
+    }
+
+    /**
+     * Titles and how they end up in a label.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function titles(): array
+    {
+        return [
+            'markup' => ['<em>Open</em>', '&lt;em&gt;Open&lt;/em&gt;'],
+            'special character' => ['Terms & conditions', 'Terms &amp; conditions'],
+            'escaped' => ['Terms &amp; conditions', 'Terms &amp; conditions'],
         ];
     }
 
@@ -346,6 +429,8 @@ class ButtonTest extends TestCase
         return [
             'slot' => ['<x-email::button url="https://example.com">Open</x-email::button>', 'Open: https://example.com'],
             'title' => ['<x-email::button url="https://example.com" title="Open" />', 'Open: https://example.com'],
+            'title with markup' => ['<x-email::button url="https://example.com" title="Less < <b>more</b>" />', 'Less < <b>more</b>: https://example.com'],
+            'only a comment' => ['<x-email::button url="https://example.com" title="Open"><!-- Label --></x-email::button>', 'Open: https://example.com'],
             'markup' => ['<x-email::button url="https://example.com"><h1>Open</h1> <img src="a.png" alt="now"></x-email::button>', 'Open now: https://example.com'],
             'escaped url' => ['<x-email::button url="https://example.com?a=1&amp;b=2" title="Open" />', 'Open: https://example.com?a=1&b=2'],
             'unescaped url' => ['<x-email::button url="https://example.com?a=1&copy=2" title="Open" />', 'Open: https://example.com?a=1&copy=2'],
