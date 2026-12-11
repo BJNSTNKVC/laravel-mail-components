@@ -1,0 +1,27 @@
+* text=auto eol=lf
+
+*.php text
+*.css text
+*.json text
+*.md text
+*.xml text
+*.yml text
+*.yaml text
+*.dist text
+*.dockerfile text
+*.sh text
+*.svg text
+.gitattributes text
+.gitignore text
+.env.example text
+LICENSE text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.gz binary
