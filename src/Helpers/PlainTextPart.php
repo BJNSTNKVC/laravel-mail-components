@@ -6,8 +6,7 @@ namespace Bjnstnkvc\MailComponents\Helpers;
 
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Mail\Message;
-use Illuminate\View\Factory;
-use Illuminate\View\FileViewFinder;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\Mime\Email;
 use WeakMap;
@@ -27,6 +26,11 @@ class PlainTextPart
     private WeakMap $emails;
 
     /**
+     * Whether the plain-text version is being rendered.
+     */
+    private bool $rendering = false;
+
+    /**
      * Create a new class instance.
      */
     public function __construct()
@@ -35,14 +39,25 @@ class PlainTextPart
     }
 
     /**
-     * Remember the view an email is rendered from.
+     * Remember the view of an email, or switch to text views.
      */
     public function compose(View $view): void
     {
-        $message = $view->getData()['message'] ?? null;
-
         /** @var view-string $name */
         $name = $view->name();
+
+        if ($this->rendering) {
+            $text = dirname($view->getPath()).'/text/'.basename($view->getPath());
+
+            // A component without a text view has its HTML read instead.
+            if (Str::startsWith($name, ['mail-components::', 'components.mail.']) && is_file($text)) {
+                $view->setPath($text);
+            }
+
+            return;
+        }
+
+        $message = $view->getData()['message'] ?? null;
 
         // Views included by the email get the same message, after the email itself.
         if ($message instanceof Message) {
@@ -86,21 +101,13 @@ class PlainTextPart
      */
     private function render(string $view, array $data): string
     {
-        $factory = app(Factory::class);
-        $finder = $factory->getFinder();
-
-        /** @var array<string, list<string>> $hints */
-        $hints = $finder instanceof FileViewFinder ? $finder->getHints() : [];
-        $html = $hints['mail-components'] ?? [];
-        $text = array_map(fn (string $path): string => $path.'/text', $html);
-
-        $factory->replaceNamespace('mail-components', [...$text, ...$html])->flushFinderCache();
+        $this->rendering = true;
 
         try {
             // Images the view embeds are attached already, so this message goes nowhere.
-            return $factory->make($view, [...$data, 'message' => new Message(new Email)])->render();
+            return view($view, [...$data, 'message' => new Message(new Email)])->render();
         } finally {
-            $factory->replaceNamespace('mail-components', $html)->flushFinderCache();
+            $this->rendering = false;
         }
     }
 }

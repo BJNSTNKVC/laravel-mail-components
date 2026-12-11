@@ -823,39 +823,45 @@ now, our email looks as follows:
 
 ### Publishing
 
-The commands below change the published config, so [publish the config file](#config) first.
+When a component needs to change beyond its options, copy it into your app:
 
-You can publish all components class and view using artisan the following command:
+    php artisan mail-components:publish Header Footer Table
 
-    php artisan components:publish
+Leave the names out to copy every component your config lists:
 
-Optionally, you can pass component name as an argument, which will publish only those components.
+    php artisan mail-components:publish
 
-    php artisan components:publish Header Footer Table
+Each copied component gets three files, e.g. for the Button:
 
-From this point on, you can change the published component class and view to your liking. Components that use it inside
+| File                                                    | What it is                                                                     |
+|---------------------------------------------------------|--------------------------------------------------------------------------------|
+| `app/View/Components/Mail/Button.php`                   | The class with the component's options                                         |
+| `resources/views/components/mail/button.blade.php`      | The HTML                                                                       |
+| `resources/views/components/mail/text/button.blade.php` | The [plain-text version](#plain-text). Delete it to have the HTML read instead |
+
+The command also points the component at its copy in `config/mail_components.php`, publishing that file first if your app
+doesn't have it. Your emails keep their tags, and look the same until you change the copy. Components that use it inside
 their own templates, such as the Button in the Hero, pick up your copy too.
+
+Files you already have are kept, and `--force` overwrites them with the package's.
 
 ### Restoring
 
-If by any chance you'd like to restore the components default settings, use the following artisan command:
+Go back to the package's components with:
 
-    php artisan components:restore
+    php artisan mail-components:restore Header Footer Table
 
-Optionally, you can pass component name as an argument, which will restore only those components.
+Leave the names out to restore every copied component:
 
-    php artisan components:restore Header Footer Table
+    php artisan mail-components:restore
 
-Additionally, if you'd like to remove previously published components class and views, you can attach `--delete` option:
+Your copies stay in the app, so publishing the component again brings them back. To remove them as well, changes included,
+add `--delete`:
 
-    php artisan components:restore --delete
+    php artisan mail-components:restore Header Footer Table --delete
 
-or
-
-    php artisan components:restore Header Footer Table --delete
-
-> **Note:** You might need to clear config cache using `php artisan cache:clear` command after you publish or restore
-> the components.
+> **Note:** Both commands clear the compiled views. If your app caches its config, run `php artisan config:clear` too, and
+> `php artisan queue:restart` if it sends emails from a queue.
 
 ## Local development
 

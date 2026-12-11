@@ -12,9 +12,6 @@ return RectorConfig::configure()
     ->withRootFiles()
     ->withSkip([
         '*.blade.php',
-        __DIR__.'/src/Console/Commands/PublishesComponents.php',
-        __DIR__.'/src/Console/Commands/RestoresComponents.php',
-        __DIR__.'/src/Helpers/Publisher.php',
         __DIR__.'/src/Components/Button/View/Components/Button.php',
         __DIR__.'/src/Components/Content/View/Components/Content.php',
         __DIR__.'/src/Components/Footer/View/Components/Footer.php',

@@ -18,12 +18,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `mail-components::theme` theme for Laravel's markdown emails and notifications, which makes them look like the components in light and dark mode. It comes from the package, uses the same settings as the components and needs no publishing. Turn it on with `MAIL_MARKDOWN_THEME=mail-components::theme`.
 - Laravel's markdown button accepts every button color of the theme, e.g. `color="blue-t"`, when using the package's theme.
 - A plain-text version of every email built from the Layout component, made from the same template when the email is sent. Emails with a `text` view of their own keep it. Set `plain_text` to `false` in the config file to turn it off.
+- `mail-components:publish` copies a component's plain-text version along with its class and view, so an unchanged copy sends the same email as the package. Without that file, the text is read from the copy's HTML.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed
 
 - The package needs PHP 8.3 or newer and Laravel 12 or 13.
-- `components:publish` and `components:restore` need the config file to be published first, as they no longer fall back to changing the package's own copy in `vendor`.
+- `components:publish` and `components:restore` are now `mail-components:publish` and `mail-components:restore`, so they no longer clash with the commands of the form components package.
+- Copied component classes go to `app/View/Components/Mail` instead of `app/View/Components/Form`, where they could overwrite copies of the form components.
+- Publishing a component again keeps the files the app already has, points the config at them and adds the ones that are missing. Component names the package doesn't have stop both commands with an error.
 - Each component has its own folder under `src/Components`, with its class in `View/Components`, its view in `resources/views` and its tests in `Tests`.
 - Component classes moved from `Bjnstnkvc\MailComponents\View\Components\Mail` to `Bjnstnkvc\MailComponents\Components\<Name>\View\Components`, e.g. `Bjnstnkvc\MailComponents\Components\Button\View\Components\Button`. A config file published before needs the new class names.
 - Component tags start with `email::` instead of `mail::`, e.g. `<x-email::button>`. A config file published before needs `'prefix' => 'email'`, and a prefix and separator that form `mail::` fall back to `email::`. Run `php artisan view:clear` after upgrading, so emails compiled before stop using the old tags.
@@ -56,8 +59,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.
-- `components:publish` and `components:restore` work on Linux and macOS, where their Windows-style paths didn't resolve.
-- Passing component names to `components:publish` and `components:restore` no longer fails.
+- Copying and restoring components works on Linux and macOS, where the Windows-style paths of the commands didn't resolve.
+- Passing component names to the publish and restore commands no longer fails.
+- Publishing a component in an app without a config file publishes the config first, instead of changing the package's own copy in `vendor`.
+- Publishing and restoring clear the compiled views, so emails rendered before switch to the right component.
+- Restoring without any copied components no longer fails.
 
 ## [1.1.5] - 2024-11-25
 
