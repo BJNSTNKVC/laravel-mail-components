@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\MailComponents\Components\Button\Tests\Feature;
 
 use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -12,6 +13,7 @@ use PHPUnit\Framework\Attributes\Test;
 class ButtonTest extends TestCase
 {
     use ReadsEmailsLikeOutlook;
+    use SendsEmails;
 
     #[Test]
     public function it_renders_a_button(): void
@@ -190,6 +192,13 @@ class ButtonTest extends TestCase
             ->assertSeeInOrder(['<a', 'text-decoration: none; letter-spacing: 1px;"', 'id="open"', 'href="https://example.com"'], false);
     }
 
+    #[Test]
+    #[DataProvider('texts')]
+    public function it_renders_its_label_and_url_as_text(string $blade, string $expected): void
+    {
+        $this->assertSame($expected, $this->text($blade));
+    }
+
     /**
      * Addresses and how classic Outlook gets them.
      *
@@ -293,6 +302,23 @@ class ButtonTest extends TestCase
             'squared' => [0, '0px', '0%'],
             'squared text' => ['0', '0px', '0%'],
             'round' => [100, '100px', '50%'],
+        ];
+    }
+
+    /**
+     * Buttons and the text they send.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function texts(): array
+    {
+        return [
+            'slot' => ['<x-email::button url="https://example.com">Open</x-email::button>', 'Open: https://example.com'],
+            'title' => ['<x-email::button url="https://example.com" title="Open" />', 'Open: https://example.com'],
+            'markup' => ['<x-email::button url="https://example.com"><h1>Open</h1> <img src="a.png" alt="now"></x-email::button>', 'Open now: https://example.com'],
+            'escaped url' => ['<x-email::button url="https://example.com?a=1&amp;b=2" title="Open" />', 'Open: https://example.com?a=1&b=2'],
+            'unescaped url' => ['<x-email::button url="https://example.com?a=1&copy=2" title="Open" />', 'Open: https://example.com?a=1&copy=2'],
+            'without a label' => ['<x-email::button url="https://example.com" />', 'https://example.com'],
         ];
     }
 }

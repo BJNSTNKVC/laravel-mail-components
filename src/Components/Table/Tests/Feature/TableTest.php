@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Table\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use Illuminate\Support\Collection;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -11,6 +12,8 @@ use PHPUnit\Framework\Attributes\Test;
 
 class TableTest extends TestCase
 {
+    use SendsEmails;
+
     #[Test]
     public function it_renders_an_empty_table(): void
     {
@@ -104,6 +107,26 @@ class TableTest extends TestCase
             '>John</td>', '>Doe</td>',
             '>Jane</td>', '>Doe</td>',
         ], false);
+    }
+
+    #[Test]
+    public function it_renders_its_rows_as_text(): void
+    {
+        $this->assertSame(
+            "First name: John\nLast name: Doe\n\nFirst name: Jane\nLast name: Doe",
+            $this->text('<x-email::table headers="first_name, Last name" columns="1:John|Doe, 2:Jane|Doe" />'),
+        );
+        $this->assertSame("#1\nName: John\n\n#2\nName: Jane", $this->text('<x-email::table headers="Name" columns="John, Jane" row-index="true" />'));
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_renders_records_as_text(mixed $model): void
+    {
+        $this->assertSame(
+            "First name: John\nEmail: john@example.com\n\nFirst name: Jane\nEmail: jane@example.com",
+            $this->text('<x-email::table :model="$model" />', ['model' => $model]),
+        );
     }
 
     /**

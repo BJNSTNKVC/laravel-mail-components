@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Header\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class HeaderTest extends TestCase
 {
+    use SendsEmails;
+
     #[Test]
     public function it_renders_a_header(): void
     {
@@ -39,5 +42,14 @@ class HeaderTest extends TestCase
         $this->blade('<x-email::header show-logo="false">Lorem ipsum</x-email::header>')
             ->assertDontSee('<img', false)
             ->assertSee('Lorem ipsum');
+    }
+
+    #[Test]
+    public function it_renders_the_app_as_text(): void
+    {
+        config(['app.name' => 'Freddie']);
+
+        $this->assertSame("Freddie: https://example.com\n\nLorem ipsum", $this->text('<x-email::header app-url="https://example.com">Lorem ipsum</x-email::header>'));
+        $this->assertSame('Lorem ipsum', $this->text('<x-email::header show-logo="false">Lorem ipsum</x-email::header>'));
     }
 }

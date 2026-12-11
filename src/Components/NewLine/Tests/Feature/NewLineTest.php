@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\NewLine\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class NewLineTest extends TestCase
 {
+    use SendsEmails;
+
     #[Test]
     public function it_renders_a_new_line(): void
     {
@@ -31,5 +34,11 @@ class NewLineTest extends TestCase
         $this->blade('<x-email::new-line background="#ffffff" />')
             ->assertSee('bgcolor="#ffffff"', false)
             ->assertSee('background-color: #ffffff;', false);
+    }
+
+    #[Test]
+    public function it_breaks_a_line_of_text(): void
+    {
+        $this->assertSame("Lorem\nipsum", $this->text('Lorem <x-email::new-line /> ipsum'));
     }
 }

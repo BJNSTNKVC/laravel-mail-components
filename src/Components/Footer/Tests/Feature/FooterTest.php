@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Footer\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class FooterTest extends TestCase
 {
+    use SendsEmails;
+
     #[Test]
     public function it_renders_a_footer(): void
     {
@@ -66,5 +69,23 @@ class FooterTest extends TestCase
     public function it_hides_the_copyright(): void
     {
         $this->blade('<x-email::footer show-copyright="false" />')->assertDontSee('Copyright');
+    }
+
+    #[Test]
+    public function it_renders_its_details_as_text(): void
+    {
+        config(['app.name' => 'Freddie']);
+
+        $this->assertSame(
+            sprintf("Lorem ipsum\n\njohn@example.com\n\nRome • +1 555 0100\n\nCopyright © %s Freddie. All rights reserved.", date('Y')),
+            $this->text('<x-email::footer email="john@example.com" city="Rome" phone="+1 555 0100">Lorem ipsum</x-email::footer>'),
+        );
+    }
+
+    #[Test]
+    public function it_leaves_out_details_it_does_not_have_in_the_text(): void
+    {
+        $this->assertSame('+1 555 0100', $this->text('<x-email::footer phone="+1 555 0100" show-copyright="false" />'));
+        $this->assertSame('', $this->text('<x-email::footer show="false">Lorem ipsum</x-email::footer>'));
     }
 }

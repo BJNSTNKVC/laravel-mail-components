@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Classic Outlook for Windows shows buttons with their shape, color and rounded corners, the Hero component's background image, and the email at its 600px width.
 - A `mail-components::theme` theme for Laravel's markdown emails and notifications, which makes them look like the components in light and dark mode. It comes from the package, uses the same settings as the components and needs no publishing. Turn it on with `MAIL_MARKDOWN_THEME=mail-components::theme`.
 - Laravel's markdown button accepts every button color of the theme, e.g. `color="blue-t"`, when using the package's theme.
+- A plain-text version of every email built from the Layout component, made from the same template when the email is sent. Emails with a `text` view of their own keep it. Set `plain_text` to `false` in the config file to turn it off.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed

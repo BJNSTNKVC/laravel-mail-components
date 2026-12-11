@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\MailComponents\Components\Layout\Tests\Feature;
 
 use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -12,6 +13,7 @@ use PHPUnit\Framework\Attributes\Test;
 class LayoutTest extends TestCase
 {
     use ReadsEmailsLikeOutlook;
+    use SendsEmails;
 
     #[Test]
     public function it_renders_a_layout(): void
@@ -193,6 +195,12 @@ class LayoutTest extends TestCase
         $this->assertStringContainsString('@media', $html);
         $this->assertStringNotContainsString('.button', $html);
         $this->assertStringNotContainsString('font-family', strstr($html, '<body', true) ?: $html);
+    }
+
+    #[Test]
+    public function it_renders_only_its_slot_as_text(): void
+    {
+        $this->assertSame("Lorem\n\nIpsum", $this->text('Lorem <p>Ipsum</p>'));
     }
 
     /**
