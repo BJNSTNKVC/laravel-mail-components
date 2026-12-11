@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The package needs PHP 8.3 or newer and Laravel 12 or 13.
 - `components:publish` and `components:restore` need the config file to be published first, as they no longer fall back to changing the package's own copy in `vendor`.
+- Each component has its own folder under `src/Components`, with its class in `View/Components`, its view in `resources/views` and its tests in `Tests`.
+- Component classes moved from `Bjnstnkvc\MailComponents\View\Components\Mail` to `Bjnstnkvc\MailComponents\Components\<Name>\View\Components`, e.g. `Bjnstnkvc\MailComponents\Components\Button\View\Components\Button`. A config file published before needs the new class names.
+- Component views are named `mail-components::<name>` instead of `mail-components::mail.<name>`.
 
 ### Fixed
 

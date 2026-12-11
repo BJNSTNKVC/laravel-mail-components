@@ -2,11 +2,11 @@
 
 namespace Bjnstnkvc\MailComponents;
 
+use Bjnstnkvc\MailComponents\Components\Button\View\Components\Button;
+use Bjnstnkvc\MailComponents\Components\Content\View\Components\Content;
+use Bjnstnkvc\MailComponents\Components\NewLine\View\Components\NewLine;
 use Bjnstnkvc\MailComponents\Console\Commands\PublishesComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\RestoresComponents;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Button;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Content;
-use Bjnstnkvc\MailComponents\View\Components\Mail\NewLine;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
@@ -45,11 +45,11 @@ class MailComponentsServiceProvider extends ServiceProvider
     }
 
     /**
-     * Boot all blade files from resources.
+     * Boot the views kept in each component's folder.
      */
     private function bootResources(): void
     {
-        $this->loadViewsFrom(__DIR__.'/resources/views/components', 'mail-components');
+        $this->loadViewsFrom(glob(__DIR__.'/Components/*/resources/views', GLOB_ONLYDIR) ?: [], 'mail-components');
     }
 
     /**

@@ -34,7 +34,7 @@ class RestoresComponentsTest extends TestCase
             ->doesntExpectOutput('Successfully restored Footer component class!')
             ->assertSuccessful();
 
-        $this->assertStringContainsString('use Bjnstnkvc\MailComponents\View\Components\Mail\Header;', $this->publishedConfig());
+        $this->assertStringContainsString('use Bjnstnkvc\MailComponents\Components\Header\View\Components\Header;', $this->publishedConfig());
         $this->assertStringContainsString('use App\View\Components\Form\Footer;', $this->publishedConfig());
     }
 

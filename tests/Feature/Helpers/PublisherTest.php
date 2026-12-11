@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Tests\Feature\Helpers;
 
+use Bjnstnkvc\MailComponents\Components\Button\View\Components\Button;
+use Bjnstnkvc\MailComponents\Components\Table\View\Components\Table;
 use Bjnstnkvc\MailComponents\Helpers\Publisher;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Button;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Table;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;

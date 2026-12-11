@@ -1,16 +1,16 @@
 <?php
 
-use Bjnstnkvc\MailComponents\View\Components\Mail\Button;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Content;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Footer;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Grid;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Header;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Hero;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Image;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Layout;
-use Bjnstnkvc\MailComponents\View\Components\Mail\NewLine;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Subcopy;
-use Bjnstnkvc\MailComponents\View\Components\Mail\Table;
+use Bjnstnkvc\MailComponents\Components\Button\View\Components\Button;
+use Bjnstnkvc\MailComponents\Components\Content\View\Components\Content;
+use Bjnstnkvc\MailComponents\Components\Footer\View\Components\Footer;
+use Bjnstnkvc\MailComponents\Components\Grid\View\Components\Grid;
+use Bjnstnkvc\MailComponents\Components\Header\View\Components\Header;
+use Bjnstnkvc\MailComponents\Components\Hero\View\Components\Hero;
+use Bjnstnkvc\MailComponents\Components\Image\View\Components\Image;
+use Bjnstnkvc\MailComponents\Components\Layout\View\Components\Layout;
+use Bjnstnkvc\MailComponents\Components\NewLine\View\Components\NewLine;
+use Bjnstnkvc\MailComponents\Components\Subcopy\View\Components\Subcopy;
+use Bjnstnkvc\MailComponents\Components\Table\View\Components\Table;
 
 return [
 
