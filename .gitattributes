@@ -1,6 +1,7 @@
 * text=auto eol=lf
 
 /src/Components/*/Tests export-ignore
+/src/Components/*/docs export-ignore
 
 *.php text
 *.css text

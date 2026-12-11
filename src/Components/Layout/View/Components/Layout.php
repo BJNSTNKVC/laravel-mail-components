@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\MailComponents\Components\Layout\View\Components;
 
 use Bjnstnkvc\MailComponents\Helpers\Theme;
-use Closure;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -21,72 +23,51 @@ class Layout extends Component
     private const array RTL_SCRIPTS = ['adlm', 'arab', 'hebr', 'nkoo', 'rohg', 'syrc', 'thaa'];
 
     /**
-     * @var string Layout Background color.
-     */
-    public $background;
-
-    /**
      * Class for the background in dark mode.
      */
-    public string $dark;
-
-    /**
-     * Text color.
-     */
-    public string $color;
+    public readonly string $dark;
 
     /**
      * Class for the text in dark mode.
      */
-    public string $darkText;
-
-    /**
-     * @var string Layout Header title.
-     */
-    public $title;
-
-    /**
-     * @var string|null Layout Header font.
-     */
-    public $font;
-
-    /**
-     * @var string Layout Header font family.
-     */
-    public $fontFamily;
-
-    /**
-     * @var string|null Head Slot.
-     */
-    public $head;
-
-    /**
-     * Language of the email.
-     */
-    public string $lang;
-
-    /**
-     * Direction its text is read in.
-     */
-    public string $dir;
+    public readonly string $darkText;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($background = null, ?string $color = null, $title = null, $font = null, $fontFamily = null, $head = null, ?string $lang = null, ?string $dir = null)
-    {
-        $this->background = Theme::color($background ?: config('mail_components.layout.background'));
-        $this->dark = Theme::dark('bg', $background ?: config('mail_components.layout.background'));
-        $this->color = Theme::color($color ?: config('mail_components.layout.color', 'text'));
+    public function __construct(
+        /** Background color, or the name of a theme color. */
+        public ?string $background = null,
+        /** Text color, or the name of a theme color. */
+        public ?string $color = null,
+        /** Title of the email, defaulting to the app's name. */
+        public ?string $title = null,
+        /** Address or link tag of a web font. */
+        public ?string $font = null,
+        /** Font family of the email, defaulting to the theme's. */
+        public ?string $fontFamily = null,
+        /** Markup added to the head of the email. */
+        public readonly Htmlable|string|null $head = null,
+        /** Language of the email, defaulting to the app's locale. */
+        public ?string $lang = null,
+        /** Direction its text is read in: ltr or rtl. */
+        public ?string $dir = null,
+    ) {
+        /** @var string|null $link */
+        $link = config('mail_components.layout.font_link');
+
+        $background = $background ?: config()->string('mail_components.layout.background', 'background');
+        $color = $color ?: config()->string('mail_components.layout.color', 'text');
+
+        $this->background = Theme::color($background);
+        $this->dark = Theme::dark('bg', $background);
+        $this->color = Theme::color($color);
         $this->darkText = $this->dark === 'dark-keep'
             ? $this->dark
-            : (Theme::dark('text', $color ?: config('mail_components.layout.color', 'text')) ?: Theme::dark('text', 'text'));
-        $this->title = $title ?: config('app.name');
-        $this->font = $font ?: config('mail_components.layout.font_link');
-        $this->fontFamily = $fontFamily ?: config('mail_components.theme.font');
-        $this->head = $head;
+            : (Theme::dark('text', $color) ?: Theme::dark('text', 'text'));
+        $this->title = $title ?: config()->string('app.name');
+        $this->font = $font ?? $link;
+        $this->fontFamily = $fontFamily ?: config()->string('mail_components.theme.font');
         $this->lang = str_replace('_', '-', $lang ?: app()->getLocale());
         $this->dir = $dir ?: $this->direction($this->lang);
     }
@@ -107,11 +88,9 @@ class Layout extends Component
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('mail-components::layout');
     }

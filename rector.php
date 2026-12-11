@@ -19,7 +19,6 @@ return RectorConfig::configure()
         __DIR__.'/src/Components/Header/View/Components/Header.php',
         __DIR__.'/src/Components/Hero/View/Components/Hero.php',
         __DIR__.'/src/Components/Image/View/Components/Image.php',
-        __DIR__.'/src/Components/Layout/View/Components/Layout.php',
         __DIR__.'/src/Components/NewLine/View/Components/NewLine.php',
         __DIR__.'/src/Components/Subcopy/View/Components/Subcopy.php',
         __DIR__.'/src/Components/Table/View/Components/Table.php',

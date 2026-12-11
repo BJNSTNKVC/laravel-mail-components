@@ -24,40 +24,11 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
-    public function it_keeps_its_width_in_classic_outlook(): void
+    public function it_gives_its_attributes_to_the_column(): void
     {
-        $html = (string) $this->blade('<x-email::layout>Lorem ipsum</x-email::layout>');
+        $html = (string) $this->blade('<x-email::layout id="email" class="custom" style="max-width: 480px;" />');
 
-        $this->assertMatchesRegularExpression('/<table[^>]*align="center"\s+width="600"[^>]*>\s*<tr>\s*<td>\s*<table\s+class="wrapper"/', $this->outlook($html));
-        $this->assertStringContainsString('<o:PixelsPerInch>96</o:PixelsPerInch>', $this->outlook($html));
-        $this->assertSame(2, substr_count($this->others($html), '<table'));
-    }
-
-    #[Test]
-    public function it_renders_a_custom_background(): void
-    {
-        $html = (string) $this->blade('<x-email::layout background="#ffffff" />');
-
-        $this->assertSame(2, substr_count($html, 'bgcolor="#ffffff"'));
-        $this->assertSame(2, substr_count($html, 'background-color: #ffffff;'));
-    }
-
-    #[Test]
-    public function it_renders_a_custom_text_color(): void
-    {
-        $html = (string) $this->blade('<x-email::layout color="#333333" />');
-
-        $this->assertSame(2, substr_count($html, '; color: #333333;'));
-    }
-
-    #[Test]
-    public function it_gives_nested_tables_its_text_color_in_classic_outlook(): void
-    {
-        $html = (string) $this->blade('<x-email::layout color="rgb(51, 51, 51)" />');
-
-        $this->assertMatchesRegularExpression('/table \{[^}]*font-size: 16px;\s+color: #333333;/', $this->outlook($html));
-        $this->assertMatchesRegularExpression('/\.footer__link \{\s+color: #333333 !important;/', $this->outlook($html));
-        $this->assertStringNotContainsString('.footer__link', $this->others($html));
+        $this->assertMatchesRegularExpression('/<table\s+class="wrapper custom" style="[^"]*table-layout: fixed; max-width: 480px;" id="email"/', $html);
     }
 
     #[Test]
@@ -75,11 +46,13 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
-    public function it_keeps_the_theme_text_color_without_a_setting_of_its_own(): void
+    public function it_keeps_its_width_in_classic_outlook(): void
     {
-        config(['mail_components.layout' => ['background' => '#ffffff']]);
+        $html = (string) $this->blade('<x-email::layout>Lorem ipsum</x-email::layout>');
 
-        $this->blade('<x-email::layout />')->assertSee('color: #000000;', false);
+        $this->assertMatchesRegularExpression('/<table[^>]*align="center"\s+width="600"[^>]*>\s*<tr>\s*<td>\s*<table\s+class="wrapper"/', $this->outlook($html));
+        $this->assertStringContainsString('<o:PixelsPerInch>96</o:PixelsPerInch>', $this->outlook($html));
+        $this->assertSame(2, substr_count($this->others($html), '<table'));
     }
 
     #[Test]
@@ -96,12 +69,56 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('darkTexts')]
-    public function it_keeps_text_readable_on_its_background(string $attributes, string $expected): void
+    public function it_prints_only_the_dark_colors_in_use(): void
     {
-        $html = (string) $this->blade('<x-email::layout '.$attributes.' />');
+        $this->blade('<x-email::layout><p class="dark-text-muted">Lorem ipsum</p></x-email::layout>')
+            ->assertSee('.dark-text-muted {', false)
+            ->assertDontSee('.dark-bg-muted', false)
+            ->assertDontSee('.dark-bg-surface', false);
+    }
 
-        $this->assertMatchesRegularExpression(sprintf('/<td\s+class="%s"\s+align="center"/', $expected), $html);
+    #[Test]
+    public function it_pairs_a_dark_background_with_its_text_color(): void
+    {
+        $this->blade('<x-email::layout><x-email::content background="primary" /></x-email::layout>')
+            ->assertSee('.dark-bg-primary { background-color: #ffffff !important; color: #000000 !important;', false);
+    }
+
+    #[Test]
+    public function it_stays_under_the_style_limit_of_gmail(): void
+    {
+        $html = (string) $this->blade(<<<'BLADE'
+            <x-email::layout>
+                <x-email::content background="surface">Lorem ipsum</x-email::content>
+                <x-email::table headers="Name" columns="1:John,2:Jane" />
+                <x-email::button url="https://example.com" />
+                <x-email::button url="https://example.com" color="primary-t" />
+                <x-email::button url="https://example.com" color="black" />
+                <x-email::button url="https://example.com" color="black-t" />
+                <x-email::button url="https://example.com" color="disabled" />
+            </x-email::layout>
+            BLADE);
+
+        $this->assertLessThan(8192, strlen((string) strstr((string) strstr($html, '<style'), '</style>', true)));
+    }
+
+    #[Test]
+    public function it_keeps_component_styles_out_of_the_head(): void
+    {
+        $html = $this->others((string) $this->blade('<x-email::layout />'));
+
+        $this->assertStringContainsString('@media', $html);
+        $this->assertStringNotContainsString('.button', $html);
+        $this->assertStringNotContainsString('font-family', strstr($html, '<body', true) ?: $html);
+    }
+
+    #[Test]
+    public function it_renders_a_custom_background(): void
+    {
+        $html = (string) $this->blade('<x-email::layout background="#ffffff" />');
+
+        $this->assertSame(2, substr_count($html, 'bgcolor="#ffffff"'));
+        $this->assertSame(2, substr_count($html, 'background-color: #ffffff;'));
     }
 
     #[Test]
@@ -113,19 +130,45 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
-    public function it_pairs_a_dark_background_with_its_text_color(): void
+    public function it_renders_a_custom_text_color(): void
     {
-        $this->blade('<x-email::layout><x-email::content background="primary" /></x-email::layout>')
-            ->assertSee('.dark-bg-primary { background-color: #ffffff !important; color: #000000 !important;', false);
+        $html = (string) $this->blade('<x-email::layout color="#333333" />');
+
+        $this->assertSame(2, substr_count($html, '; color: #333333;'));
     }
 
     #[Test]
-    public function it_prints_only_the_dark_colors_in_use(): void
+    public function it_keeps_the_theme_text_color_without_a_setting_of_its_own(): void
     {
-        $this->blade('<x-email::layout><p class="dark-text-muted">Lorem ipsum</p></x-email::layout>')
-            ->assertSee('.dark-text-muted {', false)
-            ->assertDontSee('.dark-bg-muted', false)
-            ->assertDontSee('.dark-bg-surface', false);
+        config(['mail_components.layout' => ['background' => '#ffffff']]);
+
+        $this->blade('<x-email::layout />')->assertSee('color: #000000;', false);
+    }
+
+    #[Test]
+    public function it_gives_nested_tables_its_text_color_in_classic_outlook(): void
+    {
+        $html = (string) $this->blade('<x-email::layout color="rgb(51, 51, 51)" />');
+
+        $this->assertMatchesRegularExpression('/table \{[^}]*font-size: 16px;\s+color: #333333;/', $this->outlook($html));
+        $this->assertMatchesRegularExpression('/\.footer__link \{\s+color: #333333 !important;/', $this->outlook($html));
+        $this->assertStringNotContainsString('.footer__link', $this->others($html));
+    }
+
+    #[Test]
+    #[DataProvider('darkTexts')]
+    public function it_keeps_text_readable_on_its_background(string $attributes, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::layout '.$attributes.' />');
+
+        $this->assertMatchesRegularExpression(sprintf('/<td\s+class="%s"\s+align="center"/', $expected), $html);
+    }
+
+    #[Test]
+    public function it_names_the_email_after_its_title(): void
+    {
+        $this->blade('<x-email::layout title="John & Jane" />')
+            ->assertSeeInOrder(['<body', 'role="article"', 'aria-label="John &amp; Jane"'], false);
     }
 
     #[Test]
@@ -135,6 +178,26 @@ class LayoutTest extends TestCase
 
         $this->blade('<x-email::layout font="https://example.com/font.css" />')
             ->assertSee('<link href="https://example.com/font.css" rel="stylesheet">', false);
+    }
+
+    #[Test]
+    public function it_takes_a_font_as_a_link_tag(): void
+    {
+        $html = (string) $this->blade('<x-email::layout font="<link href=\'https://example.com/font.css?a=1&b=2\' rel=\'stylesheet\'>" />');
+
+        $this->assertStringContainsString("<link href='https://example.com/font.css?a=1&b=2' rel='stylesheet'>", $this->others($html));
+        $this->assertStringNotContainsString('&lt;link', $html);
+        $this->assertStringNotContainsString('<link', $this->outlook($html));
+    }
+
+    #[Test]
+    public function it_links_the_font_of_the_config(): void
+    {
+        config(['mail_components.layout.font_link' => 'https://example.com/font.css']);
+
+        $this->blade('<x-email::layout />')->assertSee('<link href="https://example.com/font.css" rel="stylesheet">', false);
+
+        $this->blade('<x-email::layout :font="false" />')->assertDontSee('<link', false);
     }
 
     #[Test]
@@ -170,10 +233,23 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
-    public function it_names_the_email_after_its_title(): void
+    public function it_adds_the_head_slot_to_the_head(): void
     {
-        $this->blade('<x-email::layout title="John & Jane" />')
-            ->assertSeeInOrder(['<body', 'role="article"', 'aria-label="John &amp; Jane"'], false);
+        $this->blade(<<<'BLADE'
+            <x-email::layout>
+                <x-slot:head><meta name="x-example" content="Lorem"></x-slot:head>
+                Ipsum
+            </x-email::layout>
+            BLADE)
+            ->assertSeeInOrder(['<meta name="x-example" content="Lorem">', '</head>', 'Ipsum'], false);
+    }
+
+    #[Test]
+    public function it_escapes_a_head_given_as_text(): void
+    {
+        $this->blade('<x-email::layout :head="$head" />', ['head' => '<script>'])
+            ->assertSee('&lt;script&gt;', false)
+            ->assertDontSee('<script>', false);
     }
 
     #[Test]
@@ -203,34 +279,6 @@ class LayoutTest extends TestCase
 
         $this->assertSame(2, substr_count($html, ' lang="ar"'));
         $this->assertSame(2, substr_count($html, ' dir="ltr"'));
-    }
-
-    #[Test]
-    public function it_stays_under_the_style_limit_of_gmail(): void
-    {
-        $html = (string) $this->blade(<<<'BLADE'
-            <x-email::layout>
-                <x-email::content background="surface">Lorem ipsum</x-email::content>
-                <x-email::table headers="Name" columns="1:John,2:Jane" />
-                <x-email::button url="https://example.com" />
-                <x-email::button url="https://example.com" color="primary-t" />
-                <x-email::button url="https://example.com" color="black" />
-                <x-email::button url="https://example.com" color="black-t" />
-                <x-email::button url="https://example.com" color="disabled" />
-            </x-email::layout>
-            BLADE);
-
-        $this->assertLessThan(8192, strlen((string) strstr((string) strstr($html, '<style'), '</style>', true)));
-    }
-
-    #[Test]
-    public function it_keeps_component_styles_out_of_the_head(): void
-    {
-        $html = $this->others((string) $this->blade('<x-email::layout />'));
-
-        $this->assertStringContainsString('@media', $html);
-        $this->assertStringNotContainsString('.button', $html);
-        $this->assertStringNotContainsString('font-family', strstr($html, '<body', true) ?: $html);
     }
 
     #[Test]
