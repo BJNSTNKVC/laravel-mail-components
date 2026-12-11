@@ -1,0 +1,54 @@
+networks:
+    mail-components:
+
+name: mail-components
+
+services:
+    php:
+        container_name: mail-components-php
+        build:
+            context: ./.docker
+            dockerfile: php.dockerfile
+            target: base
+            args:
+                - UID=${UID:-1000}
+                - GID=${GID:-1000}
+        init: true
+        command:
+            - sh
+            - -c
+            - trap 'exit 0' TERM INT; while :; do if [ -f vendor/bin/testbench ]; then vendor/bin/testbench serve --host=0.0.0.0 --port=8000 & wait $$!; fi; sleep 1 & wait $$!; done
+        ports:
+            - "127.0.0.1:${APP_PORT:-8000}:8000"
+        volumes:
+            - .:/var/www/html:delegated
+        networks:
+            - mail-components
+
+    coverage:
+        container_name: mail-components-coverage
+        profiles:
+            - coverage
+        build:
+            context: ./.docker
+            dockerfile: php.dockerfile
+            target: coverage
+            args:
+                - UID=${UID:-1000}
+                - GID=${GID:-1000}
+        init: true
+        volumes:
+            - .:/var/www/html:delegated
+        networks:
+            - mail-components
+
+    selenium:
+        container_name: mail-components-selenium
+        image: selenium/standalone-chromium:4.52.0
+        profiles:
+            - browser
+        shm_size: 2gb
+        ports:
+            - "127.0.0.1:${SELENIUM_VNC_PORT:-7900}:7900"
+        networks:
+            - mail-components
