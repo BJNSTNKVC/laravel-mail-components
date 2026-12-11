@@ -101,7 +101,7 @@ class InlineStylesTest extends TestCase
         $this->browse(function (Browser $browser): void {
             $this->viewport($browser, 800)->visit('/stripped');
 
-            $this->assertSame(['rgb(255, 255, 255)', 'none', 'rgb(63, 175, 239)', 204, 44], $browser->script(<<<'JS'
+            $this->assertSame(['rgb(255, 255, 255)', 'none', 'rgb(15, 123, 185)', 204, 44], $browser->script(<<<'JS'
                 const link = document.querySelector('#button');
                 const cell = link.closest('td');
 

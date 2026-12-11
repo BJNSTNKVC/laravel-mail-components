@@ -61,7 +61,7 @@ class ThemeTest extends TestCase
             'muted' => '#222222',
             'buttons-accent-background' => '#222222',
             'buttons-accent-text' => '#111111',
-            'buttons-blue-background' => '#3fafef',
+            'buttons-blue-background' => '#0f7bb9',
             'buttons-blue-text' => '#333333',
             'buttons-unknown-background' => '#000000',
             'buttons-unknown-text' => '#111111',
@@ -94,6 +94,24 @@ class ThemeTest extends TestCase
         config(['mail_components.theme.dark' => ['surface' => '#1e1e1e']]);
 
         $this->assertSame('#000000', Theme::styles('dark-bg-surface')['color']);
+    }
+
+    /**
+     * @param  non-empty-list<string>  $colors
+     */
+    #[Test]
+    #[DataProvider('readableColors')]
+    public function it_picks_a_color_readers_can_see(array $colors, string $background, bool $dark, string $expected): void
+    {
+        $this->assertSame($expected, Theme::readable($colors, $background, $dark));
+    }
+
+    #[Test]
+    #[DataProvider('contrasts')]
+    public function it_measures_the_contrast_of_two_colors(string $color, string $other, float $expected): void
+    {
+        $this->assertEqualsWithDelta($expected, Theme::contrast($color, $other), 0.01);
+        $this->assertEqualsWithDelta($expected, Theme::contrast($other, $color), 0.01);
     }
 
     #[Test]
@@ -151,6 +169,21 @@ class ThemeTest extends TestCase
     }
 
     /**
+     * Pairs of colors and their contrast.
+     *
+     * @return array<string, array{string, string, float}>
+     */
+    public static function contrasts(): array
+    {
+        return [
+            'black and white' => ['#000000', '#ffffff', 21],
+            'same color' => ['#4f46e5', 'rgb(79, 70, 229)', 1],
+            'grey and white' => ['#777777', '#fff', 4.48],
+            'transparent' => ['transparent', '#ffffff', 21],
+        ];
+    }
+
+    /**
      * Font families, their Outlook font and whether it's another.
      *
      * @return array<string, array{string, string, bool}>
@@ -184,6 +217,22 @@ class ThemeTest extends TestCase
             'hsl' => ['hsl(210, 50%, 40%)', '#336699'],
             'hsl with degrees' => ['hsl(0deg 100% 50%)', '#ff0000'],
             'grey hsl' => ['hsl(120, 0%, 100%)', '#ffffff'],
+        ];
+    }
+
+    /**
+     * Colors, their background, dark mode and the readable one.
+     *
+     * @return array<string, array{non-empty-list<string>, string, bool, string}>
+     */
+    public static function readableColors(): array
+    {
+        return [
+            'readable' => [['primary', 'text'], 'surface', false, 'primary'],
+            'too pale' => [['muted', '#fde68a', 'text'], 'surface', false, 'text'],
+            'nothing readable' => [['muted', '#fde68a'], 'surface', false, 'muted'],
+            'too dark in dark mode' => [['muted', 'text'], 'surface', true, 'text'],
+            'without a dark version' => [['#ffffff', 'text'], 'surface', true, 'text'],
         ];
     }
 

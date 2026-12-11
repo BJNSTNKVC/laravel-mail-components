@@ -1,5 +1,6 @@
 <table
     role="presentation"
+    aria-hidden="true"
     width="100%"
     cellpadding="0"
     cellspacing="0"

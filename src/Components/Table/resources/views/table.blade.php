@@ -1,4 +1,4 @@
-@aware(['fontFamily' => config('mail_components.theme.font')])
+@aware(['fontFamily' => config('mail_components.theme.font'), 'dir' => 'ltr'])
 
 @php($cell = "padding: 8px 16px; font-family: $fontFamily, sans-serif; font-size: 14px; line-height: 20px; white-space: nowrap;")
 
@@ -37,6 +37,7 @@
                         <tr>
                             @if($rowIndex)
                                 <th
+                                    scope="col"
                                     @if($darkHeader || $darkBorder) class="{{ trim("$darkHeader $darkBorder") }}" @endif
                                     align="center"
                                     @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
@@ -45,6 +46,7 @@
                             @endif
                             @foreach($headers as $header)
                                 <th
+                                    scope="col"
                                     @if($darkHeader || $darkBorder) class="{{ trim("$darkHeader $darkBorder") }}" @endif
                                     align="center"
                                     @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
@@ -59,14 +61,14 @@
                                 @if($rowIndex)
                                     <td
                                         @if($darkBorder) class="{{ $darkBorder }}" @endif
-                                        align="left"
+                                        align="{{ $dir === 'rtl' ? 'right' : 'left' }}"
                                         style="{{ $cell }} border-bottom: 1px solid {{ $borderColor }};"
                                     >{{ $loop->iteration }}</td>
                                 @endif
                                 @foreach($headers as $header)
                                     <td
                                         @if($darkBorder) class="{{ $darkBorder }}" @endif
-                                        align="left"
+                                        align="{{ $dir === 'rtl' ? 'right' : 'left' }}"
                                         style="{{ $cell }} border-bottom: 1px solid {{ $borderColor }};"
                                     >{{ $model ? $column[$header] : (is_string($column) ? $column : $column[$loop->index]) }}</td>
                                 @endforeach

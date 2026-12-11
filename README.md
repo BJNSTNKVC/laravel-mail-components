@@ -120,6 +120,23 @@ nothing to set up, and no other client is affected. A few things differ there:
 - Web fonts don't show. Text uses the first font in the theme's `font` that Windows has, or Arial, so list one after the
   web font, e.g. `Roboto, Verdana`.
 
+### Accessibility
+
+Emails built from the components read naturally in a screen reader. Tables that only lay out the email, and the space
+between sections, are never announced. A Table's headers are read along with its cells, and the Hero's title is a
+heading. There is nothing to set up, but a few things depend on your content:
+
+- **Language**: the email says it is written in your app's locale, so it is read with the right voice. A Mailable sent
+  with the `locale` method uses that one. Languages such as Arabic and Hebrew are laid out from right to left. To write
+  an email in another language, set `lang` on the Layout, e.g. `lang="es"`.
+- **Headings**: use `<h1>` for the title of the email, and `<h2>` and `<h3>` below it, instead of large or bold text.
+  Readers jump from one heading to the next.
+- **Images**: describe what an Image shows in its `alt`. Leave it out when the image is only decoration, and it is
+  skipped.
+- **Buttons and links**: use a text that makes sense on its own, such as "Verify Email Address" instead of "Click here".
+- **Colors**: the default colors have a contrast of at least 4.5:1, in light and dark mode. Check the ones you set
+  yourself, such as `primary` with `primary_text`, with a [contrast checker](https://webaim.org/resources/contrastchecker/).
+
 ### Plain text
 
 Every email built from the Layout component is sent with a plain-text version too, for readers and clients that prefer
@@ -212,6 +229,8 @@ List of all properties Layout component accepts is as follows:
 | title       | Layout title.                                                                                                |
 | font        | Layout font url, for a web font (none by default).                                                           |
 | font-family | Layout font family (defaults to the theme's `font`).                                                         |
+| lang        | Language of the email (defaults to the app's locale).                                                        |
+| dir         | Direction its text is read in, `ltr` or `rtl` (defaults to the one of the language).                         |
 
 In order to render the component, use the following syntax:
 
@@ -346,11 +365,11 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 ```blade
 <x-email::grid columns="2">
     <x-slot:one>
-        <h1>Column 1 Title</h1>
+        <h2>Column 1 Title</h2>
         <p>Column 1 paragraph</p>
     </x-slot>
     <x-slot:two>
-        <h1>Column 2 Title</h1>
+        <h2>Column 2 Title</h2>
         <p>Column 2 paragraph</p>
     </x-slot>
 </x-email::grid>
@@ -525,7 +544,7 @@ List of all properties Image component accepts is as follows:
 | Property      | Description                                                           |
 |---------------|-----------------------------------------------------------------------|
 | src           | Image source.                                                         |
-| alt           | Image Alternative text description.                                   |
+| alt           | Description of the image (screen readers skip an image without one).  |
 | width         | Image width (defaults to `auto`).                                     |
 | height        | Image height (defaults to `auto`).                                    |
 | is-responsive | Determine whether the Image is Responsive (defaults to `false`).      |
@@ -579,13 +598,14 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 
 ```blade
 <x-email::button>
-    <h1>Button</h1>
+    <em>Button</em>
 </x-email::button>
 ```
 
 The `color` property accepts `primary`, `black`, `white`, `grey`, `blue`, `green`, `yellow`, `brown`, `orange`, `red`,
-`pink`, `purple` and `disabled`. Add `-t` to a name for an outlined button, such as `blue-t`. Change these colors or add
-your own in the [theme](#theme):
+`pink`, `purple` and `disabled`. Add `-t` to a name for an outlined button, such as `blue-t`. Its text has the color
+of the outline, unless that is too pale to read, as with `yellow-t`. Change these colors or add your own in the
+[theme](#theme):
 
 ```php
 'theme' => [
@@ -599,10 +619,11 @@ your own in the [theme](#theme):
 <x-email::button url="https://example.com" color="accent-t">Button</x-email::button>
 ```
 
-For a color used only once, pass it directly. Its text takes the theme's `primary_text`, unless you set `text-color`:
+For a color used only once, pass it directly. Its text takes the theme's `primary_text`, or black or white when that is
+hard to read on the color. Set `text-color` to choose another:
 
 ```blade
-<x-email::button url="https://example.com" color="#fde68a" text-color="#000000">Button</x-email::button>
+<x-email::button url="https://example.com" color="#fde68a" text-color="#78350f">Button</x-email::button>
 ```
 
 #### New Line
