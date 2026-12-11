@@ -120,6 +120,37 @@ nothing to set up, and no other client is affected. A few things differ there:
 - Web fonts don't show. Text uses the first font in the theme's `font` that Windows has, or Arial, so list one after the
   web font, e.g. `Roboto, Verdana`.
 
+### Plain text
+
+Every email built from the Layout component is sent with a plain-text version too, for readers and clients that prefer
+it. It comes from the same template, so there is nothing to write or set up. This content:
+
+```blade
+<x-email::content>
+    <h1>Hello John Doe!</h1>
+    <p>Please verify your email address, or read the <a href="https://example.com/docs">docs</a> first.</p>
+    <x-email::button url="https://example.com/verify">Verify Email Address</x-email::button>
+</x-email::content>
+```
+
+arrives as:
+
+```text
+Hello John Doe!
+
+Please verify your email address, or read the docs (https://example.com/docs) first.
+
+Verify Email Address: https://example.com/verify
+```
+
+Each component has a text version of its own. The Header shows your app's name and address, an Image its `alt` text, and
+a Table lists each row with its headers. Your own HTML is turned into text as well, and anything hidden with the `hidden`
+attribute or `display: none` is left out.
+
+The template is rendered once more for the text, when the email is sent, so you won't see it in a browser preview or in
+the `assertSeeInText` method of a Mailable. Emails that set a `text` view of their own keep it. To send HTML only, set
+`plain_text` to `false` in the config file.
+
 ### Markdown emails and notifications
 
 Laravel's [Markdown emails](https://laravel.com/docs/mail#markdown-mailables) and
@@ -712,6 +743,10 @@ now, our email looks as follows:
 
 
 - **separator** - *Mail Components separator, defaults to '::' (E.g. <x-email::button>).*
+
+
+- **plain_text** - *Determines whether emails are sent with a plain-text version (defaults to `true`). See
+  [Plain text](#plain-text).*
 
 
 - **theme** - *Array containing the colors, font and corners of every component. See [Theme](#theme).*

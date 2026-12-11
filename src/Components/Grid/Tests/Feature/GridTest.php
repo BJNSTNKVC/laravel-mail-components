@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Grid\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class GridTest extends TestCase
 {
+    use SendsEmails;
+
     #[Test]
     public function it_renders_the_slot_in_a_single_column(): void
     {
@@ -51,6 +54,19 @@ class GridTest extends TestCase
         $html = (string) $this->blade('<x-email::grid :spacing="$spacing" />', ['spacing' => $spacing]);
 
         $this->assertSame($lines, substr_count($html, 'line-height: 16px;'));
+    }
+
+    #[Test]
+    public function it_renders_its_columns_below_each_other_as_text(): void
+    {
+        $this->assertSame("Lorem\n\nIpsum", $this->text(<<<'BLADE'
+            <x-email::grid columns="2">
+                <x-slot:one>Lorem</x-slot:one>
+                <x-slot:two>Ipsum</x-slot:two>
+                <x-slot:three>Dolor</x-slot:three>
+            </x-email::grid>
+            BLADE));
+        $this->assertSame('Lorem ipsum', $this->text('<x-email::grid>Lorem ipsum</x-email::grid>'));
     }
 
     /**

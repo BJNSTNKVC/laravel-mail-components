@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\MailComponents\Components\Hero\Tests\Feature;
 
 use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -12,6 +13,7 @@ use PHPUnit\Framework\Attributes\Test;
 class HeroTest extends TestCase
 {
     use ReadsEmailsLikeOutlook;
+    use SendsEmails;
 
     #[Test]
     public function it_renders_a_hero(): void
@@ -105,6 +107,28 @@ class HeroTest extends TestCase
             ->assertSee('<em>Lorem ipsum</em>', false)
             ->assertDontSee('<p', false)
             ->assertSee('<a href="https://example.com">Open</a>', false);
+    }
+
+    #[Test]
+    public function it_renders_its_text_and_button_as_text(): void
+    {
+        $this->assertSame(
+            "Welcome\n\nLorem ipsum\n\nOpen: https://example.com",
+            $this->text('<x-email::hero title="Welcome" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />'),
+        );
+        $this->assertSame('Welcome', $this->text('<x-email::hero title="Welcome" />'));
+    }
+
+    #[Test]
+    public function it_renders_its_slots_as_text(): void
+    {
+        $this->assertSame("Welcome\n\n1. Lorem\n2. Ipsum\n\nOpen: https://example.com", $this->text(<<<'BLADE'
+            <x-email::hero>
+                <x-slot:title><h2>Welcome</h2></x-slot:title>
+                <x-slot:subtitle><ol><li>Lorem</li><li>Ipsum</li></ol></x-slot:subtitle>
+                <x-slot:button><x-email::button url="https://example.com">Open</x-email::button></x-slot:button>
+            </x-email::hero>
+            BLADE));
     }
 
     /**

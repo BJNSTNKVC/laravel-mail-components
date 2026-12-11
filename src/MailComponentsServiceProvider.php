@@ -5,7 +5,10 @@ namespace Bjnstnkvc\MailComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\PublishesComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\RestoresComponents;
 use Bjnstnkvc\MailComponents\Helpers\MarkdownTheme;
+use Bjnstnkvc\MailComponents\Helpers\PlainTextPart;
+use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -16,6 +19,8 @@ class MailComponentsServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->singleton(PlainTextPart::class);
+
         if ($this->app->runningInConsole()) {
             $this->commands([
                 PublishesComponents::class,
@@ -32,6 +37,7 @@ class MailComponentsServiceProvider extends ServiceProvider
         $this->bootConfigs();
         $this->bootResources();
         $this->bootBladeComponents();
+        $this->bootPlainText();
         $this->bootPublishing();
     }
 
@@ -78,6 +84,17 @@ class MailComponentsServiceProvider extends ServiceProvider
         foreach ([...$this->packageConfig()['components'], ...$components] as $alias => $class) {
             Blade::component($class, 'mail-components::'.$alias);
         }
+    }
+
+    /**
+     * Boot the plain-text version of sent emails.
+     */
+    private function bootPlainText(): void
+    {
+        View::composer('*', PlainTextPart::class);
+
+        // The instance is looked up late, as Octane swaps the app behind the event dispatcher.
+        Event::listen(MessageSending::class, fn (MessageSending $event) => app(PlainTextPart::class)->handle($event));
     }
 
     /**

@@ -1,3 +1,4 @@
+@use('Bjnstnkvc\MailComponents\Helpers\PlainTextPart')
 @use('Bjnstnkvc\MailComponents\Helpers\Theme')
 
 @php($palette = Theme::palette())
@@ -14,6 +15,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        {!! PlainTextPart::MARK !!}
         @if($palette)
             <meta name="color-scheme" content="light dark">
             <meta name="supported-color-schemes" content="light dark">

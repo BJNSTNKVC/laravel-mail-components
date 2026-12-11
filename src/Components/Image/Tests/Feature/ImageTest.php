@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Image\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class ImageTest extends TestCase
 {
+    use SendsEmails;
+
     #[Test]
     public function it_renders_an_image(): void
     {
@@ -46,5 +49,20 @@ class ImageTest extends TestCase
         $this->blade('<x-email::image src="https://example.com/image.png" as-section="false" />')
             ->assertSee('<img', false)
             ->assertDontSee('class="content"', false);
+    }
+
+    #[Test]
+    public function it_renders_its_description_as_text(): void
+    {
+        $this->assertSame("Lorem\n\nFreddie\n\nipsum", $this->text('Lorem <x-email::image src="https://example.com/image.png" alt="Freddie" /> ipsum'));
+        $this->assertSame('', $this->text('<x-email::image src="https://example.com/image.png" />'));
+    }
+
+    #[Test]
+    public function it_renders_its_description_inside_the_text_around_it(): void
+    {
+        config(['mail_components.image.as_section' => false]);
+
+        $this->assertSame('Lorem Freddie ipsum', $this->text('Lorem <x-email::image src="https://example.com/image.png" alt="Freddie" /> ipsum'));
     }
 }
