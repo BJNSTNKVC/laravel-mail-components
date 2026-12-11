@@ -1,3 +1,4 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
 @aware(['fontFamily' => config('mail_components.theme.font'), 'dir' => 'ltr'])
 
 @php($cell = "padding: 8px 16px; font-family: $fontFamily, sans-serif; font-size: 14px; line-height: 20px; white-space: nowrap;")
@@ -30,7 +31,7 @@
                     cellpadding="0"
                     cellspacing="0"
                     border="0"
-                    @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+                    @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
                     style="background-color: {{ $background }};"
                 >
                     <thead>
@@ -40,7 +41,7 @@
                                     scope="col"
                                     @if($darkHeader || $darkBorder) class="{{ trim("$darkHeader $darkBorder") }}" @endif
                                     align="center"
-                                    @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
+                                    @if($headerBackground !== 'transparent') bgcolor="{{ Theme::hex($headerBackground) }}" @endif
                                     style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid {{ $borderColor }};"
                                 >#</th>
                             @endif
@@ -49,7 +50,7 @@
                                     scope="col"
                                     @if($darkHeader || $darkBorder) class="{{ trim("$darkHeader $darkBorder") }}" @endif
                                     align="center"
-                                    @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
+                                    @if($headerBackground !== 'transparent') bgcolor="{{ Theme::hex($headerBackground) }}" @endif
                                     style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid {{ $borderColor }};"
                                 >{{ Str::ucfirst(str_replace(['_'], [' '], $header)) }}</th>
                             @endforeach

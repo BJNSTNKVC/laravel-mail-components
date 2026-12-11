@@ -144,7 +144,7 @@
     </head>
     <body
         @if($dark) class="{{ $dark }}" @endif
-        bgcolor="{{ $background }}"
+        @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
         style="margin: 0; padding: 0; background-color: {{ $background }}; color: {{ $color }};"
     >
         {{-- Webmail drops the html tag, so the language goes on the content too. --}}
@@ -161,7 +161,7 @@
                 cellpadding="0"
                 cellspacing="0"
                 border="0"
-                bgcolor="{{ $background }}"
+                @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
                 style="width: 100%; background-color: {{ $background }};"
             >
                 <tr>

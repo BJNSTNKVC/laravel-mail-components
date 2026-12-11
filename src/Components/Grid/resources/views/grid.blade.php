@@ -1,3 +1,4 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
 @aware(['fontFamily' => config('mail_components.theme.font')])
 
 @php($slots = array_slice([$one ?: $slot, $two, $three, $four], 0, max(1, (int) $columns)))
@@ -13,7 +14,7 @@
     cellpadding="0"
     cellspacing="0"
     border="0"
-    @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+    @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
 >
     @if(Str::contains($spacing, 'top'))
         <tr>
