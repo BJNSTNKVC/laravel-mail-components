@@ -30,8 +30,8 @@ class NewLine extends Component
      */
     public function __construct($height = null, $asTable = false, $background = null)
     {
-        $this->height     = $height ?: config('mail_components.new_line.height');
-        $this->asTable    = $asTable ?? config('mail_components.new_line.as_table');
+        $this->height = $height ?: config('mail_components.new_line.height');
+        $this->asTable = $asTable ?? config('mail_components.new_line.as_table');
         $this->background = $background ?: config('mail_components.new_line.background');
     }
 

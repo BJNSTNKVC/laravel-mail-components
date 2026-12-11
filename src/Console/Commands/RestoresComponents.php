@@ -43,8 +43,8 @@ class RestoresComponents extends Command
             : Arr::only(config('mail_components.components'), $this->getPublishedComponents($publisher));
 
         foreach ($components as $view => $class) {
-            $class_name           = Str::of($class)->explode('\\')->last();
-            $config               = $filesystem->get($publisher->configPath);
+            $class_name = Str::of($class)->explode('\\')->last();
+            $config = $filesystem->get($publisher->configPath);
             $restored_config_file = $publisher->restoreClass($class_name, $config);
 
             if ($this->option('delete')) {
@@ -60,10 +60,6 @@ class RestoresComponents extends Command
 
     /**
      * Returns an array of all published components.
-     *
-     * @param Publisher $publisher
-     *
-     * @return array
      */
     private function getPublishedComponents(Publisher $publisher): array
     {

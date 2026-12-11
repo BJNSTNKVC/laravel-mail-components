@@ -40,10 +40,10 @@ class Header extends Component
      */
     public function __construct($appUrl = null, $logo = null, $width = null, $height = null, $showLogo = null)
     {
-        $this->appUrl   = $appUrl ?: config('mail_components.header.app_url');
-        $this->logo     = $logo ?: config('mail_components.header.logo');
-        $this->width    = $width ?: config('mail_components.header.width');
-        $this->height   = $height ?: config('mail_components.header.height');
+        $this->appUrl = $appUrl ?: config('mail_components.header.app_url');
+        $this->logo = $logo ?: config('mail_components.header.logo');
+        $this->width = $width ?: config('mail_components.header.width');
+        $this->height = $height ?: config('mail_components.header.height');
         $this->showLogo = filter_var($showLogo ?: config('mail_components.header.show'), FILTER_VALIDATE_BOOLEAN);
     }
 

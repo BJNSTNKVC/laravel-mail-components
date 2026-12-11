@@ -51,12 +51,12 @@ class Grid extends Component
     public function __construct($background = null, $columns = 1, $spacing = null, $one = null, $two = null, $three = null, $four = null)
     {
         $this->background = $background ?: config('mail_components.grid.background');
-        $this->columns    = $columns;
-        $this->spacing    = $spacing ?: config('mail_components.grid.spacing');
-        $this->one        = $one;
-        $this->two        = $two;
-        $this->three      = $three;
-        $this->four       = $four;
+        $this->columns = $columns;
+        $this->spacing = $spacing ?: config('mail_components.grid.spacing');
+        $this->one = $one;
+        $this->two = $two;
+        $this->three = $three;
+        $this->four = $four;
     }
 
     /**

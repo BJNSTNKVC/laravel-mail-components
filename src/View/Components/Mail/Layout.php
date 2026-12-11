@@ -39,7 +39,7 @@ class Layout extends Component
     public $stylesheet;
 
     /**
-     * @var boolean Whether the email is Markdown formatted or not.
+     * @var bool Whether the email is Markdown formatted or not.
      */
     public $isMarkdown;
 
@@ -51,14 +51,14 @@ class Layout extends Component
     public function __construct($background = null, $title = null, $font = null, $fontFamily = null, $head = null, $isMarkdown = false)
     {
         $this->background = $background ?: config('mail_components.layout.background');
-        $this->title      = $title ?: config('app.name');
-        $this->font       = $font ?: config('mail_components.layout.font_link');
+        $this->title = $title ?: config('app.name');
+        $this->font = $font ?: config('mail_components.layout.font_link');
         $this->fontFamily = $fontFamily ?: config('mail_components.layout.font_family');
-        $this->head       = $head;
+        $this->head = $head;
         $this->isMarkdown = $isMarkdown;
 
-        if (!file_exists($stylesheet = resource_path('views/vendor/mail/html/themes/mail-components.css'))) {
-            $stylesheet = dirname(__DIR__, 3) . '/resources/views/vendor/mail/html/themes/mail-components.css';
+        if (! file_exists($stylesheet = resource_path('views/vendor/mail/html/themes/mail-components.css'))) {
+            $stylesheet = dirname(__DIR__, 3).'/resources/views/vendor/mail/html/themes/mail-components.css';
         }
 
         $this->stylesheet = file_get_contents($stylesheet);
