@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `theme` in the config file sets the colors, font and corner radius of every component in one place. Background properties accept its color names too, e.g. `background="surface"`.
 - The Button component's `color` accepts any hex, `rgb()` or `hsl()` color, names added to the theme's `buttons`, and `-t` after every name for an outline.
 - Dark mode. Emails switch to the theme's `dark` colors in the email clients that allow it, and components with a background of their own stay readable. Set `dark_mode` to `false` in the config file to turn it off.
+- Classic Outlook for Windows shows buttons with their shape, color and rounded corners, the Hero component's background image, and the email at its 600px width.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed
@@ -45,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Background colors are no longer sent to email clients as image addresses.
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
 - Wide images and tables no longer stretch the email past the screen on phones.
+- In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the New Line component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.
 - The New Line component no longer renders two `style` attributes, which made browsers drop the one setting its line height.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.

@@ -59,7 +59,7 @@ return [
         'border' => '#dcdbdb',
 
         // Font family, followed by 'sans-serif' in every email.
-        'font' => '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial',
+        'font' => 'Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial',
 
         // Corner radius in pixels.
         'radius' => 24,

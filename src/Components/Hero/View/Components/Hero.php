@@ -5,6 +5,7 @@ namespace Bjnstnkvc\MailComponents\Components\Hero\View\Components;
 use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 class Hero extends Component
@@ -18,6 +19,11 @@ class Hero extends Component
      * Class for the background in dark mode.
      */
     public string $dark;
+
+    /**
+     * Whether the background is an image.
+     */
+    public bool $heroImage;
 
     /**
      * @var string Hero section height.
@@ -53,6 +59,7 @@ class Hero extends Component
     {
         $this->background = Theme::color($background ?: config('mail_components.hero.background'));
         $this->dark = Theme::dark('bg', $background ?: config('mail_components.hero.background'));
+        $this->heroImage = Str::contains($this->background, [':', '//']);
         $this->height = $height ?: config('mail_components.hero.height');
         $this->title = $title;
         $this->subtitle = $subtitle;

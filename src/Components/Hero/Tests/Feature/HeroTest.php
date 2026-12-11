@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Hero\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class HeroTest extends TestCase
 {
+    use ReadsEmailsLikeOutlook;
+
     #[Test]
     public function it_renders_a_hero(): void
     {
@@ -27,7 +30,8 @@ class HeroTest extends TestCase
         $this->blade('<x-email::hero background="#ffffff" />')
             ->assertSee('bgcolor="#ffffff"', false)
             ->assertSee('background-color: #ffffff;', false)
-            ->assertDontSee('url(', false);
+            ->assertDontSee('url(', false)
+            ->assertDontSee('<v:rect', false);
     }
 
     #[Test]
@@ -43,6 +47,26 @@ class HeroTest extends TestCase
     }
 
     #[Test]
+    public function it_renders_a_background_image_in_classic_outlook(): void
+    {
+        $html = $this->outlook((string) $this->blade('<x-email::hero background="https://example.com/hero.png?a=1&b=2" height="300" title="Welcome" />'));
+
+        $this->assertStringContainsString('src="https://example.com/hero.png?a=1&amp;b=2"', $html);
+        $this->assertStringContainsString('style="width: 600px; height: 300px;"', $html);
+        $this->assertMatchesRegularExpression('/<v:textbox.*Welcome.*<\/v:textbox>/s', $html);
+    }
+
+    #[Test]
+    #[DataProvider('colorsBehindImages')]
+    public function it_shows_the_layout_color_until_the_image_loads_in_classic_outlook(string $background, string $expected): void
+    {
+        config(['mail_components.layout.background' => $background]);
+
+        $this->blade('<x-email::hero background="https://example.com/hero.png" />')
+            ->assertSee(sprintf('color="%s"', $expected), false);
+    }
+
+    #[Test]
     public function it_renders_a_custom_height(): void
     {
         $this->blade('<x-email::hero height="300" />')->assertSee('height="300"', false);
@@ -55,6 +79,15 @@ class HeroTest extends TestCase
             ->assertSeeInOrder(['<h1', '>Welcome</h1>', '<p', '>Lorem ipsum</p>'], false)
             ->assertSee('href="https://example.com"', false)
             ->assertSee('Open');
+    }
+
+    #[Test]
+    public function it_renders_its_button_without_a_shape_only_over_an_image(): void
+    {
+        $hero = '<x-email::hero background="%s" button="Open" button-url="https://example.com" />';
+
+        $this->blade(sprintf($hero, 'https://example.com/hero.png'))->assertDontSee('<v:roundrect', false);
+        $this->blade(sprintf($hero, 'surface'))->assertSee('<v:roundrect', false);
     }
 
     #[Test]
@@ -85,6 +118,20 @@ class HeroTest extends TestCase
             'address' => ['https://example.com/hero.png'],
             'address without a scheme' => ['//example.com/hero.png'],
             'embedded image' => ['cid:hero'],
+        ];
+    }
+
+    /**
+     * Layout backgrounds and the color they give an image.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function colorsBehindImages(): array
+    {
+        return [
+            'theme color' => ['background', '#f2f2f2'],
+            'color function' => ['rgb(79, 70, 229)', '#4f46e5'],
+            'transparent' => ['transparent', '#ffffff'],
         ];
     }
 }

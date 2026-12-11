@@ -78,6 +78,21 @@ class ThemeTest extends TestCase
         ], Theme::used('<td class="dark-bg-surface"><p class="lead dark-text-text dark-text-unknown">'));
     }
 
+    #[Test]
+    #[DataProvider('fonts')]
+    public function it_picks_a_font_for_classic_outlook(string $family, string $expected, bool $replaced): void
+    {
+        $this->assertSame($expected, Theme::outlookFont($family));
+        $this->assertSame($replaced, Theme::replacesFont($family));
+    }
+
+    #[Test]
+    #[DataProvider('hexColors')]
+    public function it_turns_a_color_into_a_hex_value(string $color, string $expected): void
+    {
+        $this->assertSame($expected, Theme::hex($color));
+    }
+
     /**
      * Colors and their class in dark mode.
      *
@@ -114,6 +129,43 @@ class ThemeTest extends TestCase
             'image address' => ['https://example.com/hero.png', 'https://example.com/hero.png'],
             'setting that is not a color' => ['buttons', 'buttons'],
             'nothing' => [null, ''],
+        ];
+    }
+
+    /**
+     * Font families, their Outlook font and whether it's another.
+     *
+     * @return array<string, array{string, string, bool}>
+     */
+    public static function fonts(): array
+    {
+        return [
+            'windows font' => ['Georgia, Times', 'Georgia', false],
+            'lower case' => ['georgia', 'Georgia', false],
+            'quoted' => ["'Segoe UI', Arial", 'Segoe UI', false],
+            'web font with a windows font after it' => ['Roboto, Verdana', 'Verdana', true],
+            'web font with a serif after it' => ['Merriweather, serif', 'Times New Roman', true],
+            'web font only' => ['Roboto', 'Arial', true],
+        ];
+    }
+
+    /**
+     * Colors and their hex value.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function hexColors(): array
+    {
+        return [
+            'hex' => ['#4f46e5', '#4f46e5'],
+            'short hex' => ['#fA0', '#ffAA00'],
+            'color name' => ['red', 'red'],
+            'rgb' => ['rgb(79, 70, 229)', '#4f46e5'],
+            'rgb with spaces and opacity' => ['rgb(79 70 229 / 50%)', '#4f46e5'],
+            'rgba' => ['rgba(255, 300, 0, 0.5)', '#ffff00'],
+            'hsl' => ['hsl(210, 50%, 40%)', '#336699'],
+            'hsl with degrees' => ['hsl(0deg 100% 50%)', '#ff0000'],
+            'grey hsl' => ['hsl(120, 0%, 100%)', '#ffffff'],
         ];
     }
 }

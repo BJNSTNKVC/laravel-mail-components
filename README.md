@@ -108,6 +108,18 @@ with dashes in place of underscores, e.g. `dark-text-primary-text`:
 The dark colors show in clients that support them, such as Apple Mail and Outlook on the web. Others, such as Gmail,
 either keep the light colors or adjust them on their own. To send light emails only, set `dark_mode` to `false`.
 
+### Classic Outlook
+
+Classic Outlook for Windows renders emails with Word's engine, so the components add markup that only it reads. Buttons
+keep their shape, color and corners, the Hero shows its background image, and the email stays 600px wide. There is
+nothing to set up, and no other client is affected. A few things differ there:
+
+- Buttons keep the size given by `width` and `height`, so set a `width` that fits a longer title.
+- Buttons over a Hero's background image have square corners, as Outlook can't show one shape inside another.
+- A Hero's background image is 600px wide, so place the Hero directly in the Layout.
+- Web fonts don't show. Text uses the first font in the theme's `font` that Windows has, or Arial, so list one after the
+  web font, e.g. `Roboto, Verdana`.
+
 ### Markdown emails
 
 Laravel's [Markdown](https://laravel.com/docs/9.x/mail#markdown-mailables) emails don't use the components. To give them
