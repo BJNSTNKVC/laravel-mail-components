@@ -47,7 +47,7 @@ class InlineStylesTest extends TestCase
                         Open
                     </x-email::button>
                 </x-email::content>
-                <x-email::new-line />
+                <x-email::spacer />
                 <x-email::grid columns="4">
                     <x-slot:one id="one">First</x-slot:one>
                     <x-slot:two id="two">Second</x-slot:two>

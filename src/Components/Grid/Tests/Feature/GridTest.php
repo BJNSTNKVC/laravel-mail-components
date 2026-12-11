@@ -85,7 +85,7 @@ class GridTest extends TestCase
     }
 
     /**
-     * Spacing options and how many new lines they add.
+     * Spacing options and how many spacers they add.
      *
      * @return array<string, array{string, int}>
      */

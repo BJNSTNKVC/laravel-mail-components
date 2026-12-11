@@ -62,7 +62,7 @@
                 <![endif]-->
             @endif
 
-            <x-mail-components::new-line />
+            <x-mail-components::spacer />
 
             <table
                 class="hero__container"
@@ -93,7 +93,7 @@
                     @if($title)
                         <tr>
                             <td>
-                                <x-mail-components::new-line />
+                                <x-mail-components::spacer />
                             </td>
                         </tr>
                     @endif
@@ -116,7 +116,7 @@
                     @if($title || $subtitle)
                         <tr>
                             <td>
-                                <x-mail-components::new-line />
+                                <x-mail-components::spacer />
                             </td>
                         </tr>
                     @endif
@@ -136,7 +136,7 @@
                 @endisset
             </table>
 
-            <x-mail-components::new-line />
+            <x-mail-components::spacer />
 
             @if($heroImage)
                 <!--[if mso]>

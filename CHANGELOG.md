@@ -48,12 +48,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Emails use the font of the reader's device instead of loading Roboto from Google Fonts. To keep it, set the theme's `font` to `Roboto` and the layout's `font_link` to its address.
 - The layout's `font_family` config value is now the theme's `font`. In a config file published before, the colors of the layout, table and button sections win over the theme, so set them to the names in the package's config, such as `'color' => 'primary'`, to follow it.
 - The content of the Header and Footer components has the same spacing on every screen size.
+- The New Line component is now called Spacer, as it adds vertical space, so `<x-email::new-line>` becomes `<x-email::spacer>`. In a config file published before, rename `new-line` in `components` and the `new_line` section to `spacer`.
+- A Spacer with a `height` of `0` adds no space, instead of falling back to the config.
 
 ### Removed
 
 - `mail-styles` publish tag and the `mail-components.css` stylesheet behind it, as the `mail-components::theme` theme replaces them.
 - `is-markdown` attribute of the Layout component, as it no longer prints the stylesheet.
-- `as-table` attribute and `as_table` config value of the New Line component, which always renders its own table.
+- `as-table` attribute and `as_table` config value of the New Line component, as the Spacer component that replaces it always renders its own table.
 
 ### Fixed
 
@@ -65,9 +67,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
 - The Layout component's `font` accepts a `<link>` tag, instead of showing it as text.
 - Wide images and tables no longer stretch the email past the screen on phones.
-- In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the New Line component is no taller than its `height`.
+- In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the Spacer component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.
-- The New Line component no longer renders two `style` attributes, which made browsers drop the one setting its line height.
+- The Spacer component no longer renders two `style` attributes like New Line did, which made browsers drop the one setting its line height.
+- Attributes such as `id`, `class` and `style` on the Spacer component reach its table, instead of being dropped.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.

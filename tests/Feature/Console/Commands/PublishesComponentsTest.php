@@ -58,20 +58,20 @@ class PublishesComponentsTest extends TestCase
     #[Test]
     public function it_publishes_only_the_given_components(): void
     {
-        $this->command('mail-components:publish', ['component' => ['Header', 'NewLine', 'new-line']])
+        $this->command('mail-components:publish', ['component' => ['Header', 'Spacer', 'spacer']])
             ->expectsOutput('Successfully published Header component!')
-            ->expectsOutput('Successfully published NewLine component!')
+            ->expectsOutput('Successfully published Spacer component!')
             ->doesntExpectOutputToContain('Kept')
             ->assertSuccessful();
 
         $this->assertEqualsCanonicalizing([
             'app/View/Components/Mail/Header.php',
-            'app/View/Components/Mail/NewLine.php',
+            'app/View/Components/Mail/Spacer.php',
             'config/mail_components.php',
             'resources/views/components/mail/header.blade.php',
-            'resources/views/components/mail/new-line.blade.php',
+            'resources/views/components/mail/spacer.blade.php',
             'resources/views/components/mail/text/header.blade.php',
-            'resources/views/components/mail/text/new-line.blade.php',
+            'resources/views/components/mail/text/spacer.blade.php',
         ], $this->files());
 
         $this->assertStringContainsString('use Bjnstnkvc\MailComponents\Components\Footer\View\Components\Footer;', $this->read('config/mail_components.php'));

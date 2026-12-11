@@ -19,7 +19,7 @@
     @if(Str::contains($spacing, 'top'))
         <tr>
             <td>
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
             </td>
         </tr>
     @endif
@@ -54,7 +54,7 @@
     @if(Str::contains($spacing, 'bottom'))
         <tr>
             <td>
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
             </td>
         </tr>
     @endif

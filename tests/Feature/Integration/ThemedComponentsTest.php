@@ -111,7 +111,7 @@ class ThemedComponentsTest extends TestCase
             'grid' => ['<x-email::grid background="surface" />'],
             'hero' => ['<x-email::hero background="surface" />'],
             'layout' => ['<x-email::layout background="surface" />'],
-            'new line' => ['<x-email::new-line background="surface" />'],
+            'spacer' => ['<x-email::spacer background="surface" />'],
             'subcopy' => ['<x-email::subcopy background="surface" />'],
             'table' => ['<x-email::table background="surface" />'],
             'table header' => ['<x-email::table background="transparent" header-background="surface" headers="Name" />'],
