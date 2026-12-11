@@ -103,36 +103,6 @@ parameters:
 			path: src/Console/Commands/RestoresComponents.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/MailComponentsServiceProvider.php
-
-		-
-			message: '#^Parameter \#1 \$class of static method Illuminate\\Support\\Facades\\Blade\:\:component\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/MailComponentsServiceProvider.php
-
-		-
-			message: '#^Part \$alias \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MailComponentsServiceProvider.php
-
-		-
-			message: '#^Part \$prefix \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MailComponentsServiceProvider.php
-
-		-
-			message: '#^Part \$separator \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: src/MailComponentsServiceProvider.php
-
-		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Button\\View\\Components\\Button\:\:__construct\(\) has parameter \$color with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

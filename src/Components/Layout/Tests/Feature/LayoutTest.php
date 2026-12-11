@@ -13,7 +13,7 @@ class LayoutTest extends TestCase
     #[Test]
     public function it_renders_a_layout(): void
     {
-        $this->blade('<x-mail::layout title="Welcome">Lorem ipsum</x-mail::layout>')
+        $this->blade('<x-email::layout title="Welcome">Lorem ipsum</x-email::layout>')
             ->assertSee('<title>Welcome</title>', false)
             ->assertSee('Lorem ipsum');
     }
@@ -23,7 +23,7 @@ class LayoutTest extends TestCase
     {
         $stylesheet = File::get(dirname(__DIR__, 4).'/resources/views/vendor/mail/html/themes/mail-components.css');
 
-        $this->blade('<x-mail::layout />')->assertSee($stylesheet, false);
+        $this->blade('<x-email::layout />')->assertSee($stylesheet, false);
     }
 
     #[Test]
@@ -36,6 +36,6 @@ class LayoutTest extends TestCase
         File::ensureDirectoryExists(resource_path('views/vendor/mail/html/themes'));
         File::put(resource_path('views/vendor/mail/html/themes/mail-components.css'), '.published { color: red; }');
 
-        $this->blade('<x-mail::layout />')->assertSee('.published { color: red; }', false);
+        $this->blade('<x-email::layout />')->assertSee('.published { color: red; }', false);
     }
 }

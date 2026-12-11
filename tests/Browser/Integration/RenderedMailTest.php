@@ -18,15 +18,15 @@ class RenderedMailTest extends TestCase
     protected function mail(): string
     {
         return <<<'BLADE'
-            <x-mail::layout
+            <x-email::layout
                 title="Welcome"
                 background="#ffffff"
             >
-                <x-mail::grid columns="2">
+                <x-email::grid columns="2">
                     <x-slot:one id="one">Hello John Doe</x-slot:one>
                     <x-slot:two id="two">Lorem ipsum</x-slot:two>
-                </x-mail::grid>
-            </x-mail::layout>
+                </x-email::grid>
+            </x-email::layout>
             BLADE;
     }
 

@@ -60,8 +60,11 @@ or set `theme` property to `mail-components` in your `config/mail.php` file:
 ### Mail Components
 
 In order to use the Mail components, use standard Blade Component syntax from
-the [docs](https://laravel.com/docs/9.x/blade#rendering-components). By the default, the Mail
-components can be used with the `mail` prefix.
+the [docs](https://laravel.com/docs/9.x/blade#rendering-components). By default, the Mail
+components can be used with the `email` prefix.
+
+Tags starting with `mail::`, such as `<x-mail::button>`, belong to Laravel's own markdown emails and notifications. The
+package never registers them, so those emails keep working as Laravel ships them.
 
 #### Layout
 
@@ -81,19 +84,19 @@ List of all properties Layout component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::layout>
+<x-email::layout>
     ...
-</x-mail::layout>
+</x-email::layout>
 ```
 
 If you'd like to add additional content to the `<head>` tag of the layout, use the following syntax:
 
 ```blade
-<x-mail::layout>
+<x-email::layout>
     <x-slot:head>
         ...
     </x-slot>
-</x-mail::layout>
+</x-email::layout>
 ```
 
 #### Header
@@ -111,15 +114,15 @@ List of all properties Header component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::header />
+<x-email::header />
 ```
 
 If you'd like to add additional content to the header, use the following syntax:
 
 ```blade
-<x-mail::header>
+<x-email::header>
     ...
-</x-mail::header>
+</x-email::header>
 ```
 
 #### Footer
@@ -141,15 +144,15 @@ List of all properties Footer component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::footer />
+<x-email::footer />
 ```
 
 If you'd like to add additional content to the header, use the following syntax:
 
 ```blade
-<x-mail::footer>
+<x-email::footer>
     ...
-</x-mail::footer>
+</x-email::footer>
 ```
 
 #### Content
@@ -166,9 +169,9 @@ List of all properties Footer component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::content>
+<x-email::content>
     ...
-</x-mail::content>
+</x-email::content>
 ```
 
 #### Grid
@@ -192,15 +195,15 @@ In order to render a Grid component with different number of columns, simply add
 followed by number of columns.
 
 ```blade
-<x-mail::grid columns="2">
+<x-email::grid columns="2">
     ...
-</x-mail::grid>
+</x-email::grid>
 ```
 
 If your columns are containing simple text, you can pass them as a property as well using the following syntax:
 
 ```blade
-<x-mail::grid columns="2" one="Lorem ipsum dolor sit amet..." two="Lorem ipsum dolor sit amet..." />
+<x-email::grid columns="2" one="Lorem ipsum dolor sit amet..." two="Lorem ipsum dolor sit amet..." />
 ```
 
 ![Grid Component content as a Property](docs/images/Grid%201.png)
@@ -209,7 +212,7 @@ However, if you'd like to inject more complex HTML, use the
 standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 
 ```blade
-<x-mail::grid columns="2">
+<x-email::grid columns="2">
     <x-slot:one>
         <h1>Column 1 Title</h1>
         <p>Column 1 paragraph</p>
@@ -218,7 +221,7 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
         <h1>Column 2 Title</h1>
         <p>Column 2 paragraph</p>
     </x-slot>
-</x-mail::grid>
+</x-email::grid>
 ```
 
 ![Grid Component content as a Slot](docs/images/Grid%202.png)
@@ -241,7 +244,7 @@ List of all properties Hero component accepts is as follows:
 In order to render a Hero component use the following syntax:
 
 ```blade
-<x-mail::hero background="https://via.placeholder.com/1200x800" title="Hello" subtitle="How are you doing?" button="Answer" button-url="{{ route('answer') }}" />
+<x-email::hero background="https://via.placeholder.com/1200x800" title="Hello" subtitle="How are you doing?" button="Answer" button-url="{{ route('answer') }}" />
 ```
 
 ![Hero Component content as a property](docs/images/Hero%201.png)
@@ -250,7 +253,7 @@ However, if you'd like to inject more complex syntax, use the
 standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 
 ```blade
-<x-mail::hero background="https://via.placeholder.com/1200x800">
+<x-email::hero background="https://via.placeholder.com/1200x800">
     <x-slot:title>
         <h1>Title</h1>
     </x-slot>
@@ -266,7 +269,7 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
     <x-slot:button>
         <a class="button btn-black" href="#">Button</a>
     </x-slot>
-</x-mail::hero>
+</x-email::hero>
 ```
 
 ![Hero Component content as a Slot](docs/images/Hero%202.png)
@@ -282,9 +285,9 @@ List of all properties Subcopy component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::subcopy>
+<x-email::subcopy>
     ...
-</x-mail::subcopy>
+</x-email::subcopy>
 ```
 
 #### Table
@@ -305,7 +308,7 @@ Table component comes with three ways in which you can populate the table with d
 ###### String
 
 ```blade
-<x-mail::table headers="First Name, Last Name, Email" columns="1:John|Doe|john.doe@example.com, 2:Jane|Doe|jane.doe@example.com" />
+<x-email::table headers="First Name, Last Name, Email" columns="1:John|Doe|john.doe@example.com, 2:Jane|Doe|jane.doe@example.com" />
 ```
 
 ###### Array
@@ -319,7 +322,7 @@ $columns = [
 ```
 
 ```blade
-<x-mail::table row-index="false" :headers="$headers" :columns="$columns" />
+<x-email::table row-index="false" :headers="$headers" :columns="$columns" />
 ```
 
 In both cases, following table would be generated:
@@ -346,7 +349,7 @@ return view('welcome', [
 In order to use it with Table component, following syntax is used:
 
 ```blade
-<x-form::table :model="$users" />
+<x-email::table :model="$users" />
 ```
 
 will generate following table:
@@ -375,7 +378,7 @@ Table component comes with an option to render the content with Row Index cell b
 setting it to `true`.
 
 ```blade
-<x-form::table row-index="true" :model="$users" />
+<x-email::table row-index="true" :model="$users" />
 ```
 
 Component above will render following table:
@@ -398,7 +401,7 @@ List of all properties Image component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::image />
+<x-email::image />
 ```
 
 By default, rendered image will not take more than it's width, no matter the screen size. If you add `is-responsive`
@@ -427,22 +430,22 @@ List of all properties Button component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::button />
+<x-email::button />
 ```
 
 If your Button is containing simple text/title, you can pass is as a property using the following syntax:
 
 ```blade
-<x-mail::button title="Button"/>
+<x-email::button title="Button"/>
 ```
 
 However, if you'd like to inject more complex HTML, use the
 standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 
 ```blade
-<x-mail::button>
+<x-email::button>
     <h1>Button</h1>
-</x-mail::button>
+</x-email::button>
 ```
 
 #### New Line
@@ -458,7 +461,7 @@ List of all properties New Line component accepts is as follows:
 In order to render the component, use the following syntax:
 
 ```blade
-<x-mail::new-line />
+<x-email::new-line />
 ```
 
 ## Examples
@@ -517,11 +520,11 @@ Finally, we'll use Mail Components to create an HTML for aforementioned email.
 Let's start with creating our basic Layout with Header and Footer. Blade syntax below:
 
 ```blade
-<x-mail::layout title="Verify Email">
-    <x-mail::header />
+<x-email::layout title="Verify Email">
+    <x-email::header />
     
-    <x-mail::footer />
-</x-mail::layout>
+    <x-email::footer />
+</x-email::layout>
 ```
 
 will render following HTML:
@@ -531,21 +534,21 @@ will render following HTML:
 Next, we'll add email content:
 
 ```blade
-<x-mail::layout title="Verify Email">
-    <x-mail::header />
+<x-email::layout title="Verify Email">
+    <x-email::header />
     
-    <x-mail::content background="#FFFFFF">
+    <x-email::content background="#FFFFFF">
         <h1>Hello, {{ $user->first_name }}!</h1>
         <br>
         <p>Please click the button below to verify your email address.</p>
         <br>
-        <x-mail::button url="{{ route('verify.email', ['user' => $user, 'token' => $token]) }}">Verify Email Address</x-mail::button>
+        <x-email::button url="{{ route('verify.email', ['user' => $user, 'token' => $token]) }}">Verify Email Address</x-email::button>
         <br>
         <p>If you did not create an account, no further action is required.</p>
-    </x-mail::content>
+    </x-email::content>
     
-    <x-mail::footer />
-</x-mail::layout>
+    <x-email::footer />
+</x-email::layout>
 ```
 
 which will generate following HTML:
@@ -555,26 +558,26 @@ which will generate following HTML:
 We'll add a Subcopy with verification link as a string in case the user has trouble verifying an email via button.
 
 ```blade
-<x-mail::layout title="Verify Email">
-    <x-mail::header />
+<x-email::layout title="Verify Email">
+    <x-email::header />
     
-    <x-mail::content background="#FFFFFF">
+    <x-email::content background="#FFFFFF">
         <h1>Hello, User!</h1>
         <br>
         <p>Please click the button below to verify your email address.</p>
         <br>
-        <x-mail::button url="{{ route('verify.email', ['user' => $user, 'token' => $token]) }}">Verify Email Address</x-mail::button>
+        <x-email::button url="{{ route('verify.email', ['user' => $user, 'token' => $token]) }}">Verify Email Address</x-email::button>
         <br>
         <p>If you did not create an account, no further action is required.</p>
-    </x-mail::content>
+    </x-email::content>
     
-    <x-mail::subcopy>
+    <x-email::subcopy>
         If you're having trouble clicking the "Verify Email Address" button, copy and paste the URL below into your web browser:
         <strong>{{ route('verify.email', ['user' => $user, 'token' => $token]) }}</strong>
-    </x-mail::subcopy>
+    </x-email::subcopy>
     
-    <x-mail::footer />
-</x-mail::layout>
+    <x-email::footer />
+</x-email::layout>
 ```
 
 now, our email looks as follows:
@@ -585,10 +588,11 @@ now, our email looks as follows:
 
 ### Config
 
-- **prefix** - *Mail Components prefix, defaults to 'mail' (E.g. <x-mail-button>).*
+- **prefix** - *Mail Components prefix, defaults to 'email' (E.g. <x-email::button>). Together with the separator it can't
+  form `mail::`, which belongs to Laravel, so the components use `email::` instead.*
 
 
-- **separator** - *Mail Components separator, defaults to '::' (E.g. <x-mail::button>).*
+- **separator** - *Mail Components separator, defaults to '::' (E.g. <x-email::button>).*
 
 
 - **layout** - *Array containing Mail Components Layout settings.*
@@ -672,7 +676,8 @@ Optionally, you can pass component name as an argument, which will publish only 
 
     php artisan components:publish Header Footer Table
 
-From this point on, you can change the published component class and view to your liking.
+From this point on, you can change the published component class and view to your liking. Components that use it inside
+their own templates, such as the Button in the Hero, pick up your copy too.
 
 ### Restoring
 

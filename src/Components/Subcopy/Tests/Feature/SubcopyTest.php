@@ -12,7 +12,7 @@ class SubcopyTest extends TestCase
     #[Test]
     public function it_renders_a_subcopy(): void
     {
-        $this->blade('<x-mail::subcopy>Lorem ipsum</x-mail::subcopy>')
+        $this->blade('<x-email::subcopy>Lorem ipsum</x-email::subcopy>')
             ->assertSee('class="subcopy"', false)
             ->assertSee('Lorem ipsum');
     }
@@ -20,7 +20,7 @@ class SubcopyTest extends TestCase
     #[Test]
     public function it_renders_a_custom_background(): void
     {
-        $this->blade('<x-mail::subcopy background="#ffffff" />')
+        $this->blade('<x-email::subcopy background="#ffffff" />')
             ->assertSee('bgcolor="#ffffff"', false)
             ->assertSee('background-color: #ffffff', false);
     }

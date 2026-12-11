@@ -2,9 +2,6 @@
 
 namespace Bjnstnkvc\MailComponents;
 
-use Bjnstnkvc\MailComponents\Components\Button\View\Components\Button;
-use Bjnstnkvc\MailComponents\Components\Content\View\Components\Content;
-use Bjnstnkvc\MailComponents\Components\NewLine\View\Components\NewLine;
 use Bjnstnkvc\MailComponents\Console\Commands\PublishesComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\RestoresComponents;
 use Illuminate\Support\Facades\Blade;
@@ -57,17 +54,44 @@ class MailComponentsServiceProvider extends ServiceProvider
      */
     private function bootBladeComponents(): void
     {
+        /** @var array<string, class-string> $components */
         $components = config('mail_components.components') ?: [];
-        $prefix = config('mail_components.prefix');
-        $separator = config('mail_components.separator');
 
         foreach ($components as $alias => $class) {
-            Blade::component($class, "{$prefix}{$separator}{$alias}");
+            Blade::component($class, $this->tagPrefix().$alias);
         }
 
-        Blade::component(Button::class, 'mail::button');
-        Blade::component(Content::class, 'mail::content');
-        Blade::component(NewLine::class, 'mail::new-line');
+        // Components use each other through these aliases, whatever the app configures.
+        foreach ([...$this->packageComponents(), ...$components] as $alias => $class) {
+            Blade::component($class, 'mail-components::'.$alias);
+        }
+    }
+
+    /**
+     * Tag prefix, kept clear of Laravel's own mail components.
+     */
+    private function tagPrefix(): string
+    {
+        /** @var string|null $prefix */
+        $prefix = config('mail_components.prefix');
+
+        /** @var string|null $separator */
+        $separator = config('mail_components.separator');
+
+        return str_starts_with($prefix.$separator, 'mail::') ? 'email::' : $prefix.$separator;
+    }
+
+    /**
+     * Components the package ships, by alias.
+     *
+     * @return array<string, class-string>
+     */
+    private function packageComponents(): array
+    {
+        /** @var array{components: array<string, class-string>} $config */
+        $config = require __DIR__.'/config/mail_components.php';
+
+        return $config['components'];
     }
 
     /**

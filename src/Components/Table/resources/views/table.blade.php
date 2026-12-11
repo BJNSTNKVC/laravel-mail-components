@@ -1,7 +1,7 @@
 <tr>
     <td align="center" valign="top">
         <table class="content table-content" width="100%" cellpadding="0" cellspacing="0" border="0">
-            <x-mail::new-line />
+            <x-mail-components::new-line />
             <tr>
                 <td class="content__body" align="center" valign="top">
                     <table class="table table__small" background="{{ $background }}" bgcolor="{{ $background }}" style="background-image: url({{ $background }}); background-color: {{ $background }}">
@@ -30,7 +30,7 @@
                     </table>
                 </td>
             </tr>
-            <x-mail::new-line />
+            <x-mail-components::new-line />
         </table>
     </td>
 </tr>

@@ -16,11 +16,11 @@ class SentMailTest extends TestCase
     public function it_sends_an_email_built_from_the_components(): void
     {
         $html = Blade::render(<<<'BLADE'
-            <x-mail::layout title="Welcome">
-                <x-mail::content>
+            <x-email::layout title="Welcome">
+                <x-email::content>
                     Hello John Doe
-                </x-mail::content>
-            </x-mail::layout>
+                </x-email::content>
+            </x-email::layout>
             BLADE, deleteCachedView: true);
 
         $sent = Mail::mailer('array')->to('john@example.com')->send((new Mailable)->subject('Welcome')->html($html));
