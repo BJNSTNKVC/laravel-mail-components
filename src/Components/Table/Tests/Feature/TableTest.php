@@ -14,7 +14,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_an_empty_table(): void
     {
-        $this->blade('<x-mail::table />')
+        $this->blade('<x-email::table />')
             ->assertSee('<table class="table table__small"', false)
             ->assertDontSee('<td>', false);
     }
@@ -22,19 +22,19 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_a_custom_background(): void
     {
-        $this->blade('<x-mail::table background="#ffffff" />')->assertSee('background-color: #ffffff', false);
+        $this->blade('<x-email::table background="#ffffff" />')->assertSee('background-color: #ffffff', false);
     }
 
     #[Test]
     public function it_renders_a_custom_header_background(): void
     {
-        $this->blade('<x-mail::table header-background="#eeeeee" />')->assertSee('background-color: #eeeeee', false);
+        $this->blade('<x-email::table header-background="#eeeeee" />')->assertSee('background-color: #eeeeee', false);
     }
 
     #[Test]
     public function it_numbers_the_rows(): void
     {
-        $this->blade('<x-mail::table row-index="true" headers="Name" columns="1:John,2:Jane" />')
+        $this->blade('<x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" />')
             ->assertSeeInOrder(['<th>#</th>', '<td>1</td>', '<td>John</td>', '<td>2</td>', '<td>Jane</td>'], false);
     }
 
@@ -42,7 +42,7 @@ class TableTest extends TestCase
     #[DataProvider('models')]
     public function it_renders_a_model(mixed $model): void
     {
-        $this->blade('<x-mail::table :model="$model" />', ['model' => $model])
+        $this->blade('<x-email::table :model="$model" />', ['model' => $model])
             ->assertSeeInOrder([
                 '<th>First name</th>', '<th>Email</th>',
                 '<td>John</td>', '<td>john@example.com</td>',
@@ -53,7 +53,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_headers_and_rows_from_text(): void
     {
-        $this->blade('<x-mail::table headers="first_name, last_name" columns="1:John|Doe, 2:Jane|Doe" />')
+        $this->blade('<x-email::table headers="first_name, last_name" columns="1:John|Doe, 2:Jane|Doe" />')
             ->assertSeeInOrder([
                 '<th>First name</th>', '<th>Last name</th>',
                 '<td>John</td>', '<td>Doe</td>',
@@ -64,7 +64,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_headers_and_rows_from_arrays(): void
     {
-        $this->blade('<x-mail::table :headers="$headers" :columns="$columns" />', [
+        $this->blade('<x-email::table :headers="$headers" :columns="$columns" />', [
             'headers' => ['First name', 'Last name'],
             'columns' => [['John', 'Doe'], ['Jane', 'Doe']],
         ])->assertSeeInOrder([

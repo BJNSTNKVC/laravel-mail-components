@@ -39,10 +39,10 @@ return [
         'table' => Table::class,
     ],
 
-    // Mail Components prefix (E.g. <x-mail-button>).
-    'prefix' => 'mail',
+    // Mail Components prefix (E.g. <x-email::button>). The 'mail::' tags belong to Laravel, so 'email::' takes their place.
+    'prefix' => 'email',
 
-    // Mail Components separator (E.g. <x-mail::button>).
+    // Mail Components separator (E.g. <x-email::button>).
     'separator' => '::',
 
     // Mail Layout component settings.

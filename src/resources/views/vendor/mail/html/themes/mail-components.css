@@ -307,7 +307,8 @@ table {
 	border-radius   : 24px;
 }
 
-.btn-black {
+.btn-black,
+.button-primary {
 	color            : rgba(255, 255, 255, 1);
 	background-color : rgba(0, 0, 0, 1);
 	box-shadow       : 0 0 0 2px rgba(0, 0, 0, 1);
@@ -341,7 +342,8 @@ table {
 	box-shadow       : 0 0 0 2px rgba(255, 255, 255, 1);
 }
 
-.btn-green {
+.btn-green,
+.button-success {
 	color            : rgba(255, 255, 255, 1);
 	background-color : rgba(118, 189, 87, 1);
 	box-shadow       : 0 0 0 2px rgba(118, 189, 87, 1);
@@ -389,7 +391,8 @@ table {
 	box-shadow       : 0 0 0 2px currentColor;
 }
 
-.btn-red {
+.btn-red,
+.button-error {
 	color            : rgba(255, 255, 255, 1);
 	background-color : rgba(214, 45, 48, 1);
 	box-shadow       : 0 0 0 2px rgba(214, 45, 48, 1);

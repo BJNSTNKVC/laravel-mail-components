@@ -2,7 +2,7 @@
     <td align="center" valign="top">
         <table class="wrapper" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{ $background }}">
             @if(Str::contains($spacing, 'top'))
-                <x-mail::new-line />
+                <x-mail-components::new-line />
             @endif
             <tr>
                 <td align="center" valign="top">
@@ -31,7 +31,7 @@
                 </td>
             </tr>
             @if(Str::contains($spacing, 'bottom'))
-                <x-mail::new-line />
+                <x-mail-components::new-line />
             @endif
         </table>
     </td>

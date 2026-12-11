@@ -13,7 +13,7 @@ class GridTest extends TestCase
     #[Test]
     public function it_renders_the_slot_in_a_single_column(): void
     {
-        $this->blade('<x-mail::grid>Lorem ipsum</x-mail::grid>')
+        $this->blade('<x-email::grid>Lorem ipsum</x-email::grid>')
             ->assertSee('class="container grid grid-col-1"', false)
             ->assertSee('Lorem ipsum');
     }
@@ -21,7 +21,7 @@ class GridTest extends TestCase
     #[Test]
     public function it_renders_a_custom_background(): void
     {
-        $this->blade('<x-mail::grid background="#ffffff" />')->assertSee('bgcolor="#ffffff"', false);
+        $this->blade('<x-email::grid background="#ffffff" />')->assertSee('bgcolor="#ffffff"', false);
     }
 
     #[Test]
@@ -29,12 +29,12 @@ class GridTest extends TestCase
     public function it_renders_every_column(int $columns): void
     {
         $html = (string) $this->blade(<<<'BLADE'
-            <x-mail::grid :columns="$columns">
+            <x-email::grid :columns="$columns">
                 <x-slot:one>First</x-slot:one>
                 <x-slot:two>Second</x-slot:two>
                 <x-slot:three>Third</x-slot:three>
                 <x-slot:four>Fourth</x-slot:four>
-            </x-mail::grid>
+            </x-email::grid>
             BLADE, ['columns' => $columns]);
 
         foreach (['First', 'Second', 'Third', 'Fourth'] as $index => $column) {
@@ -46,7 +46,7 @@ class GridTest extends TestCase
     #[DataProvider('spacings')]
     public function it_adds_spacing_around_the_columns(string $spacing, int $lines): void
     {
-        $html = (string) $this->blade('<x-mail::grid :spacing="$spacing" />', ['spacing' => $spacing]);
+        $html = (string) $this->blade('<x-email::grid :spacing="$spacing" />', ['spacing' => $spacing]);
 
         $this->assertSame($lines, substr_count($html, 'line-height:16px;'));
     }

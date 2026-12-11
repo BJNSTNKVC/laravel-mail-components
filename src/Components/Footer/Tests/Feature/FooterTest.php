@@ -12,7 +12,7 @@ class FooterTest extends TestCase
     #[Test]
     public function it_renders_a_footer(): void
     {
-        $this->blade('<x-mail::footer>Lorem ipsum</x-mail::footer>')
+        $this->blade('<x-email::footer>Lorem ipsum</x-email::footer>')
             ->assertSee('class="footer"', false)
             ->assertSee('Lorem ipsum');
     }
@@ -20,14 +20,14 @@ class FooterTest extends TestCase
     #[Test]
     public function it_links_the_email(): void
     {
-        $this->blade('<x-mail::footer email="john@example.com" />')
+        $this->blade('<x-email::footer email="john@example.com" />')
             ->assertSee('<a href="mailto:john@example.com">john@example.com</a>', false);
     }
 
     #[Test]
     public function it_links_the_full_address_to_a_map(): void
     {
-        $this->blade('<x-mail::footer state="Lazio" city="Rome" address="123 Main Street" zip="00100" />')
+        $this->blade('<x-email::footer state="Lazio" city="Rome" address="123 Main Street" zip="00100" />')
             ->assertSee('href="https://www.google.com/maps/place/123 Main Street, Rome, 00100', false)
             ->assertSee('>123 Main Street, Rome, 00100, Lazio</a>', false)
             ->assertDontSee('tel:', false);
@@ -36,7 +36,7 @@ class FooterTest extends TestCase
     #[Test]
     public function it_links_the_phone(): void
     {
-        $this->blade('<x-mail::footer phone="+1 555 0100" />')
+        $this->blade('<x-email::footer phone="+1 555 0100" />')
             ->assertSee('<a href="tel:15550100">+1 555 0100</a>', false)
             ->assertDontSee('•');
     }
@@ -44,13 +44,13 @@ class FooterTest extends TestCase
     #[Test]
     public function it_separates_the_phone_from_the_address(): void
     {
-        $this->blade('<x-mail::footer city="Rome" phone="+1 555 0100" />')->assertSee('•');
+        $this->blade('<x-email::footer city="Rome" phone="+1 555 0100" />')->assertSee('•');
     }
 
     #[Test]
     public function it_hides_the_footer(): void
     {
-        $this->blade('<x-mail::footer show="false">Lorem ipsum</x-mail::footer>')
+        $this->blade('<x-email::footer show="false">Lorem ipsum</x-email::footer>')
             ->assertDontSee('Lorem ipsum');
     }
 
@@ -59,12 +59,12 @@ class FooterTest extends TestCase
     {
         config(['app.name' => 'Freddie']);
 
-        $this->blade('<x-mail::footer />')->assertSee(sprintf('Copyright © %s Freddie.', date('Y')));
+        $this->blade('<x-email::footer />')->assertSee(sprintf('Copyright © %s Freddie.', date('Y')));
     }
 
     #[Test]
     public function it_hides_the_copyright(): void
     {
-        $this->blade('<x-mail::footer show-copyright="false" />')->assertDontSee('Copyright');
+        $this->blade('<x-email::footer show-copyright="false" />')->assertDontSee('Copyright');
     }
 }

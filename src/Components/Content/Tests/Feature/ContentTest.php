@@ -12,7 +12,7 @@ class ContentTest extends TestCase
     #[Test]
     public function it_renders_the_content(): void
     {
-        $this->blade('<x-mail::content>Lorem ipsum</x-mail::content>')
+        $this->blade('<x-email::content>Lorem ipsum</x-email::content>')
             ->assertSee('class="content"', false)
             ->assertSee('Lorem ipsum');
     }
@@ -20,7 +20,7 @@ class ContentTest extends TestCase
     #[Test]
     public function it_renders_a_custom_background(): void
     {
-        $this->blade('<x-mail::content background="#ffffff" />')
+        $this->blade('<x-email::content background="#ffffff" />')
             ->assertSee('bgcolor="#ffffff"', false)
             ->assertSee('background-color: #ffffff', false);
     }

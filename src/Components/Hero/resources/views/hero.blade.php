@@ -1,7 +1,7 @@
 <tr>
     <td align="center" valign="top">
         <table class="hero" height="{{ $height }}" cellpadding="0" cellspacing="0" border="0" background="{{ $background }}" bgcolor="{{ $background }}" style="background-image: url({{ $background }}); background-color: {{ $background }};">
-            <x-mail::new-line />
+            <x-mail-components::new-line />
             <tr>
                 <td align="center">
                     <table cellpadding="0" cellspacing="0" border="0" class="hero__container">
@@ -20,7 +20,7 @@
 
                         @isset($subtitle)
                             @if($title)
-                                <x-mail::new-line />
+                                <x-mail-components::new-line />
                             @endif
                             <tr>
                                 <td align="center" class="hero__subtitle">
@@ -35,13 +35,13 @@
 
                         @isset($button)
                             @if($title || $subtitle)
-                                <x-mail::new-line />
+                                <x-mail-components::new-line />
                             @endif
 
                             @if(is_string($button))
                                 <tr>
                                     <td class="hero__button" align="center">
-                                        <x-mail::button title="{!! $button !!}" url="{{ $buttonUrl }}" width="100" />
+                                        <x-mail-components::button title="{!! $button !!}" url="{{ $buttonUrl }}" width="100" />
                                     </td>
                                 </tr>
                             @else
@@ -55,7 +55,7 @@
                     </table>
                 </td>
             </tr>
-            <x-mail::new-line />
+            <x-mail-components::new-line />
         </table>
     </td>
 </tr>

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Components\Button\View\Components\Button;
 use Bjnstnkvc\MailComponents\MailComponentsServiceProvider;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
+use Orchestra\Testbench\Attributes\WithConfig;
 use PHPUnit\Framework\Attributes\Test;
 
 class MailComponentsServiceProviderTest extends TestCase
@@ -33,8 +35,31 @@ class MailComponentsServiceProviderTest extends TestCase
         $aliases = Blade::getClassComponentAliases();
 
         foreach ($this->components() as $alias => $class) {
-            $this->assertSame($class, $aliases['mail::'.$alias] ?? null);
+            $this->assertSame($class, $aliases['email::'.$alias] ?? null);
+            $this->assertSame($class, $aliases['mail-components::'.$alias] ?? null);
         }
+    }
+
+    #[Test]
+    #[WithConfig('mail_components.prefix', 'acme', defer: false)]
+    #[WithConfig('mail_components.separator', '-', defer: false)]
+    public function it_registers_components_with_the_configured_prefix_and_separator(): void
+    {
+        $aliases = Blade::getClassComponentAliases();
+
+        $this->assertSame(Button::class, $aliases['acme-button'] ?? null);
+        $this->assertSame(Button::class, $aliases['mail-components::button'] ?? null);
+        $this->assertArrayNotHasKey('email::button', $aliases);
+    }
+
+    #[Test]
+    #[WithConfig('mail_components.prefix', 'mail', defer: false)]
+    public function it_keeps_the_tags_of_laravel_free(): void
+    {
+        $aliases = Blade::getClassComponentAliases();
+
+        $this->assertSame(Button::class, $aliases['email::button'] ?? null);
+        $this->assertSame([], array_filter(array_keys($aliases), fn (int|string $alias): bool => str_starts_with((string) $alias, 'mail::')));
     }
 
     /**
