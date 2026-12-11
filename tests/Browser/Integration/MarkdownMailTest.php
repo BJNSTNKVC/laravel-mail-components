@@ -53,7 +53,7 @@ class MarkdownMailTest extends TestCase
     {
         return <<<'BLADE'
             <x-email::layout title="Welcome">
-                <x-email::header logo="data:image/gif;base64,R0lGODlhAQABAAAAACw="><span id="header">Laravel</span></x-email::header>
+                <x-email::header />
                 <x-email::content id="content">
                     <h1>Welcome</h1>
                     <p>Hello John Doe</p>
@@ -81,7 +81,7 @@ class MarkdownMailTest extends TestCase
             $components = $this->styles($browser, [
                 'body' => 'body',
                 'page' => '.wrapper td',
-                'header' => '#header',
+                'header' => '.header__link',
                 'heading' => 'h1',
                 'text' => '#content p',
                 'head cell' => '.table th',

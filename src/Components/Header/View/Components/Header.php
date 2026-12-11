@@ -1,58 +1,46 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\MailComponents\Components\Header\View\Components;
 
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class Header extends Component
 {
     /**
-     * @var string Header app url.
-     */
-    public $appUrl;
-
-    /**
-     * @var string Header logo.
-     */
-    public $logo;
-
-    /**
-     * @var string Header logo width.
-     */
-    public $width;
-
-    /**
-     * @var string Header logo height.
-     */
-    public $height;
-
-    /**
-     * @var bool Determine whether to show Header Logo.
-     */
-    public $showLogo;
-
-    /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($appUrl = null, $logo = null, $width = null, $height = null, $showLogo = null)
-    {
-        $this->appUrl = $appUrl ?: config('mail_components.header.app_url');
-        $this->logo = $logo ?: config('mail_components.header.logo');
-        $this->width = $width ?: config('mail_components.header.width');
-        $this->height = $height ?: config('mail_components.header.height');
-        $this->showLogo = filter_var($showLogo ?: config('mail_components.header.show'), FILTER_VALIDATE_BOOLEAN);
+    public function __construct(
+        /** Address the logo or app name opens. */
+        public ?string $appUrl = null,
+        /** Address of the logo, or none to show the app name. */
+        public ?string $logo = null,
+        /** Width of the logo in pixels. */
+        public ?int $width = null,
+        /** Height of the logo in pixels. */
+        public ?int $height = null,
+        /** Whether the logo or app name is shown. */
+        public bool|string|null $showLogo = null,
+    ) {
+        /** @var string|null $url */
+        $url = config('mail_components.header.app_url') ?: config('app.url');
+
+        /** @var string|null $image */
+        $image = config('mail_components.header.logo');
+
+        $this->appUrl = $appUrl ?? $url;
+        $this->logo = $logo ?? $image;
+        $this->width = $width ?: config()->integer('mail_components.header.width', 75);
+        $this->height = $height ?: config()->integer('mail_components.header.height', 75);
+        $this->showLogo = filter_var($showLogo ?? config('mail_components.header.show', true), FILTER_VALIDATE_BOOLEAN);
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('mail-components::header');
     }

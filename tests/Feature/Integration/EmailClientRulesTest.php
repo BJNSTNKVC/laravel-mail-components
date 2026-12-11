@@ -131,7 +131,9 @@ class EmailClientRulesTest extends TestCase
                 '<x-email::grid background="surface" columns="3"><x-slot:one style="color: #000000;">One</x-slot:one><x-slot:two>Two</x-slot:two><x-slot:three>Three</x-slot:three></x-email::grid>',
             ],
             'header' => [
+                '<x-email::header />',
                 '<x-email::header logo="https://example.com/logo.png" />',
+                '<x-email::header app-url="" logo="https://example.com/logo.png" width="120" height="50" id="top">Lorem ipsum</x-email::header>',
                 '<x-email::header show-logo="false">Lorem ipsum</x-email::header>',
             ],
             'hero' => [

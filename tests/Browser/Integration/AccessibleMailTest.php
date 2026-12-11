@@ -22,6 +22,7 @@ class AccessibleMailTest extends TestCase
         return <<<'BLADE'
             <x-email::layout title="Welcome" preview="Consectetur" :lang="request('lang')">
                 <x-email::header logo="data:image/gif;base64,R0lGODlhAQABAAAAACw=" app-url="https://example.com" />
+                <x-email::header app-url="https://example.com" />
                 <x-email::hero title="Hello John Doe" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />
                 <x-email::spacer />
                 <x-email::content background="surface">
@@ -59,6 +60,7 @@ class AccessibleMailTest extends TestCase
             $this->assertCount(3, $spoken['row']);
             $this->assertEqualsCanonicalizing(['John', 'Jane'], $spoken['cell']);
             $this->assertContains('Laravel logo', $spoken['link']);
+            $this->assertContains('Laravel', $spoken['link']);
             $this->assertNotContains('', $spoken['link']);
             $this->assertNotContains('•', array_map(trim(...), $spoken['StaticText']));
             $this->assertNotContains("\u{A0}", $spoken['StaticText']);
