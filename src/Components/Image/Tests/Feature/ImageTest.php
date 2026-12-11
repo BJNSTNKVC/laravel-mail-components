@@ -30,6 +30,18 @@ class ImageTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_a_size_that_is_not_set(): void
+    {
+        $this->blade('<x-email::image src="https://example.com/image.png" width="300" as-section="false" />')
+            ->assertSee('width="300"', false)
+            ->assertDontSee('height=', false);
+
+        $this->blade('<x-email::image src="https://example.com/image.png" as-section="false" />')
+            ->assertDontSee(' width=', false)
+            ->assertDontSee('auto', false);
+    }
+
+    #[Test]
     public function it_renders_a_responsive_image(): void
     {
         $this->blade('<x-email::image src="https://example.com/image.png" is-responsive="true" />')

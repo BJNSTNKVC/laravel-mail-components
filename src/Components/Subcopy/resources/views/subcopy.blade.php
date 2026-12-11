@@ -1,3 +1,4 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
 @aware(['fontFamily' => config('mail_components.theme.font')])
 
 <table
@@ -10,7 +11,7 @@
     cellpadding="0"
     cellspacing="0"
     border="0"
-    @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+    @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
 >
     <tr>
         <td>

@@ -56,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Text placed between components no longer moves to the top of the email.
 - Background colors are no longer sent to email clients as image addresses.
+- Transparent, `rgb()` and `hsl()` backgrounds no longer end up in the `bgcolor` attribute, which takes only hex colors, so email clients that read it show the right color.
+- The Image component no longer sends `auto` as its width or height, which isn't a valid size in email.
 - Screen readers no longer announce the tables that lay out an email as data, and skip the space between sections and the dot in the Footer component.
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
 - Wide images and tables no longer stretch the email past the screen on phones.

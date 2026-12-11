@@ -1,3 +1,5 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
+
 <table
     role="presentation"
     aria-hidden="true"
@@ -11,7 +13,7 @@
         <td
             @if($dark) class="{{ $dark }}" @endif
             height="{{ $height }}"
-            @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+            @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
             style="height: {{ $height }}px; background-color: {{ $background }}; mso-line-height-rule: exactly; font-size: {{ $height }}px; line-height: {{ $height }}px;"
         >&nbsp;</td>
     </tr>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Tests\Feature\Integration;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\ChecksEmailClientRules;
 use Bjnstnkvc\MailComponents\Tests\Concerns\CompilesViewsApart;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use Illuminate\Mail\Mailable;
@@ -15,7 +16,6 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Orchestra\Testbench\Attributes\WithConfig;
 use Override;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mime\Email;
@@ -23,6 +23,7 @@ use Symfony\Component\Mime\Email;
 #[WithConfig('mail.markdown.theme', 'mail-components::theme')]
 class MarkdownMailTest extends TestCase
 {
+    use ChecksEmailClientRules;
     use CompilesViewsApart;
 
     /**
@@ -146,24 +147,12 @@ class MarkdownMailTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('unsupported')]
-    public function it_only_uses_css_that_email_clients_support(string $pattern): void
+    public function it_styles_an_email_every_email_client_can_show(): void
     {
-        $this->assertDoesNotMatchRegularExpression($pattern, $this->markdown('fixtures::markdown'));
-    }
+        config(['app.name' => 'Example']);
 
-    /**
-     * CSS many email clients drop.
-     *
-     * @return array<string, array{string}>
-     */
-    public static function unsupported(): array
-    {
-        return [
-            'variables' => ['/var\(/'],
-            'flexbox and grid' => ['/display:\s*(inline-)?(flex|grid)/'],
-            'escaped quotes' => ['/&(amp;)?#0?39;/'],
-        ];
+        $this->assertFollowsEmailClientRules($this->markdown('fixtures::markdown'));
+        $this->assertFollowsEmailClientRules((string) $this->message()->render());
     }
 
     /**

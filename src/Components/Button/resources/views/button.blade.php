@@ -40,7 +40,7 @@
             valign="middle"
             width="{{ $width }}"
             height="{{ $height }}"
-            bgcolor="{{ $background }}"
+            @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
             style="width: {{ $width }}px; height: {{ $height }}px; background-color: {{ $background }}; border: 2px solid {{ $border }}; border-radius: {{ $radius }}px;"
         >
             <a

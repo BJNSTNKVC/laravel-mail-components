@@ -6,8 +6,8 @@
                 'style' => 'display: block; max-width: 100%; border: 0;',
             ]) }}
             src="{{ $src }}"
-            width="{{ $width }}"
-            height="{{ $height }}"
+            @if($width !== 'auto') width="{{ $width }}" @endif
+            @if($height !== 'auto') height="{{ $height }}" @endif
             border="0"
             alt="{{ $alt }}"
         >
@@ -19,8 +19,8 @@
             'style' => 'display: block; max-width: 100%; border: 0;',
         ]) }}
         src="{{ $src }}"
-        width="{{ $width }}"
-        height="{{ $height }}"
+        @if($width !== 'auto') width="{{ $width }}" @endif
+        @if($height !== 'auto') height="{{ $height }}" @endif
         border="0"
         alt="{{ $alt }}"
     >

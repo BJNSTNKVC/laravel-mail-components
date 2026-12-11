@@ -15,7 +15,7 @@
         background="{{ $background }}"
         style="width: 100%; table-layout: fixed; height: {{ $height }}px; background-image: url('{{ $background }}'); background-position: center; background-size: cover; font-size: 16px;"
     @else
-        @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+        @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
         style="width: 100%; table-layout: fixed; height: {{ $height }}px; background-color: {{ $background }}; font-size: 16px;"
     @endif
 >
