@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `preview` attribute for the Layout component sets the preview text inboxes show next to the subject.
 - A docs page for the Layout component.
 - A docs page for the Spacer component.
+- A docs page for the Content component.
 
 ### Changed
 
