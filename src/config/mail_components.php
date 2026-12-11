@@ -97,8 +97,8 @@ return [
     // Mail Table component settings.
     'table' => [
         'row_index' => false,
-        'background' => 'rgba(255, 255, 255, 1)',
-        'header_background' => 'rgba(115, 111, 110, 0.15)',
+        'background' => '#ffffff',
+        'header_background' => '#eae9e9',
     ],
 
     // Mail Image component settings.
@@ -117,7 +117,6 @@ return [
     // Mail New Line component settings.
     'new_line' => [
         'height' => 16,
-        'as_table' => false,
         'background' => 'transparent',
     ],
 ];

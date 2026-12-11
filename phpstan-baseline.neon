@@ -133,12 +133,6 @@ parameters:
 			path: src/Components/Button/View/Components/Button.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Button\\View\\Components\\Button\:\:\$color \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Button/View/Components/Button.php
-
-		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Button\\View\\Components\\Button\:\:\$height \(string\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -607,12 +601,6 @@ parameters:
 			path: src/Components/Layout/View/Components/Layout.php
 
 		-
-			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:__construct\(\) has parameter \$isMarkdown with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Layout/View/Components/Layout.php
-
-		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:__construct\(\) has parameter \$title with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -643,28 +631,10 @@ parameters:
 			path: src/Components/Layout/View/Components/Layout.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:\$isMarkdown \(bool\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Layout/View/Components/Layout.php
-
-		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:\$stylesheet \(string\) does not accept string\|false\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Layout/View/Components/Layout.php
-
-		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:\$title \(string\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: src/Components/Layout/View/Components/Layout.php
-
-		-
-			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:__construct\(\) has parameter \$asTable with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/NewLine/View/Components/NewLine.php
 
 		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:__construct\(\) has parameter \$background with no type specified\.$#'
@@ -675,12 +645,6 @@ parameters:
 		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:__construct\(\) has parameter \$height with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Components/NewLine/View/Components/NewLine.php
-
-		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:\$asTable \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Components/NewLine/View/Components/NewLine.php
 

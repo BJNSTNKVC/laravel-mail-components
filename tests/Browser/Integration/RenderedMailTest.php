@@ -34,7 +34,7 @@ class RenderedMailTest extends TestCase
     public function it_shows_columns_side_by_side_on_desktop(): void
     {
         $this->browse(function (Browser $browser): void {
-            $browser->resize(800, 1000)
+            $this->viewport($browser, 800)
                 ->visit('/')
                 ->assertTitle('Welcome')
                 ->assertSeeIn('#one', 'Hello John Doe');
@@ -47,7 +47,7 @@ class RenderedMailTest extends TestCase
     public function it_stacks_columns_on_a_phone(): void
     {
         $this->browse(function (Browser $browser): void {
-            $browser->resize(375, 800)
+            $this->viewport($browser, 375)
                 ->visit('/')
                 ->assertSeeIn('#two', 'Lorem ipsum');
 

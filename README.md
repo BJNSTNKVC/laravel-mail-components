@@ -24,15 +24,17 @@ This will publish a file called ```mail_components.php``` in your config-directo
 
 ### Styles
 
-Publish the components' css file with:
-
-    php artisan vendor:publish --provider="Bjnstnkvc\MailComponents\MailComponentsServiceProvider" --tag=mail-styles
-
-This will publish a `mail-components.css` to `resources/views/vendor/mail/html/themes` directory.
+Components carry their styles inline, so emails look the same in clients that strip stylesheets, and there is nothing
+to publish. Each one renders its own table, so you can place text and HTML of your own between and inside them.
 
 ### Theme
 
-If you like to render an email via [Markdown](https://laravel.com/docs/9.x/mail#markdown-mailables), you'll need to set
+Laravel's [Markdown](https://laravel.com/docs/9.x/mail#markdown-mailables) emails don't use the components. To give them
+similar styles, publish the `mail-components` theme with:
+
+    php artisan vendor:publish --provider="Bjnstnkvc\MailComponents\MailComponentsServiceProvider" --tag=mail-styles
+
+This will publish a `mail-components.css` to `resources/views/vendor/mail/html/themes` directory. Then set the
 Mailable `theme` property to `mail-components`.
 
 ```php
@@ -68,18 +70,17 @@ package never registers them, so those emails keep working as Laravel ships them
 
 #### Layout
 
-Layout component is a base of every mail. Besides creating a boilerplate table that will hold mail content, it also
-handles media queries for responsiveness.
+Layout component is a base of every mail. It centers the mail content in a 600px wide column, and stacks grid columns on
+small screens in clients that support media queries.
 
 List of all properties Layout component accepts is as follows:
 
-| Property    | Description                                                                                                                                               |
-|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| background  | Layout Background color (accepts all [color values](https://www.w3schools.com/cssref/css_colors_legal.asp)).                                              |
-| title       | Layout title.                                                                                                                                             |
-| font        | Layout font url.                                                                                                                                          |
-| font-family | Layout font family                                                                                                                                        |
-| is-markdown | Determine whether the email is Markdown formatted or not. If set to true, all classes except media queries from style tag will be omitted from the email. |
+| Property    | Description                                                                                                  |
+|-------------|--------------------------------------------------------------------------------------------------------------|
+| background  | Layout Background color (accepts all [color values](https://www.w3schools.com/cssref/css_colors_legal.asp)). |
+| title       | Layout title.                                                                                                |
+| font        | Layout font url.                                                                                             |
+| font-family | Layout font family                                                                                           |
 
 In order to render the component, use the following syntax:
 
@@ -267,7 +268,7 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
     </x-slot>
 
     <x-slot:button>
-        <a class="button btn-black" href="#">Button</a>
+        <x-email::button url="#">Button</x-email::button>
     </x-slot>
 </x-email::hero>
 ```
@@ -452,11 +453,10 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 
 List of all properties New Line component accepts is as follows:
 
-| Property   | Description                                                    |
-|------------|----------------------------------------------------------------|
-| height     | New Line Break height.                                         |
-| asTable    | Determine whether the component should be rendered as a table. |
-| background | New Line Break background color.                               |
+| Property   | Description                      |
+|------------|----------------------------------|
+| height     | New Line Break height.           |
+| background | New Line Break background color. |
 
 In order to render the component, use the following syntax:
 
@@ -539,11 +539,8 @@ Next, we'll add email content:
     
     <x-email::content background="#FFFFFF">
         <h1>Hello, {{ $user->first_name }}!</h1>
-        <br>
         <p>Please click the button below to verify your email address.</p>
-        <br>
         <x-email::button url="{{ route('verify.email', ['user' => $user, 'token' => $token]) }}">Verify Email Address</x-email::button>
-        <br>
         <p>If you did not create an account, no further action is required.</p>
     </x-email::content>
     
@@ -563,11 +560,8 @@ We'll add a Subcopy with verification link as a string in case the user has trou
     
     <x-email::content background="#FFFFFF">
         <h1>Hello, User!</h1>
-        <br>
         <p>Please click the button below to verify your email address.</p>
-        <br>
         <x-email::button url="{{ route('verify.email', ['user' => $user, 'token' => $token]) }}">Verify Email Address</x-email::button>
-        <br>
         <p>If you did not create an account, no further action is required.</p>
     </x-email::content>
     
@@ -658,7 +652,6 @@ now, our email looks as follows:
 
 - **new_line** - *Array containing Mail Components New Line settings.*
     - **height** - *New Line height (defaults to `16`).*
-    - **as_table** - *Determine whether the component should be rendered as a table (defaults to `false`).*
     - **background** - *New Line background color*
 
 > **Note:** You might need to clear config cache using `php artisan cache:clear` command after you make changes

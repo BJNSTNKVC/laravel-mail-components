@@ -1,14 +1,16 @@
-@if ($asTable)
-    <table>
-@endif
-        <tr>
-            <td
-                @if ($background) style="background-color:{{ $background }};" @endif
-                @if ($height) height="{{ $height }}" style="font-size:{{ $height }}px; line-height:{{ $height }}px;" @endif
-            >
-                {!! $height ? '' : '&nbsp;' !!}
-            </td>
-        </tr>
-@if ($asTable)
-    </table>
-@endif
+<table
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    style="width: 100%;"
+>
+    <tr>
+        <td
+            height="{{ $height }}"
+            @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+            style="height: {{ $height }}px; background-color: {{ $background }}; font-size: {{ $height }}px; line-height: {{ $height }}px;"
+        >&nbsp;</td>
+    </tr>
+</table>

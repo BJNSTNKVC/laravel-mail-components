@@ -15,14 +15,15 @@ class ImageTest extends TestCase
         $this->blade('<x-email::image src="https://example.com/image.png" alt="Lorem ipsum" />')
             ->assertSee('src="https://example.com/image.png"', false)
             ->assertSee('alt="Lorem ipsum"', false)
-            ->assertSee('class="img"', false);
+            ->assertSee('class="img"', false)
+            ->assertSee('display: block; max-width: 100%;', false);
     }
 
     #[Test]
     public function it_renders_a_custom_size(): void
     {
         $this->blade('<x-email::image src="https://example.com/image.png" width="300" height="200" />')
-            ->assertSee('width="300" height="200"', false);
+            ->assertSeeInOrder(['width="300"', 'height="200"'], false);
     }
 
     #[Test]

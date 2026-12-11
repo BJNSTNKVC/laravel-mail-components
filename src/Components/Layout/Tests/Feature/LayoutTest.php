@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Bjnstnkvc\MailComponents\Components\Layout\Tests\Feature;
 
 use Bjnstnkvc\MailComponents\Tests\TestCase;
-use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\Test;
 
 class LayoutTest extends TestCase
@@ -19,23 +18,34 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
-    public function it_prints_the_stylesheet_the_package_ships(): void
+    public function it_renders_a_custom_background(): void
     {
-        $stylesheet = File::get(dirname(__DIR__, 4).'/resources/views/vendor/mail/html/themes/mail-components.css');
+        $html = (string) $this->blade('<x-email::layout background="#ffffff" />');
 
-        $this->blade('<x-email::layout />')->assertSee($stylesheet, false);
+        $this->assertSame(2, substr_count($html, 'bgcolor="#ffffff"'));
+        $this->assertSame(2, substr_count($html, 'background-color: #ffffff;'));
     }
 
     #[Test]
-    public function it_prefers_the_stylesheet_published_to_the_app(): void
+    public function it_shares_its_font_family_with_the_components_inside(): void
     {
-        $this->beforeApplicationDestroyed(function (): void {
-            File::deleteDirectory(resource_path('views/vendor/mail'));
-        });
+        $this->blade(<<<'BLADE'
+            <x-email::layout font-family="Georgia">
+                <x-email::content>Lorem ipsum</x-email::content>
+                <x-email::footer />
+            </x-email::layout>
+            BLADE)
+            ->assertSee('font-family: Georgia, sans-serif;', false)
+            ->assertDontSee('font-family: Roboto', false);
+    }
 
-        File::ensureDirectoryExists(resource_path('views/vendor/mail/html/themes'));
-        File::put(resource_path('views/vendor/mail/html/themes/mail-components.css'), '.published { color: red; }');
+    #[Test]
+    public function it_keeps_component_styles_out_of_the_head(): void
+    {
+        $html = (string) $this->blade('<x-email::layout />');
 
-        $this->blade('<x-email::layout />')->assertSee('.published { color: red; }', false);
+        $this->assertStringContainsString('@media', $html);
+        $this->assertStringNotContainsString('.button', $html);
+        $this->assertStringNotContainsString('font-family', strstr($html, '<body', true) ?: $html);
     }
 }
