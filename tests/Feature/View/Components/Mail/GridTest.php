@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bjnstnkvc\MailComponents\Tests\Feature\View\Components\Mail;
+
+use Bjnstnkvc\MailComponents\Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+
+class GridTest extends TestCase
+{
+    #[Test]
+    public function it_renders_the_slot_in_a_single_column(): void
+    {
+        $this->blade('<x-mail::grid>Lorem ipsum</x-mail::grid>')
+            ->assertSee('class="container grid grid-col-1"', false)
+            ->assertSee('Lorem ipsum');
+    }
+
+    #[Test]
+    public function it_renders_a_custom_background(): void
+    {
+        $this->blade('<x-mail::grid background="#ffffff" />')->assertSee('bgcolor="#ffffff"', false);
+    }
+
+    #[Test]
+    #[DataProvider('columns')]
+    public function it_renders_every_column(int $columns): void
+    {
+        $html = (string) $this->blade(<<<'BLADE'
+            <x-mail::grid :columns="$columns">
+                <x-slot:one>First</x-slot:one>
+                <x-slot:two>Second</x-slot:two>
+                <x-slot:three>Third</x-slot:three>
+                <x-slot:four>Fourth</x-slot:four>
+            </x-mail::grid>
+            BLADE, ['columns' => $columns]);
+
+        foreach (['First', 'Second', 'Third', 'Fourth'] as $index => $column) {
+            $this->assertSame($index < $columns, str_contains($html, $column), sprintf('Unexpected visibility of [%s].', $column));
+        }
+    }
+
+    #[Test]
+    #[DataProvider('spacings')]
+    public function it_adds_spacing_around_the_columns(string $spacing, int $lines): void
+    {
+        $html = (string) $this->blade('<x-mail::grid :spacing="$spacing" />', ['spacing' => $spacing]);
+
+        $this->assertSame($lines, substr_count($html, 'line-height:16px;'));
+    }
+
+    /**
+     * Supported column counts.
+     *
+     * @return array<string, array{int}>
+     */
+    public static function columns(): array
+    {
+        return [
+            'one column' => [1],
+            'two columns' => [2],
+            'three columns' => [3],
+            'four columns' => [4],
+        ];
+    }
+
+    /**
+     * Spacing options and how many new lines they add.
+     *
+     * @return array<string, array{string, int}>
+     */
+    public static function spacings(): array
+    {
+        return [
+            'top' => ['top', 1],
+            'bottom' => ['bottom', 1],
+            'both' => ['top, bottom', 2],
+            'none' => ['none', 0],
+        ];
+    }
+}

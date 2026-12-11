@@ -91,7 +91,7 @@ parameters:
 			path: src/Console/Commands/RestoresComponents.php
 
 		-
-			message: '#^Parameter \#1 \$view of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:restoreClass\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$class of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:restoreClass\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Console/Commands/RestoresComponents.php

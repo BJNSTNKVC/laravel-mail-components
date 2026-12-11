@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bjnstnkvc\MailComponents\Tests\Feature\View\Components\Mail;
+
+use Bjnstnkvc\MailComponents\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
+
+class FooterTest extends TestCase
+{
+    #[Test]
+    public function it_renders_a_footer(): void
+    {
+        $this->blade('<x-mail::footer>Lorem ipsum</x-mail::footer>')
+            ->assertSee('class="footer"', false)
+            ->assertSee('Lorem ipsum');
+    }
+
+    #[Test]
+    public function it_links_the_email(): void
+    {
+        $this->blade('<x-mail::footer email="john@example.com" />')
+            ->assertSee('<a href="mailto:john@example.com">john@example.com</a>', false);
+    }
+
+    #[Test]
+    public function it_links_the_full_address_to_a_map(): void
+    {
+        $this->blade('<x-mail::footer state="Lazio" city="Rome" address="123 Main Street" zip="00100" />')
+            ->assertSee('href="https://www.google.com/maps/place/123 Main Street, Rome, 00100', false)
+            ->assertSee('>123 Main Street, Rome, 00100, Lazio</a>', false)
+            ->assertDontSee('tel:', false);
+    }
+
+    #[Test]
+    public function it_links_the_phone(): void
+    {
+        $this->blade('<x-mail::footer phone="+1 555 0100" />')
+            ->assertSee('<a href="tel:15550100">+1 555 0100</a>', false)
+            ->assertDontSee('•');
+    }
+
+    #[Test]
+    public function it_separates_the_phone_from_the_address(): void
+    {
+        $this->blade('<x-mail::footer city="Rome" phone="+1 555 0100" />')->assertSee('•');
+    }
+
+    #[Test]
+    public function it_hides_the_footer(): void
+    {
+        $this->blade('<x-mail::footer show="false">Lorem ipsum</x-mail::footer>')
+            ->assertDontSee('Lorem ipsum');
+    }
+
+    #[Test]
+    public function it_shows_the_copyright_by_default(): void
+    {
+        config(['app.name' => 'Freddie']);
+
+        $this->blade('<x-mail::footer />')->assertSee(sprintf('Copyright © %s Freddie.', date('Y')));
+    }
+
+    #[Test]
+    public function it_hides_the_copyright(): void
+    {
+        $this->blade('<x-mail::footer show-copyright="false" />')->assertDontSee('Copyright');
+    }
+}

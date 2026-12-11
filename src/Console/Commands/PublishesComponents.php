@@ -36,10 +36,10 @@ class PublishesComponents extends Command
     {
         $arguments = collect($this->argument('component'))->map(function (string $data) {
             return Str::slug(Str::snake($data));
-        });
+        })->all();
 
         // Get 'key - value' pairs of components that the User inputted, or return all if no arguments where passed.
-        $components = $arguments->isNotEmpty()
+        $components = $arguments !== []
             ? Arr::only(config('mail_components.components'), $arguments)
             : config('mail_components.components');
 
@@ -50,7 +50,7 @@ class PublishesComponents extends Command
             $updated_class_file = $publisher->updateClass($view, $class_file);
             $updated_config_file = $publisher->updateConfig($class, $config);
 
-            $filesystem->ensureDirectoryExists($publisher->publishedPath);
+            $filesystem->ensureDirectoryExists($publisher->classPath);
             $filesystem->ensureDirectoryExists($publisher->viewPath);
 
             if ($filesystem->exists($publisher->publishClass($class))) {

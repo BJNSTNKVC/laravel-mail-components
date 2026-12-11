@@ -662,6 +662,8 @@ now, our email looks as follows:
 
 ### Publishing
 
+The commands below change the published config, so [publish the config file](#config) first.
+
 You can publish all components class and view using artisan the following command:
 
     php artisan components:publish
@@ -718,6 +720,8 @@ Run the tests, the tests with coverage, or the browser tests with:
     docker compose exec php composer test
     docker compose --profile coverage run --rm coverage composer test:coverage
     docker compose exec php composer test:browser
+
+The tests with coverage fail unless every line in `src` is covered. Browse the report in `build/coverage/index.html` to see what is missing.
 
 Browser tests need the browser container running. Watch them live through noVNC on http://localhost:7900, or on the `SELENIUM_VNC_PORT` set in `.env`.
 
