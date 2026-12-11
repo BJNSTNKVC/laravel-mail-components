@@ -11,11 +11,11 @@ class RestoresComponentsTest extends TestCase
     #[Test]
     public function it_restores_every_copied_component(): void
     {
-        $this->command('mail-components:publish', ['component' => ['Button', 'NewLine']])->assertSuccessful();
+        $this->command('mail-components:publish', ['component' => ['Button', 'Spacer']])->assertSuccessful();
 
         $this->command('mail-components:restore')
             ->expectsOutput('Successfully restored Button component!')
-            ->expectsOutput('Successfully restored NewLine component!')
+            ->expectsOutput('Successfully restored Spacer component!')
             ->doesntExpectOutput('Successfully restored Table component!')
             ->assertSuccessful();
 

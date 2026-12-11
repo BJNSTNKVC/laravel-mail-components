@@ -12,7 +12,7 @@
     <tr>
         <td align="center" valign="top">
             @if($showLogo && $logo != '')
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
 
                 <x-mail-components::content>
                     <a
@@ -31,19 +31,19 @@
                     </a>
                 </x-mail-components::content>
 
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
             @endif
 
             @if($slot != '')
                 @unless($showLogo)
-                    <x-mail-components::new-line />
+                    <x-mail-components::spacer />
                 @endunless
 
                 <x-mail-components::content>
                     {{ $slot }}
                 </x-mail-components::content>
 
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
             @endif
         </td>
     </tr>

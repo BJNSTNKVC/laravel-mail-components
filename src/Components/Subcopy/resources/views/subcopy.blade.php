@@ -15,7 +15,7 @@
 >
     <tr>
         <td>
-            <x-mail-components::new-line />
+            <x-mail-components::spacer />
         </td>
     </tr>
     <tr>
@@ -30,7 +30,7 @@
     </tr>
     <tr>
         <td>
-            <x-mail-components::new-line />
+            <x-mail-components::spacer />
         </td>
     </tr>
 </table>

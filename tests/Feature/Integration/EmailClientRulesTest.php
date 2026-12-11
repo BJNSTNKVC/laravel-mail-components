@@ -69,7 +69,7 @@ class EmailClientRulesTest extends TestCase
             'mail_components.content.background' => 'background',
             'mail_components.grid.background' => 'muted',
             'mail_components.hero.background' => 'primary',
-            'mail_components.new_line.background' => 'muted',
+            'mail_components.spacer.background' => 'muted',
             'mail_components.subcopy.background' => 'background',
             'mail_components.table.background' => 'background',
         ]);
@@ -147,9 +147,9 @@ class EmailClientRulesTest extends TestCase
                 '<x-email::layout background="transparent" font="https://example.com/font.css" lang="ar">Lorem ipsum</x-email::layout>',
                 '<x-email::layout background="rgb(254, 243, 199)" color="primary" font="<link href=\'https://example.com/font.css\' rel=\'stylesheet\'>" font-family="Roboto, Verdana">Lorem ipsum</x-email::layout>',
             ],
-            'new-line' => [
-                '<x-email::new-line />',
-                '<x-email::new-line height="2" background="border" />',
+            'spacer' => [
+                '<x-email::spacer />',
+                '<x-email::spacer height="2" background="border" />',
             ],
             'subcopy' => [
                 '<x-email::subcopy>Lorem ipsum</x-email::subcopy>',

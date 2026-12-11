@@ -457,24 +457,6 @@ parameters:
 			path: src/Components/Image/View/Components/Image.php
 
 		-
-			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:__construct\(\) has parameter \$background with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/NewLine/View/Components/NewLine.php
-
-		-
-			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:__construct\(\) has parameter \$height with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/NewLine/View/Components/NewLine.php
-
-		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:\$height \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/NewLine/View/Components/NewLine.php
-
-		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Subcopy\\View\\Components\\Subcopy\:\:__construct\(\) has parameter \$background with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

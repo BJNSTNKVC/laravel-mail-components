@@ -47,7 +47,7 @@ class SelfContainedComponentsTest extends TestCase
             'header' => ['<x-email::header>Lorem ipsum</x-email::header>'],
             'hero' => ['<x-email::hero title="Welcome" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />'],
             'image' => ['<x-email::image src="https://example.com/image.png" alt="Lorem ipsum" />'],
-            'new line' => ['<x-email::new-line />'],
+            'spacer' => ['<x-email::spacer />'],
             'subcopy' => ['<x-email::subcopy>Lorem ipsum</x-email::subcopy>'],
             'table' => ['<x-email::table headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" />'],
         ];

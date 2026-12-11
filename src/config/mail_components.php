@@ -8,7 +8,7 @@ use Bjnstnkvc\MailComponents\Components\Header\View\Components\Header;
 use Bjnstnkvc\MailComponents\Components\Hero\View\Components\Hero;
 use Bjnstnkvc\MailComponents\Components\Image\View\Components\Image;
 use Bjnstnkvc\MailComponents\Components\Layout\View\Components\Layout;
-use Bjnstnkvc\MailComponents\Components\NewLine\View\Components\NewLine;
+use Bjnstnkvc\MailComponents\Components\Spacer\View\Components\Spacer;
 use Bjnstnkvc\MailComponents\Components\Subcopy\View\Components\Subcopy;
 use Bjnstnkvc\MailComponents\Components\Table\View\Components\Table;
 
@@ -34,7 +34,7 @@ return [
         'hero' => Hero::class,
         'image' => Image::class,
         'layout' => Layout::class,
-        'new-line' => NewLine::class,
+        'spacer' => Spacer::class,
         'subcopy' => Subcopy::class,
         'table' => Table::class,
     ],
@@ -170,8 +170,8 @@ return [
         'color' => 'primary',
     ],
 
-    // Mail New Line component settings.
-    'new_line' => [
+    // Mail Spacer component settings.
+    'spacer' => [
         'height' => 16,
         'background' => 'transparent',
     ],

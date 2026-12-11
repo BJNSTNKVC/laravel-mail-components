@@ -631,20 +631,14 @@ hard to read on the color. Set `text-color` to choose another:
 <x-email::button url="https://example.com" color="#fde68a" text-color="#78350f">Button</x-email::button>
 ```
 
-#### New Line
-
-List of all properties New Line component accepts is as follows:
-
-| Property   | Description                      |
-|------------|----------------------------------|
-| height     | New Line Break height.           |
-| background | New Line Break background color. |
-
-In order to render the component, use the following syntax:
+#### Spacer
 
 ```blade
-<x-email::new-line />
+<x-email::spacer height="32" />
 ```
+
+Vertical space between or inside components, which has the same height in every client. With a background, it doubles as
+a line. See the [Spacer docs](src/Components/Spacer/docs/README.md) for everything it does.
 
 ## Examples
 
@@ -840,9 +834,9 @@ now, our email looks as follows:
     - **color** - *Button color (defaults to the theme's `primary`).*
 
 
-- **new_line** - *Array containing Mail Components New Line settings.*
-    - **height** - *New Line height (defaults to `16`).*
-    - **background** - *New Line background color*
+- **spacer** - *Array containing Mail Components Spacer settings.*
+    - **height** - *Spacer height in pixels (defaults to `16`).*
+    - **background** - *Spacer background color.*
 
 > **Note:** You might need to clear config cache using `php artisan cache:clear` command after you make changes
 > to `.env` file.

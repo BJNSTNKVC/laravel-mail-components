@@ -64,7 +64,7 @@ class PlainTextPartTest extends TestCase
     #[Test]
     public function it_adds_no_empty_text(): void
     {
-        $this->assertNull($this->deliver($this->mailable('<x-email::new-line />'))->getTextBody());
+        $this->assertNull($this->deliver($this->mailable('<x-email::spacer />'))->getTextBody());
     }
 
     #[Test]

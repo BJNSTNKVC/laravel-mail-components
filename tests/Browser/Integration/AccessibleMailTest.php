@@ -23,7 +23,7 @@ class AccessibleMailTest extends TestCase
             <x-email::layout title="Welcome" preview="Consectetur" :lang="request('lang')">
                 <x-email::header logo="data:image/gif;base64,R0lGODlhAQABAAAAACw=" app-url="https://example.com" />
                 <x-email::hero title="Hello John Doe" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />
-                <x-email::new-line />
+                <x-email::spacer />
                 <x-email::content background="surface">
                     @foreach(['primary', ...array_keys(config('mail_components.theme.buttons'))] as $color)
                         <x-email::button url="https://example.com" :title="$color" :color="$color" />

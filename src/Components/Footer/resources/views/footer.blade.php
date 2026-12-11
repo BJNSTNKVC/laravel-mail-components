@@ -12,14 +12,14 @@
     >
         <tr>
             <td align="center" valign="top">
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
 
                 @if($slot != '')
                     <x-mail-components::content>
                         {{ $slot }}
                     </x-mail-components::content>
 
-                    <x-mail-components::new-line />
+                    <x-mail-components::spacer />
                 @endif
 
                 @if($email)
@@ -55,14 +55,14 @@
                 @endif
 
                 @if($showCopyright)
-                    <x-mail-components::new-line />
+                    <x-mail-components::spacer />
 
                     <x-mail-components::content>
                         {{ Translation::line('footer.copyright', ['year' => date('Y'), 'app' => config('app.name')]) }}
                     </x-mail-components::content>
                 @endif
 
-                <x-mail-components::new-line />
+                <x-mail-components::spacer />
             </td>
         </tr>
     </table>

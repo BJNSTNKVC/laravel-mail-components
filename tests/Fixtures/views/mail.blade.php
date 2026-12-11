@@ -17,7 +17,7 @@
         </ul>
     </x-email::content>
 
-    <x-email::new-line />
+    <x-email::spacer />
 
     <x-email::grid columns="2">
         <x-slot:one>
