@@ -1,3 +1,5 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Translation')
+
 @if($show)
     <table
         class="footer"
@@ -56,7 +58,7 @@
                     <x-mail-components::new-line />
 
                     <x-mail-components::content>
-                        Copyright © {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
+                        {{ Translation::line('footer.copyright', ['year' => date('Y'), 'app' => config('app.name')]) }}
                     </x-mail-components::content>
                 @endif
 

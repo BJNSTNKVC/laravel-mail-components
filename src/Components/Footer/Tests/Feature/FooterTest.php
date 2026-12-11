@@ -62,7 +62,24 @@ class FooterTest extends TestCase
     {
         config(['app.name' => 'Freddie']);
 
-        $this->blade('<x-email::footer />')->assertSee(sprintf('Copyright © %s Freddie.', date('Y')));
+        $this->blade('<x-email::footer />')->assertSee(sprintf('Copyright © %s Freddie. All rights reserved.', date('Y')));
+    }
+
+    #[Test]
+    public function it_translates_the_copyright(): void
+    {
+        config(['app.name' => 'John & Jane']);
+
+        $this->translate('es', ['footer.copyright' => '© :app, :year. Todos los derechos reservados.']);
+
+        $this->blade('<x-email::footer />')
+            ->assertSee(sprintf('© John & Jane, %s. Todos los derechos reservados.', date('Y')))
+            ->assertDontSee('Copyright');
+
+        $this->assertSame(
+            sprintf('© John & Jane, %s. Todos los derechos reservados.', date('Y')),
+            $this->text('<x-email::footer />'),
+        );
     }
 
     #[Test]

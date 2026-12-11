@@ -7,7 +7,9 @@ namespace Bjnstnkvc\MailComponents\Tests\Feature;
 use Bjnstnkvc\MailComponents\Components\Button\View\Components\Button;
 use Bjnstnkvc\MailComponents\MailComponentsServiceProvider;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Orchestra\Testbench\Attributes\WithConfig;
 use PHPUnit\Framework\Attributes\Test;
@@ -26,6 +28,26 @@ class MailComponentsServiceProviderTest extends TestCase
     {
         foreach (array_keys($this->components()) as $alias) {
             $this->assertTrue(View::exists('mail-components::'.$alias), sprintf('View [%s] was not found.', $alias));
+        }
+    }
+
+    #[Test]
+    public function it_loads_the_component_translations(): void
+    {
+        $this->assertSame(':app logo', __('mail-components::header.logo'));
+    }
+
+    #[Test]
+    public function it_publishes_the_component_translations(): void
+    {
+        $this->beforeApplicationDestroyed(function (): void {
+            File::deleteDirectory(lang_path('vendor/mail-components'));
+        });
+
+        Artisan::call('vendor:publish', ['--tag' => 'mail-lang']);
+
+        foreach (['footer', 'header'] as $file) {
+            $this->assertFileEquals(__DIR__."/../../src/lang/en/$file.php", lang_path("vendor/mail-components/en/$file.php"));
         }
     }
 

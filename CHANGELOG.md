@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A plain-text version of every email built from the Layout component, made from the same template when the email is sent. Emails with a `text` view of their own keep it. Set `plain_text` to `false` in the config file to turn it off.
 - `mail-components:publish` copies a component's plain-text version along with its class and view, so an unchanged copy sends the same email as the package. Without that file, the text is read from the copy's HTML.
 - Emails say which language they are written in, so screen readers use the right voice. The language is the app's locale, or the one a Mailable is sent in, and languages such as Arabic and Hebrew are laid out from right to left. Set the `lang` and `dir` attributes of the Layout component to change them.
+- Text the components write on their own, such as the Footer component's copyright line and the description of the Header component's logo, comes from translation files under the `mail-components` namespace, which apps can publish with the `mail-lang` tag to change or translate. Languages without a translation use English.
 - The Table component's headers are marked as such, so screen readers read them along with the cells.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 

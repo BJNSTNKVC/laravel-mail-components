@@ -1,3 +1,5 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Translation')
+
 <table
     class="header"
     role="presentation"
@@ -20,7 +22,7 @@
                         <img
                             class="logo"
                             src="{{ $logo }}"
-                            alt="{{ config('app.name') }} logo"
+                            alt="{{ Translation::line('header.logo', ['app' => config('app.name')]) }}"
                             width="{{ $width }}"
                             height="{{ $height }}"
                             border="0"
