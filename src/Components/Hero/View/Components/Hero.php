@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents\Components\Hero\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -45,7 +46,7 @@ class Hero extends Component
      */
     public function __construct($background = null, $height = null, $subtitle = null, $title = null, $button = null, $buttonUrl = null)
     {
-        $this->background = $background ?: config('mail_components.hero.background');
+        $this->background = Theme::color($background ?: config('mail_components.hero.background'));
         $this->height = $height ?: config('mail_components.hero.height');
         $this->title = $title;
         $this->subtitle = $subtitle;

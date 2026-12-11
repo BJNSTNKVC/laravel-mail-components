@@ -62,6 +62,16 @@ class MailComponentsServiceProviderTest extends TestCase
         $this->assertSame([], array_filter(array_keys($aliases), fn (int|string $alias): bool => str_starts_with((string) $alias, 'mail::')));
     }
 
+    #[Test]
+    #[WithConfig('mail_components.theme', ['primary' => '#4f46e5', 'buttons' => ['accent' => ['background' => '#be185d']]], defer: false)]
+    public function it_keeps_the_theme_values_an_app_leaves_out(): void
+    {
+        $this->assertSame('#4f46e5', config('mail_components.theme.primary'));
+        $this->assertSame('#ffffff', config('mail_components.theme.surface'));
+        $this->assertSame('#be185d', config('mail_components.theme.buttons.accent.background'));
+        $this->assertSame('#3fafef', config('mail_components.theme.buttons.blue.background'));
+    }
+
     /**
      * Components listed in the package configuration.
      *

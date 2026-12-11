@@ -1,4 +1,4 @@
-@aware(['fontFamily' => config('mail_components.layout.font_family')])
+@aware(['fontFamily' => config('mail_components.theme.font')])
 
 @php($slots = array_slice([$one ?: $slot, $two, $three, $four], 0, max(1, (int) $columns)))
 @php($width = round(100 / count($slots), 2).'%')

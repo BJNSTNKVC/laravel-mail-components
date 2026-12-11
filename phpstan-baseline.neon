@@ -163,12 +163,6 @@ parameters:
 			path: src/Components/Content/View/Components/Content.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Content\\View\\Components\\Content\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Content/View/Components/Content.php
-
-		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Footer\\View\\Components\\Footer\:\:__construct\(\) has parameter \$address with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -349,12 +343,6 @@ parameters:
 			path: src/Components/Grid/View/Components/Grid.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Grid\\View\\Components\\Grid\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Grid/View/Components/Grid.php
-
-		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Grid\\View\\Components\\Grid\:\:\$columns \(int\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -481,12 +469,6 @@ parameters:
 			path: src/Components/Hero/View/Components/Hero.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Hero\\View\\Components\\Hero\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Hero/View/Components/Hero.php
-
-		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Hero\\View\\Components\\Hero\:\:\$button \(string\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -607,13 +589,7 @@ parameters:
 			path: src/Components/Layout/View/Components/Layout.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Layout/View/Components/Layout.php
-
-		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:\$font \(string\) does not accept mixed\.$#'
+			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Layout\\View\\Components\\Layout\:\:\$font \(string\|null\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: src/Components/Layout/View/Components/Layout.php
@@ -649,12 +625,6 @@ parameters:
 			path: src/Components/NewLine/View/Components/NewLine.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/NewLine/View/Components/NewLine.php
-
-		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\NewLine\\View\\Components\\NewLine\:\:\$height \(string\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -663,12 +633,6 @@ parameters:
 		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Subcopy\\View\\Components\\Subcopy\:\:__construct\(\) has parameter \$background with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Subcopy/View/Components/Subcopy.php
-
-		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Subcopy\\View\\Components\\Subcopy\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Components/Subcopy/View/Components/Subcopy.php
 
@@ -763,12 +727,6 @@ parameters:
 			path: src/Components/Table/View/Components/Table.php
 
 		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Table\\View\\Components\\Table\:\:\$background \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Components/Table/View/Components/Table.php
-
-		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Table\\View\\Components\\Table\:\:\$columns \(array\|string\) does not accept mixed\.$#'
 			identifier: assign.propertyType
 			count: 1
@@ -777,12 +735,6 @@ parameters:
 		-
 			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Table\\View\\Components\\Table\:\:\$columns type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Components/Table/View/Components/Table.php
-
-		-
-			message: '#^Property Bjnstnkvc\\MailComponents\\Components\\Table\\View\\Components\\Table\:\:\$headerBackground \(string\) does not accept mixed\.$#'
-			identifier: assign.propertyType
 			count: 1
 			path: src/Components/Table/View/Components/Table.php
 

@@ -29,6 +29,41 @@ to publish. Each one renders its own table, so you can place text and HTML of yo
 
 ### Theme
 
+Set your brand once in the `theme` array of the published config file, and every component follows it. Values you leave
+out keep their defaults.
+
+```php
+'theme' => [
+    'primary' => '#4f46e5',
+    'font' => 'Georgia',
+    'radius' => 8,
+],
+```
+
+| Value        | Styles                                                                  | Default               |
+|--------------|-------------------------------------------------------------------------|-----------------------|
+| primary      | Button background.                                                      | `#000000`             |
+| primary_text | Button text.                                                            | `#ffffff`             |
+| text         | Text of the email.                                                      | `#000000`             |
+| background   | Layout background.                                                      | `#f2f2f2`             |
+| surface      | Table background and the inside of outlined buttons.                    | `#ffffff`             |
+| muted        | Table header and disabled button background.                            | `#eae9e9`             |
+| border       | Lines between table rows.                                               | `#dcdbdb`             |
+| font         | Font family of every component, followed by `sans-serif`.               | The reader's own font |
+| radius       | Button corner radius in pixels.                                         | `24`                  |
+| buttons      | Button colors by name, each with a `background` and an optional `text`. | See [Button](#button) |
+
+Every background property, in a template or in the config file, accepts the name of a theme color as well as a color of
+its own, so a single component can look different and still follow your brand:
+
+```blade
+<x-email::content background="surface">
+    ...
+</x-email::content>
+```
+
+### Markdown emails
+
 Laravel's [Markdown](https://laravel.com/docs/9.x/mail#markdown-mailables) emails don't use the components. To give them
 similar styles, publish the `mail-components` theme with:
 
@@ -78,9 +113,10 @@ List of all properties Layout component accepts is as follows:
 | Property    | Description                                                                                                  |
 |-------------|--------------------------------------------------------------------------------------------------------------|
 | background  | Layout Background color (accepts all [color values](https://www.w3schools.com/cssref/css_colors_legal.asp)). |
+| color       | Text color (defaults to the theme's `text`).                                                                 |
 | title       | Layout title.                                                                                                |
-| font        | Layout font url.                                                                                             |
-| font-family | Layout font family                                                                                           |
+| font        | Layout font url, for a web font (none by default).                                                           |
+| font-family | Layout font family (defaults to the theme's `font`).                                                         |
 
 In order to render the component, use the following syntax:
 
@@ -299,6 +335,7 @@ List of all properties Table component accepts is as follows:
 |-------------------|---------------------------------------------------|
 | background        | Table background color.                           |
 | header-background | Table Header background color.                    |
+| border-color      | Color of the lines between rows.                  |
 | row-index         | Determine whether to show table row index column. |
 | model             | Table Eloquent model.                             |
 | columns           | Table headers.                                    |
@@ -420,13 +457,15 @@ property and set it to `false`.
 
 List of all properties Button component accepts is as follows:
 
-| Property | Description                         |
-|----------|-------------------------------------|
-| url      | Button link.                        |
-| title    | Button title.                       |
-| width    | Button width (defaults to `200`).   |
-| height   | Button height (defaults to `40`).   |
-| color    | Button color (defaults to `black`). |
+| Property   | Description                                                       |
+|------------|-------------------------------------------------------------------|
+| url        | Button link.                                                      |
+| title      | Button title.                                                     |
+| width      | Button width (defaults to `200`).                                 |
+| height     | Button height (defaults to `40`).                                 |
+| color      | Button color (defaults to `primary`).                             |
+| text-color | Button text color (defaults to the one that goes with the color). |
+| radius     | Corner radius in pixels (defaults to the theme's `radius`).       |
 
 In order to render the component, use the following syntax:
 
@@ -447,6 +486,28 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 <x-email::button>
     <h1>Button</h1>
 </x-email::button>
+```
+
+The `color` property accepts `primary`, `black`, `white`, `grey`, `blue`, `green`, `yellow`, `brown`, `orange`, `red`,
+`pink`, `purple` and `disabled`. Add `-t` to a name for an outlined button, such as `blue-t`. Change these colors or add
+your own in the [theme](#theme):
+
+```php
+'theme' => [
+    'buttons' => [
+        'accent' => ['background' => '#be185d', 'text' => '#ffffff'],
+    ],
+],
+```
+
+```blade
+<x-email::button url="https://example.com" color="accent-t">Button</x-email::button>
+```
+
+For a color used only once, pass it directly. Its text takes the theme's `primary_text`, unless you set `text-color`:
+
+```blade
+<x-email::button url="https://example.com" color="#fde68a" text-color="#000000">Button</x-email::button>
 ```
 
 #### New Line
@@ -589,11 +650,14 @@ now, our email looks as follows:
 - **separator** - *Mail Components separator, defaults to '::' (E.g. <x-email::button>).*
 
 
+- **theme** - *Array containing the colors, font and corners of every component. See [Theme](#theme).*
+
+
 - **layout** - *Array containing Mail Components Layout settings.*
-    - **font_link** - *Font link that the Mail Components will use. (
+    - **font_link** - *Link to a web font, whose name goes in the theme's `font` (
       E.g. https://fonts.googleapis.com/css2?family=Roboto&display=swap).*
-    - **font_family** - *Font family name (E.g. Roboto).*
-    - **background** - *Layout Component background color.*
+    - **background** - *Layout Component background color (defaults to the theme's `background`).*
+    - **color** - *Text color (defaults to the theme's `text`).*
 
 
 - **header** - *Array containing Mail Components Header settings.*
@@ -635,8 +699,9 @@ now, our email looks as follows:
 
 - **table** - *Array containing Mail Components Table settings.*
     - **row_index** - *Determines whether the Table component will be rendered with Row index column.*
-    - **background** - *Table Component background color.*
-    - **header_background** - *Table Component header background color.*
+    - **background** - *Table Component background color (defaults to the theme's `surface`).*
+    - **header_background** - *Table Component header background color (defaults to the theme's `muted`).*
+    - **border_color** - *Color of the lines between rows (defaults to the theme's `border`).*
 
 
 - **image** - *Array containing Mail Components Image settings.*
@@ -647,7 +712,7 @@ now, our email looks as follows:
 - **button** - *Array containing Mail Components Button settings.*
     - **width** - *Button width (defaults to `200`).*
     - **height** - *Button height (defaults to `40`).*
-    - **color** - *Button color (defaults to `black`).*
+    - **color** - *Button color (defaults to the theme's `primary`).*
 
 
 - **new_line** - *Array containing Mail Components New Line settings.*

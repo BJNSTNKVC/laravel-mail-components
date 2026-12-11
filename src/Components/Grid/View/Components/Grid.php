@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents\Components\Grid\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -50,7 +51,7 @@ class Grid extends Component
      */
     public function __construct($background = null, $columns = 1, $spacing = null, $one = null, $two = null, $three = null, $four = null)
     {
-        $this->background = $background ?: config('mail_components.grid.background');
+        $this->background = Theme::color($background ?: config('mail_components.grid.background'));
         $this->columns = $columns;
         $this->spacing = $spacing ?: config('mail_components.grid.spacing');
         $this->one = $one;

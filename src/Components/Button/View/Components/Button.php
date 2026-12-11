@@ -2,40 +2,14 @@
 
 namespace Bjnstnkvc\MailComponents\Components\Button\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 class Button extends Component
 {
-    /**
-     * Text, background and border of every color.
-     *
-     * @var array<string, array{string, string, string}>
-     */
-    private const array COLORS = [
-        'black' => ['#ffffff', '#000000', '#000000'],
-        'white' => ['#000000', '#ffffff', '#ffffff'],
-        'grey' => ['#000000', '#736f6e', '#736f6e'],
-        'blue' => ['#ffffff', '#3fafef', '#3fafef'],
-        'blue-t' => ['#3fafef', '#ffffff', '#3fafef'],
-        'green' => ['#ffffff', '#76bd57', '#76bd57'],
-        'green-t' => ['#76bd57', '#ffffff', '#76bd57'],
-        'yellow' => ['#ffffff', '#ffdb58', '#ffdb58'],
-        'yellow-t' => ['#ffdb58', '#ffffff', '#ffdb58'],
-        'brown' => ['#ffffff', '#806517', '#806517'],
-        'brown-t' => ['#806517', '#ffffff', '#806517'],
-        'orange' => ['#ffffff', '#ee9213', '#ee9213'],
-        'orange-t' => ['#ee9213', '#ffffff', '#ee9213'],
-        'red' => ['#ffffff', '#d62d30', '#d62d30'],
-        'red-t' => ['#d62d30', '#ffffff', '#d62d30'],
-        'pink' => ['#ffffff', '#f66d9b', '#f66d9b'],
-        'pink-t' => ['#f66d9b', '#ffffff', '#f66d9b'],
-        'purple' => ['#ffffff', '#9561e2', '#9561e2'],
-        'purple-t' => ['#9561e2', '#ffffff', '#9561e2'],
-        'disabled' => ['#736f6e', '#eae9e9', '#eae9e9'],
-    ];
-
     /**
      * @var string Button link.
      */
@@ -77,11 +51,16 @@ class Button extends Component
     public string $border;
 
     /**
+     * Corner radius in pixels.
+     */
+    public int $radius;
+
+    /**
      * Create a new component instance.
      *
      * @return void
      */
-    public function __construct($url, $title = null, $width = null, $height = null, $color = null)
+    public function __construct($url, $title = null, $width = null, $height = null, $color = null, ?string $textColor = null, int|string|null $radius = null)
     {
         $this->url = $url;
         $this->title = $title;
@@ -93,7 +72,38 @@ class Button extends Component
 
         $this->color = $color;
 
-        [$this->text, $this->background, $this->border] = self::COLORS[$color] ?? self::COLORS['black'];
+        [$this->background, $this->text] = $this->colors(Str::chopEnd($color, '-t'));
+
+        $this->border = $this->background;
+
+        if (Str::endsWith($color, '-t')) {
+            [$this->background, $this->text] = [Theme::color('surface'), $this->background];
+        }
+
+        if ($textColor) {
+            $this->text = Theme::color($textColor);
+        }
+
+        /** @var int|string $corners */
+        $corners = $radius ?? config('mail_components.theme.radius');
+
+        $this->radius = (int) $corners;
+    }
+
+    /**
+     * Background and text color behind a color name.
+     *
+     * @return array{string, string}
+     */
+    private function colors(string $color): array
+    {
+        /** @var array{background?: string, text?: string} $named */
+        $named = config('mail_components.theme.buttons.'.$color) ?: [];
+
+        return [
+            Theme::color($named['background'] ?? (Str::contains($color, ['#', '(']) ? $color : 'primary')),
+            Theme::color($named['text'] ?? 'primary_text'),
+        ];
     }
 
     /**

@@ -1,4 +1,4 @@
-@aware(['fontFamily' => config('mail_components.layout.font_family')])
+@aware(['fontFamily' => config('mail_components.theme.font')])
 
 <table
     {{ $attributes->merge([

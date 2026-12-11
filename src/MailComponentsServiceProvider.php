@@ -39,6 +39,12 @@ class MailComponentsServiceProvider extends ServiceProvider
     private function bootConfigs(): void
     {
         $this->mergeConfigFrom(__DIR__.'/config/mail_components.php', 'mail_components');
+
+        // Laravel merges only the first level, so a theme setting a few values would lose the rest.
+        config(['mail_components.theme' => array_replace_recursive(
+            $this->packageConfig()['theme'],
+            config()->array('mail_components.theme'),
+        )]);
     }
 
     /**
@@ -62,7 +68,7 @@ class MailComponentsServiceProvider extends ServiceProvider
         }
 
         // Components use each other through these aliases, whatever the app configures.
-        foreach ([...$this->packageComponents(), ...$components] as $alias => $class) {
+        foreach ([...$this->packageConfig()['components'], ...$components] as $alias => $class) {
             Blade::component($class, 'mail-components::'.$alias);
         }
     }
@@ -82,16 +88,16 @@ class MailComponentsServiceProvider extends ServiceProvider
     }
 
     /**
-     * Components the package ships, by alias.
+     * Config the package ships, without the app's changes.
      *
-     * @return array<string, class-string>
+     * @return array{components: array<string, class-string>, theme: array<string, mixed>}
      */
-    private function packageComponents(): array
+    private function packageConfig(): array
     {
-        /** @var array{components: array<string, class-string>} $config */
+        /** @var array{components: array<string, class-string>, theme: array<string, mixed>} $config */
         $config = require __DIR__.'/config/mail_components.php';
 
-        return $config['components'];
+        return $config;
     }
 
     /**

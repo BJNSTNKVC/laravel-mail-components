@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents\Components\Layout\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -14,12 +15,17 @@ class Layout extends Component
     public $background;
 
     /**
+     * Text color.
+     */
+    public string $color;
+
+    /**
      * @var string Layout Header title.
      */
     public $title;
 
     /**
-     * @var string Layout Header font.
+     * @var string|null Layout Header font.
      */
     public $font;
 
@@ -38,12 +44,13 @@ class Layout extends Component
      *
      * @return void
      */
-    public function __construct($background = null, $title = null, $font = null, $fontFamily = null, $head = null)
+    public function __construct($background = null, ?string $color = null, $title = null, $font = null, $fontFamily = null, $head = null)
     {
-        $this->background = $background ?: config('mail_components.layout.background');
+        $this->background = Theme::color($background ?: config('mail_components.layout.background'));
+        $this->color = Theme::color($color ?: config('mail_components.layout.color', 'text'));
         $this->title = $title ?: config('app.name');
         $this->font = $font ?: config('mail_components.layout.font_link');
-        $this->fontFamily = $fontFamily ?: config('mail_components.layout.font_family');
+        $this->fontFamily = $fontFamily ?: config('mail_components.theme.font');
         $this->head = $head;
     }
 

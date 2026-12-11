@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents\Components\Subcopy\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -20,7 +21,7 @@ class Subcopy extends Component
      */
     public function __construct($background = null)
     {
-        $this->background = $background ?: config('mail_components.subcopy.background');
+        $this->background = Theme::color($background ?: config('mail_components.subcopy.background'));
     }
 
     /**

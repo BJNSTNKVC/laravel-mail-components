@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents\Components\NewLine\View\Components;
 
+use Bjnstnkvc\MailComponents\Helpers\Theme;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -26,7 +27,7 @@ class NewLine extends Component
     public function __construct($height = null, $background = null)
     {
         $this->height = $height ?: config('mail_components.new_line.height');
-        $this->background = $background ?: config('mail_components.new_line.background');
+        $this->background = Theme::color($background ?: config('mail_components.new_line.background'));
     }
 
     /**
