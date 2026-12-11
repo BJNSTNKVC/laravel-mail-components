@@ -5,7 +5,7 @@
 
 <table
     {{ $attributes->merge([
-        'class' => "grid grid-col-$columns",
+        'class' => trim("grid grid-col-$columns $dark"),
         'style' => "width: 100%; table-layout: fixed; background-color: $background; font-size: 16px;",
     ]) }}
     role="presentation"

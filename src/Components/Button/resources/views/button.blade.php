@@ -9,6 +9,7 @@
 >
     <tr>
         <td
+            @if($dark) class="{{ $dark }}" @endif
             align="center"
             valign="middle"
             width="{{ $width }}"
@@ -18,7 +19,7 @@
         >
             <a
                 {{ $attributes->merge([
-                    'class' => Str::contains($color, ['#', '(']) ? 'button' : "button btn-$color",
+                    'class' => trim((Str::contains($color, ['#', '(']) ? 'button' : "button btn-$color")." $darkText"),
                     'style' => 'display: block; padding: '.max(0, ((int) $height - 24) / 2)."px 10px; font-family: $fontFamily, sans-serif; font-size: 16px; font-weight: 700; line-height: 24px; color: $text; text-decoration: none;",
                 ]) }}
                 href="{!! $url !!}"

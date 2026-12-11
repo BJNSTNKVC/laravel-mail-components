@@ -20,6 +20,11 @@ class NewLine extends Component
     public $background;
 
     /**
+     * Class for the background in dark mode.
+     */
+    public string $dark;
+
+    /**
      * Create a new component instance.
      *
      * @return void
@@ -28,6 +33,7 @@ class NewLine extends Component
     {
         $this->height = $height ?: config('mail_components.new_line.height');
         $this->background = Theme::color($background ?: config('mail_components.new_line.background'));
+        $this->dark = Theme::dark('bg', $background ?: config('mail_components.new_line.background'));
     }
 
     /**

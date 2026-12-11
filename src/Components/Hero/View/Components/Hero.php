@@ -15,6 +15,11 @@ class Hero extends Component
     public $background;
 
     /**
+     * Class for the background in dark mode.
+     */
+    public string $dark;
+
+    /**
      * @var string Hero section height.
      */
     public $height;
@@ -47,6 +52,7 @@ class Hero extends Component
     public function __construct($background = null, $height = null, $subtitle = null, $title = null, $button = null, $buttonUrl = null)
     {
         $this->background = Theme::color($background ?: config('mail_components.hero.background'));
+        $this->dark = Theme::dark('bg', $background ?: config('mail_components.hero.background'));
         $this->height = $height ?: config('mail_components.hero.height');
         $this->title = $title;
         $this->subtitle = $subtitle;

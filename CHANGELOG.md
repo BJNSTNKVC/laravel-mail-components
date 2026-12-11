@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Text and HTML of your own can go between components, and components can go inside each other, as each one renders its own table.
 - A `theme` in the config file sets the colors, font and corner radius of every component in one place. Background properties accept its color names too, e.g. `background="surface"`.
 - The Button component's `color` accepts any hex, `rgb()` or `hsl()` color, names added to the theme's `buttons`, and `-t` after every name for an outline.
+- Dark mode. Emails switch to the theme's `dark` colors in the email clients that allow it, and components with a background of their own stay readable. Set `dark_mode` to `false` in the config file to turn it off.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed

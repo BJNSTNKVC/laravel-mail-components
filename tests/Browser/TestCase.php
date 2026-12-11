@@ -64,4 +64,18 @@ abstract class TestCase extends Testbench
 
         return $browser;
     }
+
+    /**
+     * Emulate a reader's light or dark mode.
+     *
+     * @param  'light'|'dark'  $scheme
+     */
+    protected function scheme(Browser $browser, string $scheme): Browser
+    {
+        (new ChromeDevToolsDriver($browser->driver))->execute('Emulation.setEmulatedMedia', [
+            'features' => [['name' => 'prefers-color-scheme', 'value' => $scheme]],
+        ]);
+
+        return $browser;
+    }
 }

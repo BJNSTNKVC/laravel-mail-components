@@ -45,6 +45,9 @@ return [
     // Mail Components separator (E.g. <x-email::button>).
     'separator' => '::',
 
+    // Switch to the theme's dark colors for readers in dark mode, in the email clients that allow it.
+    'dark_mode' => true,
+
     // Your brand. Components below can use its colors by name (E.g. 'surface'). Values you leave out keep their defaults.
     'theme' => [
         'primary' => '#000000',
@@ -75,6 +78,22 @@ return [
             'pink' => ['background' => '#f66d9b', 'text' => '#ffffff'],
             'purple' => ['background' => '#9561e2', 'text' => '#ffffff'],
             'disabled' => ['background' => 'muted', 'text' => '#736f6e'],
+        ],
+
+        // The colors above in dark mode. Colors without a dark version look the same in both modes.
+        'dark' => [
+            'primary' => '#ffffff',
+            'primary_text' => '#000000',
+            'text' => '#f2f2f2',
+            'background' => '#121212',
+            'surface' => '#1e1e1e',
+            'muted' => '#2d2d2d',
+            'border' => '#404040',
+
+            'buttons' => [
+                'black' => ['background' => '#ffffff', 'text' => '#000000'],
+                'disabled' => ['background' => 'muted', 'text' => '#a3a3a3'],
+            ],
         ],
     ],
 

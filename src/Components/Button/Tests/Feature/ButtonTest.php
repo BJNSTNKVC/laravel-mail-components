@@ -15,7 +15,7 @@ class ButtonTest extends TestCase
     {
         $this->blade('<x-email::button url="https://example.com">Open</x-email::button>')
             ->assertSee('href="https://example.com"', false)
-            ->assertSee('class="button btn-primary"', false)
+            ->assertSee('class="button btn-primary dark-text-primary-text"', false)
             ->assertSee('width: 200px; height: 40px; background-color: #000000;', false)
             ->assertSee('color: #ffffff; text-decoration: none;', false)
             ->assertSee('Open');
@@ -42,7 +42,7 @@ class ButtonTest extends TestCase
     public function it_renders_a_custom_color(string $color, string $text, string $background, string $border): void
     {
         $this->blade('<x-email::button url="https://example.com" :color="$color" />', ['color' => $color])
-            ->assertSee(sprintf('class="button btn-%s"', $color), false)
+            ->assertSee(sprintf('class="button btn-%s', $color), false)
             ->assertSee(sprintf('bgcolor="%s"', $background), false)
             ->assertSee(sprintf('background-color: %s; border: 2px solid %s;', $background, $border), false)
             ->assertSee(sprintf('color: %s; text-decoration: none;', $text), false);
@@ -97,6 +97,28 @@ class ButtonTest extends TestCase
     }
 
     #[Test]
+    #[DataProvider('darkButtons')]
+    public function it_turns_dark_with_readable_text(string $attributes, string $cell, string $link): void
+    {
+        config([
+            'mail_components.theme.dark.buttons.brown' => ['background' => '#d4b04a'],
+            'mail_components.theme.buttons.accent' => ['background' => 'primary', 'text' => '#fde68a'],
+            'mail_components.theme.buttons.quiet' => ['background' => 'muted', 'text' => '#333333'],
+        ]);
+
+        $this->blade('<x-email::button url="https://example.com" '.$attributes.' />')
+            ->assertSee(sprintf('class="%s"', $cell), false)
+            ->assertSee(sprintf('class="%s"', $link), false);
+    }
+
+    #[Test]
+    #[DataProvider('unchangedButtons')]
+    public function it_keeps_every_color_without_a_dark_version(string $attributes): void
+    {
+        $this->blade('<x-email::button url="https://example.com" '.$attributes.' />')->assertDontSee('dark-', false);
+    }
+
+    #[Test]
     #[DataProvider('radii')]
     public function it_renders_a_custom_radius(int|string $radius, string $expected): void
     {
@@ -137,6 +159,40 @@ class ButtonTest extends TestCase
         return [
             'color' => ['#fde68a', '#fde68a'],
             'theme color' => ['muted', '#eae9e9'],
+        ];
+    }
+
+    /**
+     * Buttons with the dark classes of their cell and link.
+     *
+     * @return array<string, array{string, string, string}>
+     */
+    public static function darkButtons(): array
+    {
+        return [
+            'primary' => ['', 'dark-bg-primary dark-border-primary', 'button btn-primary dark-text-primary-text'],
+            'outlined primary' => ['color="primary-t"', 'dark-bg-surface dark-border-primary', 'button btn-primary-t dark-text-primary'],
+            'named' => ['color="brown"', 'dark-bg-buttons-brown-background dark-border-buttons-brown-background', 'button btn-brown dark-text-buttons-brown-text'],
+            'outlined named' => ['color="brown-t"', 'dark-bg-surface dark-border-buttons-brown-background', 'button btn-brown-t dark-text-buttons-brown-background'],
+            'named after a theme color' => ['color="accent"', 'dark-bg-primary dark-border-primary', 'button btn-accent dark-text-primary-text'],
+            'named after a theme color without a text color' => ['color="quiet"', 'dark-bg-muted dark-border-muted', 'button btn-quiet dark-text-text'],
+            'theme text color' => ['text-color="muted"', 'dark-bg-primary dark-border-primary', 'button btn-primary dark-text-muted'],
+            'text color of its own' => ['text-color="#fde68a"', 'dark-bg-primary dark-border-primary', 'button btn-primary dark-text-primary-text'],
+        ];
+    }
+
+    /**
+     * Buttons that look the same in dark mode.
+     *
+     * @return array<string, array{string}>
+     */
+    public static function unchangedButtons(): array
+    {
+        return [
+            'named' => ['color="blue"'],
+            'outlined named' => ['color="blue-t"'],
+            'color of its own' => ['color="#be185d"'],
+            'theme text color' => ['color="#be185d" text-color="primary_text"'],
         ];
     }
 

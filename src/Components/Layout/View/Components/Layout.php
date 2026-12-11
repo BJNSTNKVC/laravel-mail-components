@@ -15,9 +15,19 @@ class Layout extends Component
     public $background;
 
     /**
+     * Class for the background in dark mode.
+     */
+    public string $dark;
+
+    /**
      * Text color.
      */
     public string $color;
+
+    /**
+     * Class for the text in dark mode.
+     */
+    public string $darkText;
 
     /**
      * @var string Layout Header title.
@@ -47,7 +57,11 @@ class Layout extends Component
     public function __construct($background = null, ?string $color = null, $title = null, $font = null, $fontFamily = null, $head = null)
     {
         $this->background = Theme::color($background ?: config('mail_components.layout.background'));
+        $this->dark = Theme::dark('bg', $background ?: config('mail_components.layout.background'));
         $this->color = Theme::color($color ?: config('mail_components.layout.color', 'text'));
+        $this->darkText = $this->dark === 'dark-keep'
+            ? $this->dark
+            : (Theme::dark('text', $color ?: config('mail_components.layout.color', 'text')) ?: Theme::dark('text', 'text'));
         $this->title = $title ?: config('app.name');
         $this->font = $font ?: config('mail_components.layout.font_link');
         $this->fontFamily = $fontFamily ?: config('mail_components.theme.font');

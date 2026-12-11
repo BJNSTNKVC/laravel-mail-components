@@ -40,18 +40,19 @@ out keep their defaults.
 ],
 ```
 
-| Value        | Styles                                                                  | Default               |
-|--------------|-------------------------------------------------------------------------|-----------------------|
-| primary      | Button background.                                                      | `#000000`             |
-| primary_text | Button text.                                                            | `#ffffff`             |
-| text         | Text of the email.                                                      | `#000000`             |
-| background   | Layout background.                                                      | `#f2f2f2`             |
-| surface      | Table background and the inside of outlined buttons.                    | `#ffffff`             |
-| muted        | Table header and disabled button background.                            | `#eae9e9`             |
-| border       | Lines between table rows.                                               | `#dcdbdb`             |
-| font         | Font family of every component, followed by `sans-serif`.               | The reader's own font |
-| radius       | Button corner radius in pixels.                                         | `24`                  |
-| buttons      | Button colors by name, each with a `background` and an optional `text`. | See [Button](#button) |
+| Value        | Styles                                                                  | Default                     |
+|--------------|-------------------------------------------------------------------------|-----------------------------|
+| primary      | Button background.                                                      | `#000000`                   |
+| primary_text | Button text.                                                            | `#ffffff`                   |
+| text         | Text of the email.                                                      | `#000000`                   |
+| background   | Layout background.                                                      | `#f2f2f2`                   |
+| surface      | Table background and the inside of outlined buttons.                    | `#ffffff`                   |
+| muted        | Table header and disabled button background.                            | `#eae9e9`                   |
+| border       | Lines between table rows.                                               | `#dcdbdb`                   |
+| font         | Font family of every component, followed by `sans-serif`.               | The reader's own font       |
+| radius       | Button corner radius in pixels.                                         | `24`                        |
+| buttons      | Button colors by name, each with a `background` and an optional `text`. | See [Button](#button)       |
+| dark         | The colors above in dark mode.                                          | See [Dark mode](#dark-mode) |
 
 Every background property, in a template or in the config file, accepts the name of a theme color as well as a color of
 its own, so a single component can look different and still follow your brand:
@@ -61,6 +62,51 @@ its own, so a single component can look different and still follow your brand:
     ...
 </x-email::content>
 ```
+
+### Dark mode
+
+Emails switch to the theme's `dark` colors for readers in dark mode. Each color has a dark version by default, so when
+you set one of your own, such as `primary`, set its dark version too:
+
+```php
+'theme' => [
+    'primary' => '#4f46e5',
+
+    'dark' => [
+        'primary' => '#818cf8',
+        'primary_text' => '#1e1b4b',
+
+        'buttons' => [
+            'blue' => ['background' => '#7dd3fc', 'text' => '#000000'],
+        ],
+    ],
+],
+```
+
+| Value        | Default                                               |
+|--------------|-------------------------------------------------------|
+| primary      | `#ffffff`                                             |
+| primary_text | `#000000`                                             |
+| text         | `#f2f2f2`                                             |
+| background   | `#121212`                                             |
+| surface      | `#1e1e1e`                                             |
+| muted        | `#2d2d2d`                                             |
+| border       | `#404040`                                             |
+| buttons      | `black` turns white, and `disabled` gets lighter text |
+
+Only theme colors turn dark. A component with a background of its own, such as `background="#fef3c7"` or an image, looks
+the same in both modes and keeps its dark text. So do buttons in a color without a dark version. To give a color a dark
+version, add it to the theme and to `dark` under the same name, then use that name in your templates.
+
+Your own HTML can follow the palette through the `dark-bg-<name>`, `dark-text-<name>` and `dark-border-<name>` classes,
+with dashes in place of underscores, e.g. `dark-text-primary-text`:
+
+```blade
+<p class="dark-text-primary" style="color: #4f46e5;">Lorem ipsum</p>
+```
+
+The dark colors show in clients that support them, such as Apple Mail and Outlook on the web. Others, such as Gmail,
+either keep the light colors or adjust them on their own. To send light emails only, set `dark_mode` to `false`.
 
 ### Markdown emails
 

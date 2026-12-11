@@ -16,14 +16,29 @@ class Table extends Component
     public $background;
 
     /**
+     * Class for the background in dark mode.
+     */
+    public string $dark;
+
+    /**
      * @var string Table Header background color.
      */
     public $headerBackground;
 
     /**
+     * Class for the header background in dark mode.
+     */
+    public string $darkHeader;
+
+    /**
      * Color of the lines between rows.
      */
     public string $borderColor;
+
+    /**
+     * Class for the lines between rows in dark mode.
+     */
+    public string $darkBorder;
 
     /**
      * @var bool Determine whether to show table row index column.
@@ -53,8 +68,11 @@ class Table extends Component
     public function __construct($background = null, $headerBackground = null, ?string $borderColor = null, $rowIndex = false, $model = null, $headers = null, $columns = null)
     {
         $this->background = Theme::color($background ?: config('mail_components.table.background'));
+        $this->dark = Theme::dark('bg', $background ?: config('mail_components.table.background'));
         $this->headerBackground = Theme::color($headerBackground ?: config('mail_components.table.header_background'));
+        $this->darkHeader = Theme::dark('bg', $headerBackground ?: config('mail_components.table.header_background'));
         $this->borderColor = Theme::color($borderColor ?: config('mail_components.table.border_color', 'border'));
+        $this->darkBorder = Theme::dark('border', $borderColor ?: config('mail_components.table.border_color', 'border'));
         $this->rowIndex = filter_var($rowIndex ?: config('mail_components.table.row_index'), FILTER_VALIDATE_BOOLEAN);
         $this->model = $model;
         $this->columns = $this->model ?: $this->toArray($columns);

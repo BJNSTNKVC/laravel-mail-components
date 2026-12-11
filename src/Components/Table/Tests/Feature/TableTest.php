@@ -15,7 +15,7 @@ class TableTest extends TestCase
     public function it_renders_an_empty_table(): void
     {
         $this->blade('<x-email::table />')
-            ->assertSee('class="table table__small"', false)
+            ->assertSee('class="table table__small dark-bg-surface"', false)
             ->assertDontSee('align="left"', false);
     }
 
@@ -39,6 +39,14 @@ class TableTest extends TestCase
         $this->blade('<x-email::table border-color="#cccccc" headers="Name" columns="1:John,2:Jane" />')
             ->assertSee('border-bottom: 2px solid #cccccc;', false)
             ->assertSee('border-bottom: 1px solid #cccccc;', false);
+    }
+
+    #[Test]
+    public function it_turns_the_header_and_lines_dark(): void
+    {
+        $this->blade('<x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" />')
+            ->assertSee('class="dark-bg-muted dark-border-border"', false)
+            ->assertSee('class="dark-border-border"', false);
     }
 
     #[Test]

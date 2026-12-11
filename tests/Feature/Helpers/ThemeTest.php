@@ -21,6 +21,85 @@ class ThemeTest extends TestCase
     }
 
     /**
+     * @param  'bg'|'text'|'border'  $property
+     */
+    #[Test]
+    #[DataProvider('classes')]
+    public function it_names_the_dark_class_of_a_color(string $property, ?string $color, string $expected): void
+    {
+        $this->assertSame($expected, Theme::dark($property, $color));
+    }
+
+    #[Test]
+    public function it_needs_no_dark_classes_with_dark_mode_off(): void
+    {
+        config(['mail_components.dark_mode' => false]);
+
+        $this->assertSame('', Theme::dark('bg', 'surface'));
+        $this->assertSame('', Theme::dark('bg', '#fef3c7'));
+        $this->assertSame([], Theme::palette());
+    }
+
+    #[Test]
+    public function it_fills_in_what_a_dark_button_leaves_out(): void
+    {
+        config([
+            'mail_components.theme.buttons.accent' => ['background' => '#be185d'],
+            'mail_components.theme.dark' => [
+                'primary_text' => '#111111',
+                'muted' => '#222222',
+                'buttons' => [
+                    'accent' => ['background' => 'muted'],
+                    'blue' => ['text' => '#333333'],
+                    'unknown' => [],
+                ],
+            ],
+        ]);
+
+        $this->assertSame([
+            'primary-text' => '#111111',
+            'muted' => '#222222',
+            'buttons-accent-background' => '#222222',
+            'buttons-accent-text' => '#111111',
+            'buttons-blue-background' => '#3fafef',
+            'buttons-blue-text' => '#333333',
+            'buttons-unknown-background' => '#000000',
+            'buttons-unknown-text' => '#111111',
+        ], Theme::palette());
+    }
+
+    #[Test]
+    public function it_finds_the_dark_colors_an_email_uses(): void
+    {
+        $this->assertSame([
+            'bg' => ['surface' => '#1e1e1e'],
+            'text' => ['text' => '#f2f2f2'],
+            'border' => [],
+        ], Theme::used('<td class="dark-bg-surface"><p class="lead dark-text-text dark-text-unknown">'));
+    }
+
+    /**
+     * Colors and their class in dark mode.
+     *
+     * @return array<string, array{'bg'|'text'|'border', string|null, string}>
+     */
+    public static function classes(): array
+    {
+        return [
+            'theme background' => ['bg', 'surface', 'dark-bg-surface'],
+            'theme text' => ['text', 'primary_text', 'dark-text-primary-text'],
+            'theme border' => ['border', 'border', 'dark-border-border'],
+            'button background' => ['bg', 'buttons.black.background', 'dark-bg-buttons-black-background'],
+            'background of its own' => ['bg', '#fef3c7', 'dark-keep'],
+            'image address' => ['bg', 'https://example.com/hero.png', 'dark-keep'],
+            'transparent background' => ['bg', 'transparent', ''],
+            'text color of its own' => ['text', '#333333', ''],
+            'border color of its own' => ['border', '#333333', ''],
+            'nothing' => ['text', null, ''],
+        ];
+    }
+
+    /**
      * Colors and what they resolve to.
      *
      * @return array<string, array{string|null, string}>
