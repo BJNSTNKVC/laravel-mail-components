@@ -21,6 +21,12 @@ class NewLineTest extends TestCase
     }
 
     #[Test]
+    public function it_is_silent_in_screen_readers(): void
+    {
+        $this->blade('<x-email::new-line />')->assertSee('aria-hidden="true"', false);
+    }
+
+    #[Test]
     public function it_renders_a_custom_height(): void
     {
         $this->blade('<x-email::new-line height="32" />')

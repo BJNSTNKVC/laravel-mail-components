@@ -110,6 +110,23 @@ class TableTest extends TestCase
     }
 
     #[Test]
+    public function it_tells_screen_readers_what_its_headers_describe(): void
+    {
+        $html = (string) $this->blade('<x-email::table row-index="true" headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" />');
+
+        $this->assertSame(3, preg_match_all('/<th\s+scope="col"/', $html));
+    }
+
+    #[Test]
+    #[DataProvider('directions')]
+    public function it_aligns_its_cells_with_the_start_of_a_line(string $lang, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::layout :lang="$lang"><x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" /></x-email::layout>', ['lang' => $lang]);
+
+        $this->assertSame(4, substr_count($html, sprintf('align="%s"', $expected)));
+    }
+
+    #[Test]
     public function it_renders_its_rows_as_text(): void
     {
         $this->assertSame(
@@ -127,6 +144,19 @@ class TableTest extends TestCase
             "First name: John\nEmail: john@example.com\n\nFirst name: Jane\nEmail: jane@example.com",
             $this->text('<x-email::table :model="$model" />', ['model' => $model]),
         );
+    }
+
+    /**
+     * Languages and the side their lines start on.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function directions(): array
+    {
+        return [
+            'left to right' => ['en', 'left'],
+            'right to left' => ['ar', 'right'],
+        ];
     }
 
     /**

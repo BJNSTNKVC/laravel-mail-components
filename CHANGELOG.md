@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Laravel's markdown button accepts every button color of the theme, e.g. `color="blue-t"`, when using the package's theme.
 - A plain-text version of every email built from the Layout component, made from the same template when the email is sent. Emails with a `text` view of their own keep it. Set `plain_text` to `false` in the config file to turn it off.
 - `mail-components:publish` copies a component's plain-text version along with its class and view, so an unchanged copy sends the same email as the package. Without that file, the text is read from the copy's HTML.
+- Emails say which language they are written in, so screen readers use the right voice. The language is the app's locale, or the one a Mailable is sent in, and languages such as Arabic and Hebrew are laid out from right to left. Set the `lang` and `dir` attributes of the Layout component to change them.
+- The Table component's headers are marked as such, so screen readers read them along with the cells.
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 
 ### Changed
@@ -35,7 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `mail-components.css` stylesheet published before applies to Laravel's markdown emails only, so changes made to it no longer affect the components. To follow the config instead, change the markdown theme from `mail-components` to `mail-components::theme` and delete the file.
 - Headings, paragraphs, lists and links of your own keep the styles email clients give them, as the stylesheet that reset them is gone. Classes such as `clr-red`, `bg-white` and `btn-black` no longer style your own HTML, so use the `style` attribute or the Button component instead.
 - The Button component renders a table around its link, so buttons next to each other stack. Use the Grid component to place them side by side.
-- Outlined buttons, such as `blue-t`, have an outline in the color of their text, instead of a white one.
+- Outlined buttons, such as `blue-t`, have an outline in their own color, instead of a white one. Their text has the same color, unless it is too pale to read.
+- The `blue`, `green`, `orange`, `pink` and `purple` buttons are darker, text is black on `yellow`, white on `grey` and darker on `disabled`, so every default button color is readable. A config file published before keeps its colors.
+- Buttons in a color without a text color of its own use black or white text when the theme's `primary_text` is hard to read on it.
 - Buttons without a color use the theme's `primary`, which is black by default.
 - Emails use the font of the reader's device instead of loading Roboto from Google Fonts. To keep it, set the theme's `font` to `Roboto` and the layout's `font_link` to its address.
 - The layout's `font_family` config value is now the theme's `font`. In a config file published before, the colors of the layout, table and button sections win over the theme, so set them to the names in the package's config, such as `'color' => 'primary'`, to follow it.
@@ -51,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Text placed between components no longer moves to the top of the email.
 - Background colors are no longer sent to email clients as image addresses.
+- Screen readers no longer announce the tables that lay out an email as data, and skip the space between sections and the dot in the Footer component.
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
 - Wide images and tables no longer stretch the email past the screen on phones.
 - In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the New Line component is no taller than its `height`.

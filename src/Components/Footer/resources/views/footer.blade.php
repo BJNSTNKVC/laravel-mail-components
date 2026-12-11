@@ -40,11 +40,12 @@
 
                         @if($phone)
                             @if($address || $city || $zip || $state)
-                                •
+                                <span aria-hidden="true">•</span>
                             @endif
                             <a
                                 class="footer__link"
                                 href="tel:{{ preg_replace('/[^[:digit:]]/', '', $phone) }}"
+                                dir="ltr"
                                 style="color: inherit; text-decoration: none;"
                             >{{ $phone }}</a>
                         @endif

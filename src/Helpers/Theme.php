@@ -9,6 +9,11 @@ use Illuminate\Support\Str;
 class Theme
 {
     /**
+     * Contrast WCAG asks of text.
+     */
+    private const float CONTRAST = 4.5;
+
+    /**
      * Fonts classic Outlook can show, by lower-case name.
      */
     private const array OUTLOOK_FONTS = [
@@ -153,6 +158,45 @@ class Theme
     }
 
     /**
+     * First of the colors that is readable on a background.
+     *
+     * @param  non-empty-list<string>  $colors
+     */
+    public static function readable(array $colors, string $background, bool $dark = false): string
+    {
+        $palette = $dark ? self::palette() : [];
+        $value = fn (string $color): string => $palette[self::name($color)] ?? self::color($color);
+
+        foreach ($colors as $color) {
+            // Dark mode can only show colors that have a dark version.
+            if ($dark && ! isset($palette[self::name($color)])) {
+                continue;
+            }
+
+            if (self::contrast($value($color), $value($background)) >= self::CONTRAST) {
+                return $color;
+            }
+        }
+
+        return $colors[0];
+    }
+
+    /**
+     * Contrast between two colors, from 1 to 21.
+     */
+    public static function contrast(string $color, string $other): float
+    {
+        $luminances = [self::luminance($color), self::luminance($other)];
+
+        // Names such as 'transparent' can't be measured, so they are left as they are.
+        if (in_array(null, $luminances, true)) {
+            return 21;
+        }
+
+        return (max($luminances) + 0.05) / (min($luminances) + 0.05);
+    }
+
+    /**
      * First font of a family that classic Outlook can show.
      */
     public static function outlookFont(string $family): string
@@ -200,6 +244,24 @@ class Theme
         }
 
         return vsprintf('#%02x%02x%02x', array_map(fn (float $value): int => (int) round(min(255, $value)), $values));
+    }
+
+    /**
+     * Brightness of a color as WCAG measures it, if known.
+     */
+    private static function luminance(string $color): ?float
+    {
+        if (! preg_match('/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})/i', self::hex($color), $channels)) {
+            return null;
+        }
+
+        [$red, $green, $blue] = array_map(function (string $channel): float {
+            $value = hexdec($channel) / 255;
+
+            return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+        }, array_slice($channels, 1));
+
+        return 0.2126 * $red + 0.7152 * $green + 0.0722 * $blue;
     }
 
     /**

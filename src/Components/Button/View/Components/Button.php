@@ -94,7 +94,7 @@ class Button extends Component
 
         $this->background = Theme::color($outlined ? 'surface' : $background);
         $this->border = Theme::color($background);
-        $this->text = Theme::color($textColor ?: ($outlined ? $background : $label));
+        $this->text = Theme::color($textColor ?: ($outlined ? Theme::readable([$background, $label, 'text'], 'surface') : $label));
 
         if (Theme::dark('text', "buttons.$name.background") !== '') {
             [$background, $label] = ["buttons.$name.background", "buttons.$name.text"];
@@ -104,7 +104,7 @@ class Button extends Component
         if ($border = Theme::dark('border', $background)) {
             $this->dark = Theme::dark('bg', $outlined ? 'surface' : $background).' '.$border;
             $this->darkText = Theme::dark('text', $textColor)
-                ?: Theme::dark('text', $outlined ? $background : $label)
+                ?: Theme::dark('text', $outlined ? Theme::readable([$background, $label, 'text'], 'surface', true) : $label)
                 ?: Theme::dark('text', $background.'_text')
                 ?: Theme::dark('text', 'text');
         }
@@ -132,9 +132,12 @@ class Button extends Component
         /** @var array{background?: string, text?: string} $named */
         $named = config('mail_components.theme.buttons.'.$color) ?: [];
 
+        $background = $named['background'] ?? (Str::contains($color, ['#', '(']) ? $color : 'primary');
+
         return [
-            $named['background'] ?? (Str::contains($color, ['#', '(']) ? $color : 'primary'),
-            $named['text'] ?? 'primary_text',
+            $background,
+            // The theme pairs its own colors, so only others may need a different text.
+            $named['text'] ?? ($background === 'primary' ? 'primary_text' : Theme::readable(['primary_text', '#000000', '#ffffff'], $background)),
         ];
     }
 

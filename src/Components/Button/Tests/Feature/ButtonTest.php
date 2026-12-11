@@ -96,6 +96,19 @@ class ButtonTest extends TestCase
     }
 
     #[Test]
+    #[DataProvider('paleColors')]
+    public function it_keeps_the_text_of_a_pale_color_readable(string $color, string $text): void
+    {
+        config([
+            'mail_components.theme.buttons.accent' => ['background' => '#fde68a'],
+            'mail_components.theme.buttons.faint' => ['background' => '#fde68a', 'text' => '#fef3c7'],
+        ]);
+
+        $this->blade('<x-email::button url="https://example.com" :color="$color" />', ['color' => $color])
+            ->assertSee(sprintf('color: %s; text-decoration: none;', $text), false);
+    }
+
+    #[Test]
     public function it_renders_a_color_function_as_hex_in_classic_outlook(): void
     {
         $this->blade('<x-email::button url="https://example.com" color="hsl(210, 50%, 40%)" text-color="rgb(255, 255, 0)" />')
@@ -236,7 +249,7 @@ class ButtonTest extends TestCase
         return [
             'filled' => ['red', '#ffffff', '#d62d30', '#d62d30'],
             'outlined' => ['red-t', '#d62d30', '#ffffff', '#d62d30'],
-            'disabled' => ['disabled', '#736f6e', '#eae9e9', '#eae9e9'],
+            'disabled' => ['disabled', '#696564', '#eae9e9', '#eae9e9'],
             'outlined primary' => ['primary-t', '#000000', '#ffffff', '#000000'],
             'unknown' => ['unknown', '#ffffff', '#000000', '#000000'],
         ];
@@ -270,7 +283,25 @@ class ButtonTest extends TestCase
             'named after a theme color' => ['color="accent"', 'dark-bg-primary dark-border-primary', 'button btn-accent dark-text-primary-text'],
             'named after a theme color without a text color' => ['color="quiet"', 'dark-bg-muted dark-border-muted', 'button btn-quiet dark-text-text'],
             'theme text color' => ['text-color="muted"', 'dark-bg-primary dark-border-primary', 'button btn-primary dark-text-muted'],
+            'outlined in a color too dark to read' => ['color="disabled-t"', 'dark-bg-surface dark-border-buttons-disabled-background', 'button btn-disabled-t dark-text-buttons-disabled-text'],
             'text color of its own' => ['text-color="#fde68a"', 'dark-bg-primary dark-border-primary', 'button btn-primary dark-text-primary-text'],
+        ];
+    }
+
+    /**
+     * Pale colors and the text that shows on them.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function paleColors(): array
+    {
+        return [
+            'color of its own' => ['#fde68a', '#000000'],
+            'outlined color of its own' => ['#fde68a-t', '#000000'],
+            'named without a text color' => ['accent', '#000000'],
+            'named with a text color' => ['faint', '#fef3c7'],
+            'outlined with a readable text color' => ['disabled-t', '#696564'],
+            'outlined with a pale text color' => ['faint-t', '#000000'],
         ];
     }
 

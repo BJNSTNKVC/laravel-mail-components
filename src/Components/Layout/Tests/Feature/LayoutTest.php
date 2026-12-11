@@ -170,6 +170,42 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
+    public function it_names_the_email_after_its_title(): void
+    {
+        $this->blade('<x-email::layout title="John & Jane" />')
+            ->assertSeeInOrder(['<body', 'role="article"', 'aria-label="John &amp; Jane"'], false);
+    }
+
+    #[Test]
+    public function it_is_written_in_the_language_of_the_app(): void
+    {
+        app()->setLocale('pt_BR');
+
+        $html = (string) $this->blade('<x-email::layout />');
+
+        $this->assertSame(2, substr_count($html, ' lang="pt-BR"'));
+        $this->assertSame(2, substr_count($html, ' dir="ltr"'));
+    }
+
+    #[Test]
+    #[DataProvider('languages')]
+    public function it_is_read_in_the_direction_of_its_language(string $lang, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::layout :lang="$lang" />', ['lang' => $lang]);
+
+        $this->assertSame(2, substr_count($html, sprintf(' dir="%s"', $expected)));
+    }
+
+    #[Test]
+    public function it_renders_a_custom_direction(): void
+    {
+        $html = (string) $this->blade('<x-email::layout lang="ar" dir="ltr" />');
+
+        $this->assertSame(2, substr_count($html, ' lang="ar"'));
+        $this->assertSame(2, substr_count($html, ' dir="ltr"'));
+    }
+
+    #[Test]
     public function it_stays_under_the_style_limit_of_gmail(): void
     {
         $html = (string) $this->blade(<<<'BLADE'
@@ -229,6 +265,23 @@ class LayoutTest extends TestCase
         return [
             'windows font' => ['Georgia', 'Georgia', false],
             'web font' => ['Roboto, Verdana', 'Verdana', true],
+        ];
+    }
+
+    /**
+     * Languages and the direction they are read in.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function languages(): array
+    {
+        return [
+            'left to right' => ['es', 'ltr'],
+            'right to left' => ['ar', 'rtl'],
+            'with a region' => ['he_IL', 'rtl'],
+            'upper case' => ['FA', 'rtl'],
+            'script read from right to left' => ['az-Arab', 'rtl'],
+            'script read from left to right' => ['ks-Deva-IN', 'ltr'],
         ];
     }
 

@@ -7,7 +7,8 @@
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html
-    lang="en"
+    lang="{{ $lang }}"
+    dir="{{ $dir }}"
     xmlns:v="urn:schemas-microsoft-com:vml"
     xmlns:o="urn:schemas-microsoft-com:office:office"
 >
@@ -146,59 +147,67 @@
         bgcolor="{{ $background }}"
         style="margin: 0; padding: 0; background-color: {{ $background }}; color: {{ $color }};"
     >
-        <table
-            @if($dark) class="{{ $dark }}" @endif
-            role="presentation"
-            width="100%"
-            cellpadding="0"
-            cellspacing="0"
-            border="0"
-            bgcolor="{{ $background }}"
-            style="width: 100%; background-color: {{ $background }};"
+        {{-- Webmail drops the html tag, so the language goes on the content too. --}}
+        <div
+            role="article"
+            aria-label="{{ $title }}"
+            lang="{{ $lang }}"
+            dir="{{ $dir }}"
         >
-            <tr>
-                <td align="center" valign="top">
-                    <!--[if mso]>
-                    <table
-                        role="presentation"
-                        align="center"
-                        width="600"
-                        cellpadding="0"
-                        cellspacing="0"
-                        border="0"
-                    >
-                    <tr>
-                    <td>
-                    <![endif]-->
-                    <table
-                        {{ $attributes->merge([
-                            'class' => 'wrapper',
-                            'style' => 'width: 100%; max-width: 600px; table-layout: fixed;',
-                        ]) }}
-                        role="presentation"
-                        width="600"
-                        cellpadding="0"
-                        cellspacing="0"
-                        border="0"
-                    >
+            <table
+                @if($dark) class="{{ $dark }}" @endif
+                role="presentation"
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+                bgcolor="{{ $background }}"
+                style="width: 100%; background-color: {{ $background }};"
+            >
+                <tr>
+                    <td align="center" valign="top">
+                        <!--[if mso]>
+                        <table
+                            role="presentation"
+                            align="center"
+                            width="600"
+                            cellpadding="0"
+                            cellspacing="0"
+                            border="0"
+                        >
                         <tr>
-                            <td
-                                @if($darkText) class="{{ $darkText }}" @endif
-                                align="center"
-                                valign="top"
-                                style="font-family: {{ $fontFamily }}, sans-serif; font-size: 16px; line-height: 1.6; color: {{ $color }};"
-                            >
-                                {{ $slot }}
-                            </td>
+                        <td>
+                        <![endif]-->
+                        <table
+                            {{ $attributes->merge([
+                                'class' => 'wrapper',
+                                'style' => 'width: 100%; max-width: 600px; table-layout: fixed;',
+                            ]) }}
+                            role="presentation"
+                            width="600"
+                            cellpadding="0"
+                            cellspacing="0"
+                            border="0"
+                        >
+                            <tr>
+                                <td
+                                    @if($darkText) class="{{ $darkText }}" @endif
+                                    align="center"
+                                    valign="top"
+                                    style="font-family: {{ $fontFamily }}, sans-serif; font-size: 16px; line-height: 1.6; color: {{ $color }};"
+                                >
+                                    {{ $slot }}
+                                </td>
+                            </tr>
+                        </table>
+                        <!--[if mso]>
+                        </td>
                         </tr>
-                    </table>
-                    <!--[if mso]>
+                        </table>
+                        <![endif]-->
                     </td>
-                    </tr>
-                    </table>
-                    <![endif]-->
-                </td>
-            </tr>
-        </table>
+                </tr>
+            </table>
+        </div>
     </body>
 </html>

@@ -40,14 +40,14 @@ class FooterTest extends TestCase
     public function it_links_the_phone(): void
     {
         $this->blade('<x-email::footer phone="+1 555 0100" />')
-            ->assertSeeInOrder(['href="tel:15550100"', '>+1 555 0100</a>'], false)
+            ->assertSeeInOrder(['href="tel:15550100"', 'dir="ltr"', '>+1 555 0100</a>'], false)
             ->assertDontSee('•');
     }
 
     #[Test]
     public function it_separates_the_phone_from_the_address(): void
     {
-        $this->blade('<x-email::footer city="Rome" phone="+1 555 0100" />')->assertSee('•');
+        $this->blade('<x-email::footer city="Rome" phone="+1 555 0100" />')->assertSee('<span aria-hidden="true">•</span>', false);
     }
 
     #[Test]

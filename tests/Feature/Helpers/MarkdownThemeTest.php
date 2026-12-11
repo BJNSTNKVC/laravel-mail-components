@@ -87,8 +87,8 @@ class MarkdownThemeTest extends TestCase
 
         $buttons = MarkdownTheme::buttons();
 
-        $this->assertSame('#3fafef', $buttons['primary']->background);
-        $this->assertSame('#76bd57', $buttons['success']->background);
+        $this->assertSame('#0f7bb9', $buttons['primary']->background);
+        $this->assertSame('#4b8233', $buttons['success']->background);
         $this->assertSame('#d62d30', $buttons['error']->background);
         $this->assertSame('#be185d', $buttons['accent']->background);
         $this->assertSame('#be185d', $buttons['accent-t']->text);
