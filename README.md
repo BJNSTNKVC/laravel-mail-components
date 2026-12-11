@@ -257,29 +257,12 @@ See the [Layout docs](src/Components/Layout/docs/README.md) for everything it do
 
 #### Header
 
-List of all properties Header component accepts is as follows:
-
-| Property  | Description                                                       |
-|-----------|-------------------------------------------------------------------|
-| app-url   | Header logo app url (defaults to `APP_URL` property from `.env`). |
-| logo      | Header logo (accepts image url or asset path as an argument).     |
-| width     | Header logo width.                                                |
-| height    | Header logo height.                                               |
-| show-logo | Determine whether to show Header Logo (defaults to `true`).       |
-
-In order to render the component, use the following syntax:
-
 ```blade
-<x-email::header />
+<x-email::header logo="https://example.com/logo.png" width="120" height="30" />
 ```
 
-If you'd like to add additional content to the header, use the following syntax:
-
-```blade
-<x-email::header>
-    ...
-</x-email::header>
-```
+Your logo, or your app's name when there is no logo, linked to your app, with room for text of your own below it.
+See the [Header docs](src/Components/Header/docs/README.md) for everything it does.
 
 #### Footer
 
@@ -723,10 +706,11 @@ now, our email looks as follows:
 
 
 - **header** - *Array containing Mail Components Header settings.*
-    - **show** - *Determines whether the Header Mail Component will be visible (defaults to `true`).*
-    - **logo** - *Header logo (url or path to the asset).*
-    - **width** - *Header logo width (if none passed, it'll take logo image width).*
-    - **height** - *Header logo height (if none passed, it'll take logo image width).*
+    - **show** - *Determines whether the Header shows the logo or app name (defaults to `true`).*
+    - **app_url** - *Address the logo or app name opens (defaults to `APP_URL`).*
+    - **logo** - *Full address of the logo image (defaults to none, which shows the app name).*
+    - **width** - *Header logo width in pixels (defaults to `75`).*
+    - **height** - *Header logo height in pixels (defaults to `75`).*
 
 
 - **footer** - *Array containing Mail Components Footer settings.*
