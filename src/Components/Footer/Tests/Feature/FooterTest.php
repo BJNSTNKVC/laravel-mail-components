@@ -21,7 +21,7 @@ class FooterTest extends TestCase
     public function it_links_the_email(): void
     {
         $this->blade('<x-email::footer email="john@example.com" />')
-            ->assertSee('<a href="mailto:john@example.com">john@example.com</a>', false);
+            ->assertSeeInOrder(['href="mailto:john@example.com"', '>john@example.com</a>'], false);
     }
 
     #[Test]
@@ -37,7 +37,7 @@ class FooterTest extends TestCase
     public function it_links_the_phone(): void
     {
         $this->blade('<x-email::footer phone="+1 555 0100" />')
-            ->assertSee('<a href="tel:15550100">+1 555 0100</a>', false)
+            ->assertSeeInOrder(['href="tel:15550100"', '>+1 555 0100</a>'], false)
             ->assertDontSee('•');
     }
 

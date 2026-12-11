@@ -14,8 +14,7 @@ class NewLineTest extends TestCase
     {
         $this->blade('<x-email::new-line />')
             ->assertSee('height="16"', false)
-            ->assertSee('font-size:16px; line-height:16px;', false)
-            ->assertDontSee('<table>', false);
+            ->assertSee('font-size: 16px; line-height: 16px;', false);
     }
 
     #[Test]
@@ -23,18 +22,14 @@ class NewLineTest extends TestCase
     {
         $this->blade('<x-email::new-line height="32" />')
             ->assertSee('height="32"', false)
-            ->assertSee('font-size:32px; line-height:32px;', false);
-    }
-
-    #[Test]
-    public function it_renders_as_a_table(): void
-    {
-        $this->blade('<x-email::new-line as-table="true" />')->assertSeeInOrder(['<table>', '<tr>', '</tr>', '</table>'], false);
+            ->assertSee('font-size: 32px; line-height: 32px;', false);
     }
 
     #[Test]
     public function it_renders_a_custom_background(): void
     {
-        $this->blade('<x-email::new-line background="#ffffff" />')->assertSee('background-color:#ffffff;', false);
+        $this->blade('<x-email::new-line background="#ffffff" />')
+            ->assertSee('bgcolor="#ffffff"', false)
+            ->assertSee('background-color: #ffffff;', false);
     }
 }

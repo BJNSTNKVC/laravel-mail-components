@@ -1,98 +1,103 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html lang="en">
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-		<!-- Email Title -->
-		<title>{{ $title }}</title>
+        <!-- Email Title -->
+        <title>{{ $title }}</title>
 
-		<!-- Email Fonts -->
-		@if(Str::contains($font, '<link'))
-			{{ $font }}
-		@else
-			<link href="{{ $font }}" rel="stylesheet">
-		@endif
+        <!-- Email Fonts -->
+        @if(Str::contains($font, '<link'))
+            {{ $font }}
+        @else
+            <link href="{{ $font }}" rel="stylesheet">
+        @endif
 
-		{{ $head }}
+        {{ $head }}
 
-		<!-- Email Styles  -->
-		<style type="text/css">
-			* {
-				font-family : {{ $fontFamily }}, sans-serif;
-			}
+        <!-- Email Enhancements -->
+        <style type="text/css">
+            body, table, td, a {
+                -webkit-text-size-adjust: 100%;
+                -ms-text-size-adjust: 100%;
+            }
 
-			@if ($isMarkdown)
-				@media all and (min-width : 414px) {
-					.grid-col-4 .mobile {
-						display : inline-block !important;
-						width   : 50% !important;
-						padding : 8px !important;
-					}
-				}
+            table, td {
+                mso-table-lspace: 0pt;
+                mso-table-rspace: 0pt;
+            }
 
-				@media all and (min-width : 576px) {
-					.content {
-						padding : 8px 16px !important;
-					}
+            img {
+                -ms-interpolation-mode: bicubic;
+            }
 
-					:is(.header, .footer) .content {
-						padding : 0 !important;
-					}
+            @media all and (max-width: 575px) {
+                .grid__column {
+                    display: block !important;
+                    box-sizing: border-box !important;
+                    width: 100% !important;
+                }
 
-					.subcopy__content {
-						padding : 8px 16px !important;
-					}
+                .grid__column + .grid__column {
+                    padding-top: 16px !important;
+                }
 
-					.mobile {
-						display : table-cell !important;
-						padding : 0 8px !important;
-					}
+                .img--responsive {
+                    width: 100% !important;
+                    height: auto !important;
+                }
+            }
 
-					.mobile + .mobile {
-						display : table-cell !important;
-					}
-
-					.grid .mobile + .mobile {
-						padding-top : 0 !important;
-					}
-
-					.grid-col-1 .mobile {
-						max-width : 100% !important;
-						width     : auto !important;
-					}
-
-					.grid-col-2 .mobile {
-						max-width : 50% !important;
-						width     : auto !important;
-					}
-
-					.grid-col-3 .mobile {
-						max-width : 33% !important;
-						width     : auto !important;
-					}
-
-					.grid-col-4 .mobile {
-						max-width      : 25% !important;
-						width          : auto !important;
-						padding-top    : 0 !important;
-						padding-bottom : 0 !important;
-						display        : table-cell !important;
-					}
-
-					.img {
-						width : auto !important;
-					}
-				}
-			@else
-				{!! $stylesheet !!}
-			@endif
-		</style>
-	</head>
-	<body bgcolor="{{ $background }}">
-		<table {{ $attributes->merge(['class' => 'wrapper']) }} width="100%" border="0" cellpadding="0" cellspacing="0">
-			{{ $slot }}
-		</table>
-	</body>
+            @media all and (min-width: 414px) and (max-width: 575px) {
+                .grid-col-4 .grid__column {
+                    display: inline-block !important;
+                    width: 49% !important;
+                    padding-top: 8px !important;
+                    padding-bottom: 8px !important;
+                }
+            }
+        </style>
+    </head>
+    <body
+        bgcolor="{{ $background }}"
+        style="margin: 0; padding: 0; background-color: {{ $background }};"
+    >
+        <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            bgcolor="{{ $background }}"
+            style="width: 100%; background-color: {{ $background }};"
+        >
+            <tr>
+                <td align="center" valign="top">
+                    <table
+                        {{ $attributes->merge([
+                            'class' => 'wrapper',
+                            'style' => 'width: 100%; max-width: 600px; table-layout: fixed;',
+                        ]) }}
+                        role="presentation"
+                        width="600"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                    >
+                        <tr>
+                            <td
+                                align="center"
+                                valign="top"
+                                style="font-family: {{ $fontFamily }}, sans-serif; font-size: 16px; line-height: 1.6; color: #000000;"
+                            >
+                                {{ $slot }}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
 </html>

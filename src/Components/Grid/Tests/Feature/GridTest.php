@@ -14,7 +14,7 @@ class GridTest extends TestCase
     public function it_renders_the_slot_in_a_single_column(): void
     {
         $this->blade('<x-email::grid>Lorem ipsum</x-email::grid>')
-            ->assertSee('class="container grid grid-col-1"', false)
+            ->assertSee('class="grid grid-col-1"', false)
             ->assertSee('Lorem ipsum');
     }
 
@@ -26,7 +26,7 @@ class GridTest extends TestCase
 
     #[Test]
     #[DataProvider('columns')]
-    public function it_renders_every_column(int $columns): void
+    public function it_renders_every_column(int $columns, string $width): void
     {
         $html = (string) $this->blade(<<<'BLADE'
             <x-email::grid :columns="$columns">
@@ -40,6 +40,8 @@ class GridTest extends TestCase
         foreach (['First', 'Second', 'Third', 'Fourth'] as $index => $column) {
             $this->assertSame($index < $columns, str_contains($html, $column), sprintf('Unexpected visibility of [%s].', $column));
         }
+
+        $this->assertSame($columns, substr_count($html, sprintf('style="width: %s; padding: 0 8px;', $width)));
     }
 
     #[Test]
@@ -48,21 +50,21 @@ class GridTest extends TestCase
     {
         $html = (string) $this->blade('<x-email::grid :spacing="$spacing" />', ['spacing' => $spacing]);
 
-        $this->assertSame($lines, substr_count($html, 'line-height:16px;'));
+        $this->assertSame($lines, substr_count($html, 'line-height: 16px;'));
     }
 
     /**
-     * Supported column counts.
+     * Supported column counts and how wide each column is.
      *
-     * @return array<string, array{int}>
+     * @return array<string, array{int, string}>
      */
     public static function columns(): array
     {
         return [
-            'one column' => [1],
-            'two columns' => [2],
-            'three columns' => [3],
-            'four columns' => [4],
+            'one column' => [1, '100%'],
+            'two columns' => [2, '50%'],
+            'three columns' => [3, '33.33%'],
+            'four columns' => [4, '25%'],
         ];
     }
 

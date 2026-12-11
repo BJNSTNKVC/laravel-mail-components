@@ -1,36 +1,81 @@
-<tr>
-    <td align="center" valign="top">
-        <table class="content table-content" width="100%" cellpadding="0" cellspacing="0" border="0">
+@aware(['fontFamily' => config('mail_components.layout.font_family')])
+
+@php($cell = "padding: 8px 16px; font-family: $fontFamily, sans-serif; font-size: 14px; line-height: 20px; white-space: nowrap;")
+
+<table
+    class="table-content"
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    style="width: 100%; table-layout: fixed;"
+>
+    <tr>
+        <td>
             <x-mail-components::new-line />
-            <tr>
-                <td class="content__body" align="center" valign="top">
-                    <table class="table table__small" background="{{ $background }}" bgcolor="{{ $background }}" style="background-image: url({{ $background }}); background-color: {{ $background }}">
-                        <thead background="{{ $headerBackground }}" bgcolor="{{ $headerBackground }}" style="background-image: url({{ $headerBackground }}); background-color: {{ $headerBackground }}">
+        </td>
+    </tr>
+    <tr>
+        <td
+            class="content__body"
+            align="center"
+            valign="top"
+            style="padding: 8px;"
+        >
+            <div style="overflow-x: auto;">
+                <table
+                    class="table table__small"
+                    align="center"
+                    cellpadding="0"
+                    cellspacing="0"
+                    border="0"
+                    @if($background !== 'transparent') bgcolor="{{ $background }}" @endif
+                    style="background-color: {{ $background }};"
+                >
+                    <thead>
+                        <tr>
+                            @if($rowIndex)
+                                <th
+                                    align="center"
+                                    @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
+                                    style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid #dcdbdb;"
+                                >#</th>
+                            @endif
+                            @foreach($headers as $header)
+                                <th
+                                    align="center"
+                                    @if($headerBackground !== 'transparent') bgcolor="{{ $headerBackground }}" @endif
+                                    style="{{ $cell }} background-color: {{ $headerBackground }}; border-bottom: 2px solid #dcdbdb;"
+                                >{{ Str::ucfirst(str_replace(['_'], [' '], $header)) }}</th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($columns as $column)
                             <tr>
                                 @if($rowIndex)
-                                    <th>#</th>
+                                    <td
+                                        align="left"
+                                        style="{{ $cell }} border-bottom: 1px solid #dcdbdb;"
+                                    >{{ $loop->iteration }}</td>
                                 @endif
                                 @foreach($headers as $header)
-                                    <th>{{ Str::ucfirst(str_replace(['_'], [' '], $header)) }}</th>
+                                    <td
+                                        align="left"
+                                        style="{{ $cell }} border-bottom: 1px solid #dcdbdb;"
+                                    >{{ $model ? $column[$header] : (is_string($column) ? $column : $column[$loop->index]) }}</td>
                                 @endforeach
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($columns as $column)
-                                <tr>
-                                    @if($rowIndex)
-                                        <td>{{ $loop->iteration }}</td>
-                                    @endif
-                                    @foreach($headers as $header)
-                                        <td>{{ $model ? $column[$header] : (is_string($column) ? $column : $column[$loop->index]) }}</td>
-                                    @endforeach
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </td>
-            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
             <x-mail-components::new-line />
-        </table>
-    </td>
-</tr>
+        </td>
+    </tr>
+</table>

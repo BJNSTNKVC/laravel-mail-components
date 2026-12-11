@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A changelog recording notable changes for each release.
+- Text and HTML of your own can go between components, and components can go inside each other, as each one renders its own table.
 
 ### Changed
 
@@ -19,15 +20,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component classes moved from `Bjnstnkvc\MailComponents\View\Components\Mail` to `Bjnstnkvc\MailComponents\Components\<Name>\View\Components`, e.g. `Bjnstnkvc\MailComponents\Components\Button\View\Components\Button`. A config file published before needs the new class names.
 - Component tags start with `email::` instead of `mail::`, e.g. `<x-email::button>`. A config file published before needs `'prefix' => 'email'`, and a prefix and separator that form `mail::` fall back to `email::`. Run `php artisan view:clear` after upgrading, so emails compiled before stop using the old tags.
 - Component views are named `mail-components::<name>` instead of `mail-components::mail.<name>`.
+- Components carry their styles inline, so emails look the same in clients that strip stylesheets. The Layout component's `<style>` tag holds only client fixes and the media queries that adapt emails to phones.
+- The stylesheet published with the `mail-styles` tag applies to Laravel's markdown emails only, so changes made to it no longer affect the components.
+- Headings, paragraphs, lists and links of your own keep the styles email clients give them, as the stylesheet that reset them is gone. Classes such as `clr-red`, `bg-white` and `btn-black` no longer style your own HTML, so use the `style` attribute or the Button component instead.
+- The Button component renders a table around its link, so buttons next to each other stack. Use the Grid component to place them side by side.
+- Outlined buttons, such as `blue-t`, have an outline in the color of their text, instead of a white one.
+- The content of the Header and Footer components has the same spacing on every screen size.
+
+### Removed
+
+- `is-markdown` attribute of the Layout component, as it no longer prints the stylesheet.
+- `as-table` attribute and `as_table` config value of the New Line component, which always renders its own table.
 
 ### Fixed
 
+- Text placed between components no longer moves to the top of the email.
+- Background colors are no longer sent to email clients as image addresses.
+- The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
+- Wide images and tables no longer stretch the email past the screen on phones.
+- The Button component's `width` takes effect below `200` too.
+- The New Line component no longer renders two `style` attributes, which made browsers drop the one setting its line height.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the `mail-components` theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.
 - `components:publish` and `components:restore` work on Linux and macOS, where their Windows-style paths didn't resolve.
 - Passing component names to `components:publish` and `components:restore` no longer fails.
-- The Layout component finds its stylesheet when Composer installs packages outside the default `vendor` folder.
 
 ## [1.1.5] - 2024-11-25
 

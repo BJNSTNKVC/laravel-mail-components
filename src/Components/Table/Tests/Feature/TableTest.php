@@ -15,8 +15,8 @@ class TableTest extends TestCase
     public function it_renders_an_empty_table(): void
     {
         $this->blade('<x-email::table />')
-            ->assertSee('<table class="table table__small"', false)
-            ->assertDontSee('<td>', false);
+            ->assertSee('class="table table__small"', false)
+            ->assertDontSee('align="left"', false);
     }
 
     #[Test]
@@ -28,14 +28,16 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_a_custom_header_background(): void
     {
-        $this->blade('<x-email::table header-background="#eeeeee" />')->assertSee('background-color: #eeeeee', false);
+        $this->blade('<x-email::table header-background="#eeeeee" headers="Name" />')
+            ->assertSee('bgcolor="#eeeeee"', false)
+            ->assertSee('background-color: #eeeeee', false);
     }
 
     #[Test]
     public function it_numbers_the_rows(): void
     {
         $this->blade('<x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" />')
-            ->assertSeeInOrder(['<th>#</th>', '<td>1</td>', '<td>John</td>', '<td>2</td>', '<td>Jane</td>'], false);
+            ->assertSeeInOrder(['>#</th>', '>1</td>', '>John</td>', '>2</td>', '>Jane</td>'], false);
     }
 
     #[Test]
@@ -44,9 +46,9 @@ class TableTest extends TestCase
     {
         $this->blade('<x-email::table :model="$model" />', ['model' => $model])
             ->assertSeeInOrder([
-                '<th>First name</th>', '<th>Email</th>',
-                '<td>John</td>', '<td>john@example.com</td>',
-                '<td>Jane</td>', '<td>jane@example.com</td>',
+                '>First name</th>', '>Email</th>',
+                '>John</td>', '>john@example.com</td>',
+                '>Jane</td>', '>jane@example.com</td>',
             ], false);
     }
 
@@ -55,9 +57,9 @@ class TableTest extends TestCase
     {
         $this->blade('<x-email::table headers="first_name, last_name" columns="1:John|Doe, 2:Jane|Doe" />')
             ->assertSeeInOrder([
-                '<th>First name</th>', '<th>Last name</th>',
-                '<td>John</td>', '<td>Doe</td>',
-                '<td>Jane</td>', '<td>Doe</td>',
+                '>First name</th>', '>Last name</th>',
+                '>John</td>', '>Doe</td>',
+                '>Jane</td>', '>Doe</td>',
             ], false);
     }
 
@@ -68,9 +70,9 @@ class TableTest extends TestCase
             'headers' => ['First name', 'Last name'],
             'columns' => [['John', 'Doe'], ['Jane', 'Doe']],
         ])->assertSeeInOrder([
-            '<th>First name</th>', '<th>Last name</th>',
-            '<td>John</td>', '<td>Doe</td>',
-            '<td>Jane</td>', '<td>Doe</td>',
+            '>First name</th>', '>Last name</th>',
+            '>John</td>', '>Doe</td>',
+            '>Jane</td>', '>Doe</td>',
         ], false);
     }
 

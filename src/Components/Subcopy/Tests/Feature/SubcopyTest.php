@@ -14,6 +14,7 @@ class SubcopyTest extends TestCase
     {
         $this->blade('<x-email::subcopy>Lorem ipsum</x-email::subcopy>')
             ->assertSee('class="subcopy"', false)
+            ->assertSee('font-size: 12px;', false)
             ->assertSee('Lorem ipsum');
     }
 
@@ -22,6 +23,7 @@ class SubcopyTest extends TestCase
     {
         $this->blade('<x-email::subcopy background="#ffffff" />')
             ->assertSee('bgcolor="#ffffff"', false)
-            ->assertSee('background-color: #ffffff', false);
+            ->assertSee('background-color: #ffffff', false)
+            ->assertDontSee('url(', false);
     }
 }

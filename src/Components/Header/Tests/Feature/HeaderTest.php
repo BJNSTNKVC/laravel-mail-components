@@ -21,7 +21,7 @@ class HeaderTest extends TestCase
     public function it_links_the_logo_to_the_app(): void
     {
         $this->blade('<x-email::header app-url="https://example.com" />')
-            ->assertSee('<a href="https://example.com">', false);
+            ->assertSee('href="https://example.com"', false);
     }
 
     #[Test]
@@ -30,7 +30,7 @@ class HeaderTest extends TestCase
         config(['app.name' => 'Freddie']);
 
         $this->blade('<x-email::header logo="https://example.com/logo.png" width="120" height="50" />')
-            ->assertSee('src="https://example.com/logo.png" alt="Freddie logo" width="120" height="50"', false);
+            ->assertSeeInOrder(['src="https://example.com/logo.png"', 'alt="Freddie logo"', 'width="120"', 'height="50"'], false);
     }
 
     #[Test]

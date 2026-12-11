@@ -95,56 +95,6 @@ table {
 	border-collapse : separate;
 }
 
-.hero {
-	width               : 100%;
-	background-position : center;
-	background-size     : cover;
-}
-
-.hero__container {
-	width : 100%;
-}
-
-.hero__title > * {
-	max-width : 75%;
-}
-
-.hero__subtitle > * {
-	max-width : 75%;
-}
-
-.hero__button {
-	/*  */
-}
-
-.mobile {
-	display : block;
-	width   : 100%;
-	padding : 8px 16px;
-}
-
-.mobile:empty {
-	display : none;
-}
-
-.mobile > * {
-	/*max-width : 75%;*/
-}
-
-.grid .mobile {
-	padding : 0;
-}
-
-.grid .mobile + .mobile {
-	padding-top : 16px;
-}
-
-.table-content {
-	max-width    : 600px;
-	margin-right : auto;
-	margin-left  : auto;
-}
-
 .table {
 	display   : inline-block;
 	overflow  : auto;
@@ -174,20 +124,6 @@ table {
 .subcopy {
 	font-size  : 12px;
 	word-break : break-word;
-}
-
-.subcopy__content {
-	display : block;
-	padding : 8px;
-}
-
-.img {
-	/*  */
-}
-
-.img--responsive {
-	width  : 100%;
-	height : auto;
 }
 
 .logo {
@@ -432,67 +368,4 @@ table {
 	color            : rgba(115, 111, 110, 1);
 	background-color : rgba(115, 111, 110, 0.15);
 	box-shadow       : 0 0 0 2px rgba(115, 111, 110, 0.15);
-}
-
-/* Media Queries */
-@media all and (min-width : 414px) {
-	.grid-col-4 .mobile {
-		display : inline-block !important;
-		width   : 50% !important;
-		padding : 8px !important;
-	}
-}
-
-@media all and (min-width : 576px) {
-	.content {
-		padding : 8px 16px !important;
-	}
-
-	:is(.header, .footer) .content {
-		padding : 0 !important;
-	}
-
-	.subcopy__content {
-		padding : 8px 16px !important;
-	}
-
-	.mobile {
-		display : table-cell !important;
-		padding : 0 8px !important;
-	}
-
-	.mobile + .mobile {
-		display : table-cell !important;
-	}
-
-	.grid .mobile + .mobile {
-		padding-top : 0 !important;
-	}
-
-	.grid-col-1 .mobile {
-		max-width : 100% !important;
-		width     : auto !important;
-	}
-
-	.grid-col-2 .mobile {
-		max-width : 50% !important;
-		width     : auto !important;
-	}
-
-	.grid-col-3 .mobile {
-		max-width : 33% !important;
-		width     : auto !important;
-	}
-
-	.grid-col-4 .mobile {
-		max-width      : 25% !important;
-		width          : auto !important;
-		padding-top    : 0 !important;
-		padding-bottom : 0 !important;
-		display        : table-cell !important;
-	}
-
-	.img {
-		width : auto !important;
-	}
 }
