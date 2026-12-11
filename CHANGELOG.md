@@ -53,6 +53,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Emails use the font of the reader's device instead of loading Roboto from Google Fonts. To keep it, set the theme's `font` to `Roboto` and the layout's `font_link` to its address.
 - The layout's `font_family` config value is now the theme's `font`. In a config file published before, the colors of the layout, table and button sections win over the theme, so set them to the names in the package's config, such as `'color' => 'primary'`, to follow it.
 - The content of the Header and Footer components has the same spacing on every screen size.
+- The Header component shows the app's name, linked to the app, instead of a placeholder logo from `via.placeholder.com`, a service that no longer exists. Set its `logo` attribute or the config's `header.logo` to show a logo.
+- The Header component's logo keeps the proportions of its image and shrinks to fit narrow screens, so `height` applies only in classic Outlook. `width` and `height` take whole numbers only, also in the config file.
+- The Header component's `app_url` config value is `null`, which falls back to the app's `APP_URL`, instead of reading it in the config file. An empty `app-url` leaves out the link.
 - The New Line component is now called Spacer, as it adds vertical space, so `<x-email::new-line>` becomes `<x-email::spacer>`. In a config file published before, rename `new-line` in `components` and the `new_line` section to `spacer`.
 - A Spacer with a `height` of `0` adds no space, instead of falling back to the config.
 
@@ -75,6 +78,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Long links and words in the Content component break instead of running past the edge of the email.
 - In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the Spacer component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.
+- `:show-logo="false"` hides the Header component's logo, instead of falling back to the config.
+- The Header component escapes its `app-url` and `logo` once, so quotes and `&` in an address no longer break the link or the image.
+- Attributes such as `id`, `class` and `style` on the Header component reach its table, instead of being dropped.
+- In classic Outlook, the Header component's link has the color of the text around it.
 - The Button component escapes its `url`, so quotes in an address no longer break the link.
 - `target` and `rel` attributes on the Button component replace its own, instead of being added a second time.
 - The Spacer component no longer renders two `style` attributes like New Line did, which made browsers drop the one setting its line height.

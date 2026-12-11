@@ -110,8 +110,8 @@ return [
     // Mail Header component settings.
     'header' => [
         'show' => true,
-        'app_url' => config('app.url'),
-        'logo' => 'https://via.placeholder.com/100x100',
+        'app_url' => null,
+        'logo' => null,
         'width' => 75,
         'height' => 75,
     ],

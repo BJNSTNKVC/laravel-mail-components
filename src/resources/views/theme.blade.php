@@ -44,14 +44,16 @@ td.header {
 
 td.header a {
     color: {{ $layout->color }};
+    font-size: 20px;
+    font-weight: 700;
     text-decoration: none;
 }
 
 td.header .logo {
     display: block;
     width: {{ $header->width }}px;
-    height: {{ $header->height }}px;
     max-width: 100%;
+    height: auto;
     margin: 0 auto;
     border: 0;
 }

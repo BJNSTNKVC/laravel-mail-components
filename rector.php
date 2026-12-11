@@ -14,7 +14,6 @@ return RectorConfig::configure()
         '*.blade.php',
         __DIR__.'/src/Components/Footer/View/Components/Footer.php',
         __DIR__.'/src/Components/Grid/View/Components/Grid.php',
-        __DIR__.'/src/Components/Header/View/Components/Header.php',
         __DIR__.'/src/Components/Hero/View/Components/Hero.php',
         __DIR__.'/src/Components/Image/View/Components/Image.php',
         __DIR__.'/src/Components/Subcopy/View/Components/Subcopy.php',
