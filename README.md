@@ -46,7 +46,7 @@ out keep their defaults.
 | primary_text | Button text.                                                            | `#ffffff`                   |
 | text         | Text of the email.                                                      | `#000000`                   |
 | background   | Layout background.                                                      | `#f2f2f2`                   |
-| surface      | Table background and the inside of outlined buttons.                    | `#ffffff`                   |
+| surface      | Table and panel background, and the inside of outlined buttons.         | `#ffffff`                   |
 | muted        | Table header and disabled button background.                            | `#eae9e9`                   |
 | border       | Lines between table rows.                                               | `#dcdbdb`                   |
 | font         | Font family of every component, followed by `sans-serif`.               | The reader's own font       |
@@ -120,37 +120,43 @@ nothing to set up, and no other client is affected. A few things differ there:
 - Web fonts don't show. Text uses the first font in the theme's `font` that Windows has, or Arial, so list one after the
   web font, e.g. `Roboto, Verdana`.
 
-### Markdown emails
+### Markdown emails and notifications
 
-Laravel's [Markdown](https://laravel.com/docs/9.x/mail#markdown-mailables) emails don't use the components. To give them
-similar styles, publish the `mail-components` theme with:
+Laravel's [Markdown emails](https://laravel.com/docs/mail#markdown-mailables) and
+[notifications](https://laravel.com/docs/notifications#mail-notifications), such as password reset and email
+verification, can look like the components too. Set their theme in your `.env` file, and there is nothing to publish:
 
-    php artisan vendor:publish --provider="Bjnstnkvc\MailComponents\MailComponentsServiceProvider" --tag=mail-styles
-
-This will publish a `mail-components.css` to `resources/views/vendor/mail/html/themes` directory. Then set the
-Mailable `theme` property to `mail-components`.
-
-```php
-/**
- * Create a new message instance.
- */
-public function __construct()
-{
-    $this->theme = 'mail-components';
-}
+```dotenv
+MAIL_MARKDOWN_THEME=mail-components::theme
 ```
 
-or set `theme` property to `mail-components` in your `config/mail.php` file:
+If your `config/mail.php` file has a `markdown` section of its own, set its `theme` there instead:
 
 ```php
-    'markdown' => [
-        'theme' => 'mail-components',
-
-        'paths' => [
-            resource_path('views/vendor/mail'),
-        ],
-    ],
+'markdown' => [
+    'theme' => 'mail-components::theme',
+],
 ```
+
+To style a single email only, set the theme on the Mailable, or with the `theme` method on a notification's
+`MailMessage`:
+
+```php
+public $theme = 'mail-components::theme';
+```
+
+The theme uses the same settings as the components, so your colors, font, corner radius, button size and dark mode apply
+everywhere. Buttons accept every button color of the theme by name, and the same `-t` ending for an outline:
+
+```blade
+<x-mail::button url="https://example.com" color="blue-t">
+Open
+</x-mail::button>
+```
+
+Without a `color` they follow the Button component's default, while `success` is green and `error` is red. Panels use
+the theme's `surface` and `border` colors. Classic Outlook shows these buttons with square corners and only as wide as
+their text.
 
 ### Mail Components
 
