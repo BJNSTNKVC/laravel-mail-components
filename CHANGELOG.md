@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Layout component.
 - A docs page for the Spacer component.
 - A docs page for the Content component.
+- A docs page for the Button component.
 
 ### Changed
 

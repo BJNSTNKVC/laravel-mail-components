@@ -567,62 +567,12 @@ property and set it to `false`.
 
 #### Button
 
-List of all properties Button component accepts is as follows:
-
-| Property   | Description                                                       |
-|------------|-------------------------------------------------------------------|
-| url        | Button link.                                                      |
-| title      | Button title.                                                     |
-| width      | Button width (defaults to `200`).                                 |
-| height     | Button height (defaults to `40`).                                 |
-| color      | Button color (defaults to `primary`).                             |
-| text-color | Button text color (defaults to the one that goes with the color). |
-| radius     | Corner radius in pixels (defaults to the theme's `radius`).       |
-
-In order to render the component, use the following syntax:
-
 ```blade
-<x-email::button />
+<x-email::button url="https://example.com" color="blue">Open</x-email::button>
 ```
 
-If your Button is containing simple text/title, you can pass is as a property using the following syntax:
-
-```blade
-<x-email::button title="Button"/>
-```
-
-However, if you'd like to inject more complex HTML, use the
-standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
-
-```blade
-<x-email::button>
-    <em>Button</em>
-</x-email::button>
-```
-
-The `color` property accepts `primary`, `black`, `white`, `grey`, `blue`, `green`, `yellow`, `brown`, `orange`, `red`,
-`pink`, `purple` and `disabled`. Add `-t` to a name for an outlined button, such as `blue-t`. Its text has the color
-of the outline, unless that is too pale to read, as with `yellow-t`. Change these colors or add your own in the
-[theme](#theme):
-
-```php
-'theme' => [
-    'buttons' => [
-        'accent' => ['background' => '#be185d', 'text' => '#ffffff'],
-    ],
-],
-```
-
-```blade
-<x-email::button url="https://example.com" color="accent-t">Button</x-email::button>
-```
-
-For a color used only once, pass it directly. Its text takes the theme's `primary_text`, or black or white when that is
-hard to read on the color. Set `text-color` to choose another:
-
-```blade
-<x-email::button url="https://example.com" color="#fde68a" text-color="#78350f">Button</x-email::button>
-```
+A link that looks like a button in every client, in one of the theme's colors or a color of your own. Add `-t` to a name
+for an outline, such as `blue-t`. See the [Button docs](src/Components/Button/docs/README.md) for everything it does.
 
 #### Spacer
 
@@ -822,8 +772,8 @@ now, our email looks as follows:
 
 
 - **button** - *Array containing Mail Components Button settings.*
-    - **width** - *Button width (defaults to `200`).*
-    - **height** - *Button height (defaults to `40`).*
+    - **width** - *Button width in pixels (defaults to `200`).*
+    - **height** - *Button height in pixels (defaults to `40`).*
     - **color** - *Button color (defaults to the theme's `primary`).*
 
 
