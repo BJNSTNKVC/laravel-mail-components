@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bjnstnkvc\MailComponents\Components\Hero\Tests\Feature;
+
+use Bjnstnkvc\MailComponents\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Test;
+
+class HeroTest extends TestCase
+{
+    #[Test]
+    public function it_renders_a_hero(): void
+    {
+        $this->blade('<x-mail::hero />')
+            ->assertSee('class="hero"', false)
+            ->assertSee('height="400"', false)
+            ->assertDontSee('hero__title', false)
+            ->assertDontSee('hero__subtitle', false)
+            ->assertDontSee('hero__button', false);
+    }
+
+    #[Test]
+    public function it_renders_a_custom_background(): void
+    {
+        $this->blade('<x-mail::hero background="#ffffff" />')
+            ->assertSee('background-color: #ffffff;', false);
+    }
+
+    #[Test]
+    public function it_renders_a_custom_height(): void
+    {
+        $this->blade('<x-mail::hero height="300" />')->assertSee('height="300"', false);
+    }
+
+    #[Test]
+    public function it_renders_text_as_a_heading_paragraph_and_button(): void
+    {
+        $this->blade('<x-mail::hero title="Welcome" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />')
+            ->assertSee('<h1>Welcome</h1>', false)
+            ->assertSee('<p>Lorem ipsum</p>', false)
+            ->assertSee('href="https://example.com"', false)
+            ->assertSee('Open');
+    }
+
+    #[Test]
+    public function it_renders_slots_as_they_are(): void
+    {
+        $this->blade(<<<'BLADE'
+            <x-mail::hero>
+                <x-slot:title><h2>Welcome</h2></x-slot:title>
+                <x-slot:subtitle><em>Lorem ipsum</em></x-slot:subtitle>
+                <x-slot:button><a href="https://example.com">Open</a></x-slot:button>
+            </x-mail::hero>
+            BLADE)
+            ->assertSee('<h2>Welcome</h2>', false)
+            ->assertDontSee('<h1>', false)
+            ->assertSee('<em>Lorem ipsum</em>', false)
+            ->assertDontSee('<p>', false)
+            ->assertSee('<a href="https://example.com">Open</a>', false);
+    }
+}

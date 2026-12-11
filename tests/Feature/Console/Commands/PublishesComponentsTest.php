@@ -27,7 +27,7 @@ class PublishesComponentsTest extends TestCase
             $this->assertStringContainsString('use App\View\Components\Form\\'.$name.';', $this->publishedConfig());
         }
 
-        $this->assertStringNotContainsString('Bjnstnkvc\MailComponents\View\Components', $this->publishedConfig());
+        $this->assertStringNotContainsString('Bjnstnkvc\MailComponents\Components', $this->publishedConfig());
     }
 
     #[Test]
@@ -42,7 +42,7 @@ class PublishesComponentsTest extends TestCase
         $this->assertFileExists($this->publisher->publishView('new-line'));
         $this->assertFileDoesNotExist($this->publisher->publishClass('Footer'));
         $this->assertStringContainsString('use App\View\Components\Form\NewLine;', $this->publishedConfig());
-        $this->assertStringContainsString('use Bjnstnkvc\MailComponents\View\Components\Mail\Footer;', $this->publishedConfig());
+        $this->assertStringContainsString('use Bjnstnkvc\MailComponents\Components\Footer\View\Components\Footer;', $this->publishedConfig());
     }
 
     #[Test]

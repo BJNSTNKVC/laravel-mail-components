@@ -23,7 +23,7 @@ class MailComponentsServiceProviderTest extends TestCase
     public function it_loads_every_component_view(): void
     {
         foreach (array_keys($this->components()) as $alias) {
-            $this->assertTrue(View::exists('mail-components::mail.'.$alias), sprintf('View [%s] was not found.', $alias));
+            $this->assertTrue(View::exists('mail-components::'.$alias), sprintf('View [%s] was not found.', $alias));
         }
     }
 
