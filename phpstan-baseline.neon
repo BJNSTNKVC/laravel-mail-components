@@ -55,12 +55,6 @@ parameters:
 			path: src/Components/Button/View/Components/Button.php
 
 		-
-			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Content\\View\\Components\\Content\:\:__construct\(\) has parameter \$background with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Content/View/Components/Content.php
-
-		-
 			message: '#^Method Bjnstnkvc\\MailComponents\\Components\\Footer\\View\\Components\\Footer\:\:__construct\(\) has parameter \$address with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

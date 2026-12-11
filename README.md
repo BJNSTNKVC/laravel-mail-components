@@ -313,22 +313,15 @@ If you'd like to add additional content to the header, use the following syntax:
 
 #### Content
 
-Content component creates a boilerplate HTML structure suitable for any injected content outside of other Mail
-components.
-
-List of all properties Footer component accepts is as follows:
-
-| Property   | Description               |
-|------------|---------------------------|
-| background | Content Background color. |
-
-In order to render the component, use the following syntax:
-
 ```blade
-<x-email::content>
-    ...
+<x-email::content background="surface">
+    <h1>Hello John Doe!</h1>
+    <p>Lorem ipsum dolor sit amet.</p>
 </x-email::content>
 ```
+
+A section for text and HTML of your own, which centers it, keeps space around it and can have a background.
+See the [Content docs](src/Components/Content/docs/README.md) for everything it does.
 
 #### Grid
 
@@ -798,7 +791,7 @@ now, our email looks as follows:
 
 
 - **content** - *Array containing Mail Components Content settings.*
-    - **background** - *Content Component background color.*
+    - **background** - *Content background color.*
 
 
 - **grid** - *Array containing Mail Components Grid settings.*

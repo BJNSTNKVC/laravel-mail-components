@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `preview` attribute for the Layout component sets the preview text inboxes show next to the subject.
 - A docs page for the Layout component.
 - A docs page for the Spacer component.
+- A docs page for the Content component.
 
 ### Changed
 
@@ -68,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
 - The Layout component's `font` accepts a `<link>` tag, instead of showing it as text.
 - Wide images and tables no longer stretch the email past the screen on phones.
+- Long links and words in the Content component break instead of running past the edge of the email.
 - In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the Spacer component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.
 - The Spacer component no longer renders two `style` attributes like New Line did, which made browsers drop the one setting its line height.
