@@ -6,6 +6,7 @@ namespace Bjnstnkvc\MailComponents\Components\Spacer\Tests\Feature;
 
 use Bjnstnkvc\MailComponents\Tests\Concerns\SendsEmails;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class SpacerTest extends TestCase
@@ -43,8 +44,26 @@ class SpacerTest extends TestCase
     }
 
     #[Test]
-    public function it_breaks_a_line_of_text(): void
+    #[DataProvider('texts')]
+    public function it_adds_an_empty_line_to_the_text(string $blade): void
     {
-        $this->assertSame("Lorem\nipsum", $this->text('Lorem <x-email::spacer /> ipsum'));
+        $this->assertSame("Lorem\n\nIpsum", $this->text($blade));
+    }
+
+    /**
+     * Content around a Spacer, all reading the same.
+     *
+     * @return array<string, array{string}>
+     */
+    public static function texts(): array
+    {
+        return [
+            'text' => ['Lorem <x-email::spacer /> Ipsum'],
+            'paragraphs' => ['<p>Lorem</p><x-email::spacer /><p>Ipsum</p>'],
+            'components' => ['<x-email::content>Lorem</x-email::content><x-email::spacer /><x-email::content>Ipsum</x-email::content>'],
+            'more than one' => ['Lorem <x-email::spacer /><x-email::spacer height="64" /> Ipsum'],
+            'a line between' => ['Lorem <x-email::spacer height="1" background="border" /> Ipsum'],
+            'at the edges' => ['<x-email::spacer /> Lorem <x-email::spacer /> Ipsum <x-email::spacer />'],
+        ];
     }
 }
