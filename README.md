@@ -4,6 +4,8 @@ A collection of pre-made simple Laravel Blade mail components.
 
 ## Installation & setup
 
+The package needs PHP 8.3 or newer and Laravel 12 or 13.
+
 You can install the package via composer:
 
     composer require bjnstnkvc/mail-components
@@ -704,6 +706,25 @@ Include the browser used by browser tests with:
 Open a shell in the PHP container with:
 
     docker compose exec php sh
+
+Install the PHP dependencies with:
+
+    docker compose exec php composer install
+
+Once they are installed, the PHP container serves a Testbench app on http://localhost:8000, or on the `APP_PORT` set in `.env`. Try components by hand in a playground of your own, kept in `workbench/` and set up in a `testbench.yaml` that takes the place of the committed `testbench.yaml.dist`. Git ignores both, so the playground stays local and never has to match the tests, which bring the emails they need.
+
+Run the tests, the tests with coverage, or the browser tests with:
+
+    docker compose exec php composer test
+    docker compose --profile coverage run --rm coverage composer test:coverage
+    docker compose exec php composer test:browser
+
+Browser tests need the browser container running. Watch them live through noVNC on http://localhost:7900, or on the `SELENIUM_VNC_PORT` set in `.env`.
+
+Test against Laravel 12 or 13 by switching the installed version:
+
+    docker compose exec php composer update --with "laravel/framework:^12.0"
+    docker compose exec php composer update --with "laravel/framework:^13.0"
 
 Stop the containers with:
 

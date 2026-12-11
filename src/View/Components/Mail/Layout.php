@@ -58,7 +58,7 @@ class Layout extends Component
         $this->isMarkdown = $isMarkdown;
 
         if (!file_exists($stylesheet = resource_path('views/vendor/mail/html/themes/mail-components.css'))) {
-            $stylesheet = base_path('vendor/bjnstnkvc/mail-components/src/resources/views/vendor/mail/html/themes/mail-components.css');
+            $stylesheet = dirname(__DIR__, 3) . '/resources/views/vendor/mail/html/themes/mail-components.css';
         }
 
         $this->stylesheet = file_get_contents($stylesheet);

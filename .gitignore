@@ -1,9 +1,15 @@
 /.idea
 /.vscode
 /vendor/
-.phpunit.result.cache
-composer.lock
+/composer.lock
 /.env
 /docker-compose.override.yml
 /.ai/
 /CLAUDE.md
+/testbench.yaml
+/workbench/
+/.phpunit.cache/
+/build/
+/tests/Browser/screenshots/
+/tests/Browser/console/
+/tests/Browser/source/
