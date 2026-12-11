@@ -246,12 +246,13 @@ package never registers them, so those emails keep working as Laravel ships them
 #### Layout
 
 ```blade
-<x-email::layout title="Welcome">
+<x-email::layout title="Welcome" preview="Your account is ready.">
     ...
 </x-email::layout>
 ```
 
-The base of every email, which centers your content in a 600px wide column and sets its background, font and language.
+The base of every email, which centers your content in a 600px wide column and sets its background, font, language and
+the preview text inboxes show next to the subject.
 See the [Layout docs](src/Components/Layout/docs/README.md) for everything it does.
 
 #### Header

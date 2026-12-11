@@ -20,7 +20,7 @@ class AccessibleMailTest extends TestCase
     protected function mail(): string
     {
         return <<<'BLADE'
-            <x-email::layout title="Welcome" :lang="request('lang')">
+            <x-email::layout title="Welcome" preview="Consectetur" :lang="request('lang')">
                 <x-email::header logo="data:image/gif;base64,R0lGODlhAQABAAAAACw=" app-url="https://example.com" />
                 <x-email::hero title="Hello John Doe" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />
                 <x-email::new-line />
@@ -62,6 +62,7 @@ class AccessibleMailTest extends TestCase
             $this->assertNotContains('', $spoken['link']);
             $this->assertNotContains('•', array_map(trim(...), $spoken['StaticText']));
             $this->assertNotContains("\u{A0}", $spoken['StaticText']);
+            $this->assertStringNotContainsString('Consectetur', implode(' ', $spoken['StaticText']));
         });
     }
 

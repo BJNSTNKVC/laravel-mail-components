@@ -22,6 +22,7 @@ class LayoutTest extends TestCase
             <x-email::layout
                 id="column"
                 title="Welcome"
+                :preview="request('preview')"
                 font="<link id='font' href='data:text/css,' rel='stylesheet'>"
                 :background="request('background')"
                 :lang="request('lang')"
@@ -87,6 +88,26 @@ class LayoutTest extends TestCase
         });
     }
 
+    /**
+     * @param  'light'|'dark'  $scheme
+     */
+    #[Test]
+    #[DataProvider('previews')]
+    public function it_hides_its_preview_text_in_the_open_email(int $width, string $scheme): void
+    {
+        $this->browse(function (Browser $browser) use ($width, $scheme): void {
+            $size = 'return [document.documentElement.scrollWidth, document.documentElement.scrollHeight, document.querySelector("#column").getBoundingClientRect().top];';
+
+            $this->scheme($this->viewport($browser, $width), $scheme)->visit('/');
+
+            $expected = $browser->script($size)[0];
+
+            $browser->visit('/?preview=Consectetur')->assertSourceHas('Consectetur')->assertDontSee('Consectetur');
+
+            $this->assertSame($expected, $browser->script($size)[0]);
+        });
+    }
+
     #[Test]
     public function it_loads_a_font_given_as_a_link_tag(): void
     {
@@ -138,6 +159,19 @@ class LayoutTest extends TestCase
             'dark mode' => ['dark', '', ['rgb(18, 18, 18)', 'rgb(18, 18, 18)', 'rgb(242, 242, 242)']],
             'light mode with a background of its own' => ['light', '%23fef3c7', ['rgb(254, 243, 199)', 'rgb(254, 243, 199)', 'rgb(0, 0, 0)']],
             'dark mode with a background of its own' => ['dark', '%23fef3c7', ['rgb(254, 243, 199)', 'rgb(254, 243, 199)', 'rgb(0, 0, 0)']],
+        ];
+    }
+
+    /**
+     * Screen widths and modes an email is read in.
+     *
+     * @return array<string, array{int, 'light'|'dark'}>
+     */
+    public static function previews(): array
+    {
+        return [
+            'desktop in light mode' => [800, 'light'],
+            'phone in dark mode' => [375, 'dark'],
         ];
     }
 

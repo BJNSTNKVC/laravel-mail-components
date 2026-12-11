@@ -147,6 +147,13 @@
         @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
         style="margin: 0; padding: 0; background-color: {{ $background }}; color: {{ $color }};"
     >
+        @if($preview)
+            {{-- The invisible characters keep the content out of a short preview. --}}
+            <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+                {{ $preview }}{!! str_repeat(' &#847;&zwnj;&nbsp;', max(0, 150 - Str::length($preview))) !!}
+            </div>
+        @endif
+
         {{-- Webmail drops the html tag, so the language goes on the content too. --}}
         <div
             role="article"

@@ -69,6 +69,13 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
+    public function it_has_no_preview_text_by_default(): void
+    {
+        $this->assertNull((new Layout)->preview);
+        $this->assertSame('Lorem ipsum', (new Layout(preview: 'Lorem ipsum'))->preview);
+    }
+
+    #[Test]
     #[DataProvider('fonts')]
     public function it_prefers_its_own_font_over_the_config(?string $font, string $expected): void
     {
