@@ -14,7 +14,7 @@ class NewLineTest extends TestCase
     {
         $this->blade('<x-email::new-line />')
             ->assertSee('height="16"', false)
-            ->assertSee('font-size: 16px; line-height: 16px;', false);
+            ->assertSee('mso-line-height-rule: exactly; font-size: 16px; line-height: 16px;', false);
     }
 
     #[Test]

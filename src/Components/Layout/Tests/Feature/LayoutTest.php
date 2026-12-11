@@ -4,18 +4,31 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Layout\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class LayoutTest extends TestCase
 {
+    use ReadsEmailsLikeOutlook;
+
     #[Test]
     public function it_renders_a_layout(): void
     {
         $this->blade('<x-email::layout title="Welcome">Lorem ipsum</x-email::layout>')
             ->assertSee('<title>Welcome</title>', false)
             ->assertSee('Lorem ipsum');
+    }
+
+    #[Test]
+    public function it_keeps_its_width_in_classic_outlook(): void
+    {
+        $html = (string) $this->blade('<x-email::layout>Lorem ipsum</x-email::layout>');
+
+        $this->assertMatchesRegularExpression('/<table[^>]*align="center"\s+width="600"[^>]*>\s*<tr>\s*<td>\s*<table\s+class="wrapper"/', $this->outlook($html));
+        $this->assertStringContainsString('<o:PixelsPerInch>96</o:PixelsPerInch>', $this->outlook($html));
+        $this->assertSame(2, substr_count($this->others($html), '<table'));
     }
 
     #[Test]
@@ -33,6 +46,16 @@ class LayoutTest extends TestCase
         $html = (string) $this->blade('<x-email::layout color="#333333" />');
 
         $this->assertSame(2, substr_count($html, '; color: #333333;'));
+    }
+
+    #[Test]
+    public function it_gives_nested_tables_its_text_color_in_classic_outlook(): void
+    {
+        $html = (string) $this->blade('<x-email::layout color="rgb(51, 51, 51)" />');
+
+        $this->assertMatchesRegularExpression('/table \{[^}]*font-size: 16px;\s+color: #333333;/', $this->outlook($html));
+        $this->assertMatchesRegularExpression('/\.footer__link \{\s+color: #333333 !important;/', $this->outlook($html));
+        $this->assertStringNotContainsString('.footer__link', $this->others($html));
     }
 
     #[Test]
@@ -113,6 +136,15 @@ class LayoutTest extends TestCase
     }
 
     #[Test]
+    public function it_links_no_font_in_classic_outlook(): void
+    {
+        $html = (string) $this->blade('<x-email::layout font="https://example.com/font.css" />');
+
+        $this->assertStringContainsString('<link', $this->others($html));
+        $this->assertStringNotContainsString('<link', $this->outlook($html));
+    }
+
+    #[Test]
     public function it_shares_its_font_family_with_the_components_inside(): void
     {
         $this->blade(<<<'BLADE'
@@ -123,6 +155,16 @@ class LayoutTest extends TestCase
             BLADE)
             ->assertSee('font-family: Georgia, sans-serif;', false)
             ->assertDontSee('BlinkMacSystemFont', false);
+    }
+
+    #[Test]
+    #[DataProvider('outlookFonts')]
+    public function it_replaces_only_fonts_classic_outlook_cannot_show(string $family, string $expected, bool $replaced): void
+    {
+        $html = $this->outlook((string) $this->blade('<x-email::layout :font-family="$family" />', ['family' => $family]));
+
+        $this->assertStringContainsString(sprintf('font-family: %s, sans-serif;', $expected), $html);
+        $this->assertSame($replaced, str_contains($html, sprintf('font-family: %s, sans-serif !important;', $expected)));
     }
 
     #[Test]
@@ -146,7 +188,7 @@ class LayoutTest extends TestCase
     #[Test]
     public function it_keeps_component_styles_out_of_the_head(): void
     {
-        $html = (string) $this->blade('<x-email::layout />');
+        $html = $this->others((string) $this->blade('<x-email::layout />'));
 
         $this->assertStringContainsString('@media', $html);
         $this->assertStringNotContainsString('.button', $html);
@@ -166,6 +208,19 @@ class LayoutTest extends TestCase
             'text color of its own' => ['color="#333333"', 'dark-text-text'],
             'background of its own' => ['background="#fef3c7"', 'dark-keep'],
             'transparent background' => ['background="transparent"', 'dark-text-text'],
+        ];
+    }
+
+    /**
+     * Font families, their Outlook font and whether it replaces them.
+     *
+     * @return array<string, array{string, string, bool}>
+     */
+    public static function outlookFonts(): array
+    {
+        return [
+            'windows font' => ['Georgia', 'Georgia', false],
+            'web font' => ['Roboto, Verdana', 'Verdana', true],
         ];
     }
 

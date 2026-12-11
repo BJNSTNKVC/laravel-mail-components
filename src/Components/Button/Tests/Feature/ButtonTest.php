@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Button\Tests\Feature;
 
+use Bjnstnkvc\MailComponents\Tests\Concerns\ReadsEmailsLikeOutlook;
 use Bjnstnkvc\MailComponents\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class ButtonTest extends TestCase
 {
+    use ReadsEmailsLikeOutlook;
+
     #[Test]
     public function it_renders_a_button(): void
     {
@@ -19,6 +22,38 @@ class ButtonTest extends TestCase
             ->assertSee('width: 200px; height: 40px; background-color: #000000;', false)
             ->assertSee('color: #ffffff; text-decoration: none;', false)
             ->assertSee('Open');
+    }
+
+    #[Test]
+    public function it_renders_a_shape_in_classic_outlook(): void
+    {
+        $html = $this->outlook((string) $this->blade('<x-email::button url="https://example.com" color="red">Open</x-email::button>'));
+
+        $this->assertStringContainsString('fillcolor="#d62d30"', $html);
+        $this->assertStringContainsString('strokecolor="#d62d30"', $html);
+        $this->assertStringContainsString('style="width: 202px; height: 42px;', $html);
+        $this->assertStringContainsString('font-family: Segoe UI, sans-serif; font-size: 16px; font-weight: bold; color: #ffffff;', $html);
+        $this->assertStringNotContainsString('<a', $html);
+        $this->assertSame(1, substr_count($html, 'Open'));
+    }
+
+    #[Test]
+    #[DataProvider('urls')]
+    public function it_links_to_the_same_url_in_classic_outlook(string $url, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::button :url="$url" />', ['url' => $url]);
+
+        $this->assertStringContainsString(sprintf('href="%s"', $expected), $this->outlook($html));
+    }
+
+    #[Test]
+    #[DataProvider('labels')]
+    public function it_keeps_comments_in_the_label_from_showing_the_shape_elsewhere(string $label, string $expected): void
+    {
+        $html = (string) $this->blade('<x-email::button url="https://example.com" :title="$label" />', ['label' => $label]);
+
+        $this->assertStringContainsString($expected, $this->outlook($html));
+        $this->assertSame(1, substr_count($this->others($html), '<td'));
     }
 
     #[Test]
@@ -34,7 +69,8 @@ class ButtonTest extends TestCase
             ->assertSee('width="120"', false)
             ->assertSee('height="50"', false)
             ->assertSee('width: 120px; height: 50px;', false)
-            ->assertSee('padding: 13px 10px;', false);
+            ->assertSee('padding: 13px 10px;', false)
+            ->assertSee('style="width: 122px; height: 52px;', false);
     }
 
     #[Test]
@@ -55,6 +91,26 @@ class ButtonTest extends TestCase
             ->assertSee('class="button"', false)
             ->assertSee('background-color: #4f46e5; border: 2px solid #4f46e5;', false)
             ->assertSee('color: #ffffff; text-decoration: none;', false);
+    }
+
+    #[Test]
+    public function it_renders_a_color_function_as_hex_in_classic_outlook(): void
+    {
+        $this->blade('<x-email::button url="https://example.com" color="hsl(210, 50%, 40%)" text-color="rgb(255, 255, 0)" />')
+            ->assertSee('fillcolor="#336699"', false)
+            ->assertSee('font-weight: bold; color: #ffff00;', false);
+    }
+
+    #[Test]
+    public function it_leaves_a_transparent_shape_empty_in_classic_outlook(): void
+    {
+        config(['mail_components.theme.buttons.clear' => ['background' => 'transparent', 'text' => 'text']]);
+
+        $this->blade('<x-email::button url="https://example.com" color="clear" />')
+            ->assertSee('filled="false"', false)
+            ->assertSee('stroked="false"', false)
+            ->assertDontSee('fillcolor', false)
+            ->assertDontSee('strokecolor', false);
     }
 
     #[Test]
@@ -120,10 +176,11 @@ class ButtonTest extends TestCase
 
     #[Test]
     #[DataProvider('radii')]
-    public function it_renders_a_custom_radius(int|string $radius, string $expected): void
+    public function it_renders_a_custom_radius(int|string $radius, string $expected, string $arc): void
     {
         $this->blade('<x-email::button url="https://example.com" :radius="$radius" />', ['radius' => $radius])
-            ->assertSee(sprintf('border-radius: %s;', $expected), false);
+            ->assertSee(sprintf('border-radius: %s;', $expected), false)
+            ->assertSee(sprintf('arcsize="%s"', $arc), false);
     }
 
     #[Test]
@@ -131,6 +188,33 @@ class ButtonTest extends TestCase
     {
         $this->blade('<x-email::button url="https://example.com" id="open" style="letter-spacing: 1px" />')
             ->assertSeeInOrder(['<a', 'text-decoration: none; letter-spacing: 1px;"', 'id="open"', 'href="https://example.com"'], false);
+    }
+
+    /**
+     * Addresses and how classic Outlook gets them.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function urls(): array
+    {
+        return [
+            'plain' => ['https://example.com?a=1&b=2', 'https://example.com?a=1&amp;b=2'],
+            'escaped' => ['https://example.com?a=1&amp;b=2', 'https://example.com?a=1&amp;b=2'],
+        ];
+    }
+
+    /**
+     * Labels that could end a comment, and what Outlook shows.
+     *
+     * @return array<string, array{string, string}>
+     */
+    public static function labels(): array
+    {
+        return [
+            'comment' => ['Open <!-- now -->', 'Open'],
+            'arrow' => ['Next -->', 'Next --&gt;'],
+            'conditional comment' => ['<!--[if mso]>Hidden<![endif]-->Open', 'Open'],
+        ];
     }
 
     /**
@@ -199,15 +283,16 @@ class ButtonTest extends TestCase
     /**
      * Corner radii and what they render as.
      *
-     * @return array<string, array{int|string, string}>
+     * @return array<string, array{int|string, string, string}>
      */
     public static function radii(): array
     {
         return [
-            'number' => [8, '8px'],
-            'text' => ['8', '8px'],
-            'squared' => [0, '0px'],
-            'squared text' => ['0', '0px'],
+            'number' => [8, '8px', '17%'],
+            'text' => ['8', '8px', '17%'],
+            'squared' => [0, '0px', '0%'],
+            'squared text' => ['0', '0px', '0%'],
+            'round' => [100, '100px', '50%'],
         ];
     }
 }

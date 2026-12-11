@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\Test;
 class RenderedMailTest extends TestCase
 {
     /**
-     * Email with two columns that stack on phones.
+     * Email with two columns, a hero image and a button.
      */
     #[Override]
     protected function mail(): string
@@ -26,6 +26,8 @@ class RenderedMailTest extends TestCase
                     <x-slot:one id="one">Hello John Doe</x-slot:one>
                     <x-slot:two id="two">Lorem ipsum</x-slot:two>
                 </x-email::grid>
+                <x-email::hero background="data:image/gif;base64,R0lGODlhAQABAAAAACw=" title="Welcome" />
+                <x-email::button url="https://example.com"><!-- Label --> Open</x-email::button>
             </x-email::layout>
             BLADE;
     }
@@ -52,6 +54,21 @@ class RenderedMailTest extends TestCase
                 ->assertSeeIn('#two', 'Lorem ipsum');
 
             $this->assertGreaterThan($this->top($browser, '#one'), $this->top($browser, '#two'));
+        });
+    }
+
+    #[Test]
+    public function it_shows_nothing_meant_for_classic_outlook(): void
+    {
+        $this->browse(function (Browser $browser): void {
+            $this->viewport($browser, 800)->visit('/');
+
+            $this->assertSame([0, 'Hello John Doe Lorem ipsum Welcome Open'], $browser->script(<<<'JS'
+                const shapes = [...document.querySelectorAll('*')]
+                    .filter((element) => element.tagName.includes(':') || element.tagName === 'CENTER');
+
+                return [shapes.length, document.body.innerText.replace(/\s+/g, ' ').trim()];
+                JS)[0]);
         });
     }
 

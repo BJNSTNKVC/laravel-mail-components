@@ -9,6 +9,34 @@ use Illuminate\Support\Str;
 class Theme
 {
     /**
+     * Fonts classic Outlook can show, by lower-case name.
+     */
+    private const array OUTLOOK_FONTS = [
+        'arial' => 'Arial',
+        'arial black' => 'Arial Black',
+        'calibri' => 'Calibri',
+        'cambria' => 'Cambria',
+        'candara' => 'Candara',
+        'comic sans ms' => 'Comic Sans MS',
+        'consolas' => 'Consolas',
+        'constantia' => 'Constantia',
+        'corbel' => 'Corbel',
+        'courier new' => 'Courier New',
+        'georgia' => 'Georgia',
+        'impact' => 'Impact',
+        'lucida sans unicode' => 'Lucida Sans Unicode',
+        'palatino linotype' => 'Palatino Linotype',
+        'segoe ui' => 'Segoe UI',
+        'tahoma' => 'Tahoma',
+        'times new roman' => 'Times New Roman',
+        'trebuchet ms' => 'Trebuchet MS',
+        'verdana' => 'Verdana',
+        'monospace' => 'Courier New',
+        'sans-serif' => 'Arial',
+        'serif' => 'Times New Roman',
+    ];
+
+    /**
      * Color behind a theme color name, or the color itself.
      */
     public static function color(mixed $color): string
@@ -91,6 +119,66 @@ class Theme
         );
 
         return ['bg' => $used('bg'), 'text' => $used('text'), 'border' => $used('border')];
+    }
+
+    /**
+     * First font of a family that classic Outlook can show.
+     */
+    public static function outlookFont(string $family): string
+    {
+        foreach (self::fonts($family) as $font) {
+            if (isset(self::OUTLOOK_FONTS[$font])) {
+                return self::OUTLOOK_FONTS[$font];
+            }
+        }
+
+        return 'Arial';
+    }
+
+    /**
+     * Whether classic Outlook needs another font than the first.
+     */
+    public static function replacesFont(string $family): bool
+    {
+        return self::fonts($family)[0] !== Str::lower(self::outlookFont($family));
+    }
+
+    /**
+     * Color as the hex value classic Outlook's shapes need.
+     */
+    public static function hex(string $color): string
+    {
+        if (preg_match('/^#([\da-f])([\da-f])([\da-f])$/i', $color, $digits)) {
+            return "#$digits[1]$digits[1]$digits[2]$digits[2]$digits[3]$digits[3]";
+        }
+
+        if (! preg_match('/^(rgb|hsl)a?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%?[\s,]+([\d.]+)%?/i', $color, $parts)) {
+            return $color;
+        }
+
+        $values = array_map(floatval(...), array_slice($parts, 2));
+
+        if (Str::lower($parts[1]) === 'hsl') {
+            [$hue, $saturation, $lightness] = [$values[0], $values[1] / 100, $values[2] / 100];
+
+            $values = array_map(function (int $offset) use ($hue, $saturation, $lightness): float {
+                $position = fmod($offset + $hue / 30, 12);
+
+                return 255 * ($lightness - $saturation * min($lightness, 1 - $lightness) * max(-1, min($position - 3, 9 - $position, 1)));
+            }, [0, 8, 4]);
+        }
+
+        return vsprintf('#%02x%02x%02x', array_map(fn (float $value): int => (int) round(min(255, $value)), $values));
+    }
+
+    /**
+     * Names in a font family, in lower case.
+     *
+     * @return non-empty-list<string>
+     */
+    private static function fonts(string $family): array
+    {
+        return array_map(fn (string $font): string => Str::lower(trim($font, " \n\t\"'")), explode(',', $family));
     }
 
     /**

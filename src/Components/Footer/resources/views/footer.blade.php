@@ -23,6 +23,7 @@
                 @if($email)
                     <x-mail-components::content>
                         <a
+                            class="footer__link"
                             href="mailto:{{ $email }}"
                             style="color: inherit; text-decoration: none;"
                         >{{ $email }}</a>
@@ -32,6 +33,7 @@
                 @if($address || $city || $zip || $state || $phone)
                     <x-mail-components::content>
                         <a
+                            class="footer__link"
                             href="{{ $mapUrl }}"
                             style="color: inherit; text-decoration: none;"
                         >{{ $fullAddress }}</a>
@@ -41,6 +43,7 @@
                                 •
                             @endif
                             <a
+                                class="footer__link"
                                 href="tel:{{ preg_replace('/[^[:digit:]]/', '', $phone) }}"
                                 style="color: inherit; text-decoration: none;"
                             >{{ $phone }}</a>

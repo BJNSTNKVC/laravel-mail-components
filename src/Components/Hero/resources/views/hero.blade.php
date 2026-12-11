@@ -1,16 +1,17 @@
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
 @aware(['fontFamily' => config('mail_components.theme.font')])
 
-@php($image = Str::contains($background, [':', '//']))
+@php($behind = Theme::color(config('mail_components.layout.background')))
 
 <table
-    @class(['hero', 'hero--image' => $image, $dark => $dark])
+    @class(['hero', 'hero--image' => $heroImage, $dark => $dark])
     role="presentation"
     width="100%"
     height="{{ $height }}"
     cellpadding="0"
     cellspacing="0"
     border="0"
-    @if($image)
+    @if($heroImage)
         background="{{ $background }}"
         style="width: 100%; table-layout: fixed; height: {{ $height }}px; background-image: url('{{ $background }}'); background-position: center; background-size: cover; font-size: 16px;"
     @else
@@ -19,7 +20,48 @@
     @endif
 >
     <tr>
-        <td align="center" valign="middle">
+        <td
+            align="center"
+            valign="middle"
+            height="{{ $height }}"
+        >
+            @if($heroImage)
+                <!--[if mso]>
+                <v:rect
+                    xmlns:v="urn:schemas-microsoft-com:vml"
+                    fill="true"
+                    stroke="false"
+                    style="width: 600px; height: {{ $height }}px;"
+                >
+                <v:fill
+                    type="frame"
+                    size="1,1"
+                    aspect="atleast"
+                    origin="0,0"
+                    position="0,0"
+                    src="{{ $background }}"
+                    color="{{ $behind === 'transparent' ? '#ffffff' : Theme::hex($behind) }}"
+                />
+                <v:textbox
+                    inset="0,0,0,0"
+                    style="mso-fit-shape-to-text: true;"
+                >
+                <table
+                    role="presentation"
+                    width="600"
+                    cellpadding="0"
+                    cellspacing="0"
+                    border="0"
+                >
+                <tr>
+                <td
+                    align="center"
+                    valign="middle"
+                    height="{{ $height }}"
+                >
+                <![endif]-->
+            @endif
+
             <x-mail-components::new-line />
 
             <table
@@ -95,6 +137,16 @@
             </table>
 
             <x-mail-components::new-line />
+
+            @if($heroImage)
+                <!--[if mso]>
+                </td>
+                </tr>
+                </table>
+                </v:textbox>
+                </v:rect>
+                <![endif]-->
+            @endif
         </td>
     </tr>
 </table>

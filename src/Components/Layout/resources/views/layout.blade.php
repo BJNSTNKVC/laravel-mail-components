@@ -2,9 +2,14 @@
 
 @php($palette = Theme::palette())
 @php($used = Theme::used("$dark $darkText $slot"))
+@php($outlookFont = Theme::outlookFont($fontFamily))
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html lang="en">
+<html
+    lang="en"
+    xmlns:v="urn:schemas-microsoft-com:vml"
+    xmlns:o="urn:schemas-microsoft-com:office:office"
+>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,10 +23,14 @@
         <title>{{ $title }}</title>
 
         <!-- Email Fonts -->
-        @if(Str::contains($font, '<link'))
-            {{ $font }}
-        @elseif($font)
-            <link href="{{ $font }}" rel="stylesheet">
+        @if($font)
+            <!--[if !mso]><!-->
+            @if(Str::contains($font, '<link'))
+                {{ $font }}
+            @else
+                <link href="{{ $font }}" rel="stylesheet">
+            @endif
+            <!--<![endif]-->
         @endif
 
         {{ $head }}
@@ -102,6 +111,33 @@
                 [data-ogsc] .hero--image { color: {{ $color }} !important; }
             @endif
         </style>
+
+        <!-- Classic Outlook -->
+        <!--[if mso]>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+        <style type="text/css">
+            table {
+                font-family: {{ $outlookFont }}, sans-serif;
+                font-size: 16px;
+                color: {{ Theme::hex($color) }};
+            }
+
+            .footer__link {
+                color: {{ Theme::hex($color) }} !important;
+            }
+
+            @if(Theme::replacesFont($fontFamily))
+                td, th, a {
+                    font-family: {{ $outlookFont }}, sans-serif !important;
+                }
+            @endif
+        </style>
+        <![endif]-->
     </head>
     <body
         @if($dark) class="{{ $dark }}" @endif
@@ -120,6 +156,18 @@
         >
             <tr>
                 <td align="center" valign="top">
+                    <!--[if mso]>
+                    <table
+                        role="presentation"
+                        align="center"
+                        width="600"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                    >
+                    <tr>
+                    <td>
+                    <![endif]-->
                     <table
                         {{ $attributes->merge([
                             'class' => 'wrapper',
@@ -142,6 +190,11 @@
                             </td>
                         </tr>
                     </table>
+                    <!--[if mso]>
+                    </td>
+                    </tr>
+                    </table>
+                    <![endif]-->
                 </td>
             </tr>
         </table>

@@ -1,4 +1,7 @@
-@aware(['fontFamily' => config('mail_components.theme.font')])
+@use('Bjnstnkvc\MailComponents\Helpers\Theme')
+@aware(['fontFamily' => config('mail_components.theme.font'), 'heroImage' => false])
+
+@php($label = $slot != '' ? $slot : $title)
 
 <table
     role="presentation"
@@ -8,6 +11,29 @@
     style="border-collapse: separate;"
 >
     <tr>
+        {{-- Classic Outlook can't show a shape inside another, such as the one behind a Hero's image. --}}
+        @unless($heroImage)
+            <!--[if mso]>
+            <td align="center" valign="middle">
+            <v:roundrect
+                xmlns:v="urn:schemas-microsoft-com:vml"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                href="{!! e($url, false) !!}"
+                arcsize="{{ $arc }}%"
+                @if($background === 'transparent') filled="false" @else fillcolor="{{ Theme::hex($background) }}" @endif
+                @if($border === 'transparent') stroked="false" @else strokecolor="{{ Theme::hex($border) }}" @endif
+                strokeweight="2px"
+                style="width: {{ (int) $width + 2 }}px; height: {{ (int) $height + 2 }}px; v-text-anchor: middle;"
+            >
+            <w:anchorlock/>
+            <center style="font-family: {{ Theme::outlookFont($fontFamily) }}, sans-serif; font-size: 16px; font-weight: bold; color: {{ Theme::hex($text) }};">
+                {!! str_replace('-->', '--&gt;', preg_replace('/<!--.*?-->/s', '', (string) $label)) !!}
+            </center>
+            </v:roundrect>
+            </td>
+            <![endif]-->
+            <!--[if !mso]><!-->
+        @endunless
         <td
             @if($dark) class="{{ $dark }}" @endif
             align="center"
@@ -26,8 +52,11 @@
                 rel="noopener"
                 target="_blank"
             >
-                {!! $slot != '' ? $slot : $title !!}
+                {!! $label !!}
             </a>
         </td>
+        @unless($heroImage)
+            <!--<![endif]-->
+        @endunless
     </tr>
 </table>

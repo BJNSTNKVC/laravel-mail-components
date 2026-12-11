@@ -66,6 +66,11 @@ class Button extends Component
     public int $radius;
 
     /**
+     * Corner radius in classic Outlook, in percent.
+     */
+    public int $arc;
+
+    /**
      * Create a new component instance.
      *
      * @return void
@@ -108,6 +113,13 @@ class Button extends Component
         $corners = $radius ?? config('mail_components.theme.radius');
 
         $this->radius = (int) $corners;
+
+        // Outlook measures the radius in the middle of the border, against the shorter side.
+        /** @var array{int|string, int|string} $size */
+        $size = [$this->width, $this->height];
+        $side = max(0, min(array_map(intval(...), $size))) + 2;
+
+        $this->arc = (int) min(50, round(max(0, $this->radius - 1) / $side * 100));
     }
 
     /**
