@@ -1,7 +1,7 @@
 @use('Bjnstnkvc\MailComponents\Helpers\Theme')
 @aware(['fontFamily' => config('mail_components.theme.font'), 'heroImage' => false])
 
-@php($label = $slot != '' ? $slot : $title)
+@php($label = $slot->hasActualContent() ? (string) $slot : e($title, false))
 
 <table
     role="presentation"
@@ -23,11 +23,11 @@
                 @if($background === 'transparent') filled="false" @else fillcolor="{{ Theme::hex($background) }}" @endif
                 @if($border === 'transparent') stroked="false" @else strokecolor="{{ Theme::hex($border) }}" @endif
                 strokeweight="2px"
-                style="width: {{ (int) $width + 2 }}px; height: {{ (int) $height + 2 }}px; v-text-anchor: middle;"
+                style="width: {{ $width + 2 }}px; height: {{ $height + 2 }}px; v-text-anchor: middle;"
             >
             <w:anchorlock/>
             <center style="font-family: {{ Theme::outlookFont($fontFamily) }}, sans-serif; font-size: 16px; font-weight: bold; color: {{ Theme::hex($text) }};">
-                {!! str_replace('-->', '--&gt;', preg_replace('/<!--.*?-->/s', '', (string) $label)) !!}
+                {!! str_replace('-->', '--&gt;', preg_replace('/<!--.*?-->/s', '', $label)) !!}
             </center>
             </v:roundrect>
             </td>
@@ -46,11 +46,11 @@
             <a
                 {{ $attributes->merge([
                     'class' => trim((Str::contains($color, ['#', '(']) ? 'button' : "button btn-$color")." $darkText"),
-                    'style' => 'display: block; padding: '.max(0, ((int) $height - 24) / 2)."px 10px; font-family: $fontFamily, sans-serif; font-size: 16px; font-weight: 700; line-height: 24px; color: $text; text-decoration: none;",
+                    'style' => 'display: block; padding: '.max(0, ($height - 24) / 2)."px 10px; font-family: $fontFamily, sans-serif; font-size: 16px; font-weight: 700; line-height: 24px; color: $text; text-decoration: none; word-break: normal;",
+                    'rel' => 'noopener',
+                    'target' => '_blank',
                 ]) }}
-                href="{!! $url !!}"
-                rel="noopener"
-                target="_blank"
+                href="{!! e($url, false) !!}"
             >
                 {!! $label !!}
             </a>

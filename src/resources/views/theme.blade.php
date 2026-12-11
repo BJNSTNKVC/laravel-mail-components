@@ -121,9 +121,9 @@ td.header .logo {
 
 /* Classic Outlook ignores padding on links, so thick borders give filled buttons their size. */
 @foreach(MarkdownTheme::buttons() as $name => $button)
-@php($padding = max(0, ((int) $button->height - 24) / 2))
+@php($padding = max(0, ($button->height - 24) / 2))
 .action .button-{{ $name }} {
-    min-width: {{ (int) $button->width + 4 }}px;
+    min-width: {{ $button->width + 4 }}px;
     background-color: {{ $button->background }};
     border: 2px solid {{ $button->border }};
 @if($button->background === $button->border)

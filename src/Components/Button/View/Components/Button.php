@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\MailComponents\Components\Button\View\Components;
 
 use Bjnstnkvc\MailComponents\Helpers\Theme;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -11,84 +12,61 @@ use Illuminate\View\Component;
 class Button extends Component
 {
     /**
-     * @var string Button link.
-     */
-    public $url;
-
-    /**
-     * @var string Button title.
-     */
-    public $title;
-
-    /**
-     * @var string Button width.
-     */
-    public $width;
-
-    /**
-     * @var string Button height.
-     */
-    public $height;
-
-    /**
-     * @var string Button color.
-     */
-    public $color;
-
-    /**
      * Text color.
      */
-    public string $text;
+    public readonly string $text;
 
     /**
      * Background color.
      */
-    public string $background;
+    public readonly string $background;
 
     /**
      * Border color.
      */
-    public string $border;
+    public readonly string $border;
 
     /**
      * Classes for the background and border in dark mode.
      */
-    public string $dark = '';
+    public readonly string $dark;
 
     /**
      * Class for the text in dark mode.
      */
-    public string $darkText = '';
-
-    /**
-     * Corner radius in pixels.
-     */
-    public int $radius;
+    public readonly string $darkText;
 
     /**
      * Corner radius in classic Outlook, in percent.
      */
-    public int $arc;
+    public readonly int $arc;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($url, $title = null, $width = null, $height = null, $color = null, ?string $textColor = null, int|string|null $radius = null)
-    {
-        $this->url = $url;
-        $this->title = $title;
-        $this->width = $width ?: config('mail_components.button.width');
-        $this->height = $height ?: config('mail_components.button.height');
+    public function __construct(
+        /** Address the button opens. */
+        public readonly string $url,
+        /** Label of a button without a slot. */
+        public readonly ?string $title = null,
+        /** Width inside the border in pixels. */
+        public ?int $width = null,
+        /** Height inside the border in pixels. */
+        public ?int $height = null,
+        /** Name of a button color, or a CSS color. */
+        public ?string $color = null,
+        /** Text color, or the name of a theme color. */
+        public readonly ?string $textColor = null,
+        /** Corner radius in pixels. */
+        public ?int $radius = null,
+    ) {
+        $this->width = $width ?: config()->integer('mail_components.button.width', 200);
+        $this->height = $height ?: config()->integer('mail_components.button.height', 40);
+        $this->color = $color ?: config()->string('mail_components.button.color', 'primary');
+        $this->radius = $radius ?? config()->integer('mail_components.theme.radius', 24);
 
-        /** @var string $color */
-        $color = $color ?: config('mail_components.button.color');
-
-        $this->color = $color;
-
-        $name = Str::chopEnd($color, '-t');
-        $outlined = Str::endsWith($color, '-t');
+        $name = Str::chopEnd($this->color, '-t');
+        $outlined = Str::endsWith($this->color, '-t');
 
         [$background, $label] = $this->colors($name);
 
@@ -100,26 +78,17 @@ class Button extends Component
             [$background, $label] = ["buttons.$name.background", "buttons.$name.text"];
         }
 
+        $border = Theme::dark('border', $background);
+
         // A button without a dark version keeps all of its colors, so its text stays readable.
-        if ($border = Theme::dark('border', $background)) {
-            $this->dark = Theme::dark('bg', $outlined ? 'surface' : $background).' '.$border;
-            $this->darkText = Theme::dark('text', $textColor)
-                ?: Theme::dark('text', $outlined ? Theme::readable([$background, $label, 'text'], 'surface', true) : $label)
-                ?: Theme::dark('text', $background.'_text')
-                ?: Theme::dark('text', 'text');
-        }
-
-        /** @var int|string $corners */
-        $corners = $radius ?? config('mail_components.theme.radius');
-
-        $this->radius = (int) $corners;
+        $this->dark = $border === '' ? '' : Theme::dark('bg', $outlined ? 'surface' : $background).' '.$border;
+        $this->darkText = $border === '' ? '' : (Theme::dark('text', $textColor)
+            ?: Theme::dark('text', $outlined ? Theme::readable([$background, $label, 'text'], 'surface', true) : $label)
+            ?: Theme::dark('text', $background.'_text')
+            ?: Theme::dark('text', 'text'));
 
         // Outlook measures the radius in the middle of the border, against the shorter side.
-        /** @var array{int|string, int|string} $size */
-        $size = [$this->width, $this->height];
-        $side = max(0, min(array_map(intval(...), $size))) + 2;
-
-        $this->arc = (int) min(50, round(max(0, $this->radius - 1) / $side * 100));
+        $this->arc = (int) min(50, round(max(0, $this->radius - 1) / (min($this->width, $this->height) + 2) * 100));
     }
 
     /**
@@ -142,11 +111,9 @@ class Button extends Component
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('mail-components::button');
     }
