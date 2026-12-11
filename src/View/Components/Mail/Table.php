@@ -46,20 +46,16 @@ class Table extends Component
      */
     public function __construct($background = null, $headerBackground = null, $rowIndex = false, $model = null, $headers = null, $columns = null)
     {
-        $this->background       = $background ?: config('mail_components.table.background');
+        $this->background = $background ?: config('mail_components.table.background');
         $this->headerBackground = $headerBackground ?: config('mail_components.table.header_background');
-        $this->rowIndex         = filter_var($rowIndex ?: config('mail_components.table.row_index'), FILTER_VALIDATE_BOOLEAN);
-        $this->model            = $model;
-        $this->columns          = $this->model ?: $this->toArray($columns);
-        $this->headers          = $this->model ? $this->getModelColumns() : $this->toArray($headers);
+        $this->rowIndex = filter_var($rowIndex ?: config('mail_components.table.row_index'), FILTER_VALIDATE_BOOLEAN);
+        $this->model = $model;
+        $this->columns = $this->model ?: $this->toArray($columns);
+        $this->headers = $this->model ? $this->getModelColumns() : $this->toArray($headers);
     }
 
     /**
      * Convert String values to array.
-     *
-     * @param $values
-     *
-     * @return array
      */
     protected function toArray($values): array
     {
@@ -75,7 +71,7 @@ class Table extends Component
                 $exploded = Str::of($value)->explode(':');
 
                 if (Str::contains($exploded->last(), '|')) {
-                    $preparedValues[$exploded->first()] = Str::of($exploded->last())->explode('|');;
+                    $preparedValues[$exploded->first()] = Str::of($exploded->last())->explode('|');
                 } else {
                     $preparedValues[$exploded->first()] = $exploded->last();
                 }
@@ -89,8 +85,6 @@ class Table extends Component
 
     /**
      * Get Model column names.
-     *
-     * @return array
      */
     public function getModelColumns(): array
     {

@@ -40,11 +40,11 @@ class Button extends Component
      */
     public function __construct($url, $title = null, $width = null, $height = null, $color = null)
     {
-        $this->url    = $url;
-        $this->title  = $title;
-        $this->width  = $width ?: config('mail_components.button.width');
+        $this->url = $url;
+        $this->title = $title;
+        $this->width = $width ?: config('mail_components.button.width');
         $this->height = $height ?: config('mail_components.button.height');
-        $this->color  = $color ?: config('mail_components.button.color');
+        $this->color = $color ?: config('mail_components.button.color');
     }
 
     /**

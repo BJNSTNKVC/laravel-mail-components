@@ -70,28 +70,21 @@ class Footer extends Component
      */
     public function __construct($email = null, $country = null, $state = null, $city = null, $address = null, $zip = null, $phone = null, $show = null, $showCopyright = null)
     {
-        $this->email         = $email ?: config('mail_components.footer.email');
-        $this->country       = $country ?: config('mail_components.footer.country');
-        $this->state         = $state ?: config('mail_components.footer.state');
-        $this->city          = $city ?: config('mail_components.footer.city');
-        $this->address       = $address ?: config('mail_components.footer.address');
-        $this->zip           = $zip ?: config('mail_components.footer.zip');
-        $this->phone         = $phone ?: config('mail_components.footer.phone');
-        $this->show          = filter_var($show ?: config('mail_components.footer.show'), FILTER_VALIDATE_BOOLEAN);
+        $this->email = $email ?: config('mail_components.footer.email');
+        $this->country = $country ?: config('mail_components.footer.country');
+        $this->state = $state ?: config('mail_components.footer.state');
+        $this->city = $city ?: config('mail_components.footer.city');
+        $this->address = $address ?: config('mail_components.footer.address');
+        $this->zip = $zip ?: config('mail_components.footer.zip');
+        $this->phone = $phone ?: config('mail_components.footer.phone');
+        $this->show = filter_var($show ?: config('mail_components.footer.show'), FILTER_VALIDATE_BOOLEAN);
         $this->showCopyright = filter_var($showCopyright ?: config('mail_components.footer.show_copyright'), FILTER_VALIDATE_BOOLEAN);
-        $this->fullAddress   = $this->getFullAddress($this->address, $this->city, $this->zip, $this->state);
-        $this->mapUrl        = $this->getMapUrl($this->address, $this->city, $this->zip);
+        $this->fullAddress = $this->getFullAddress($this->address, $this->city, $this->zip, $this->state);
+        $this->mapUrl = $this->getMapUrl($this->address, $this->city, $this->zip);
     }
 
     /**
      * Get the full address.
-     *
-     * @param string|null $address
-     * @param string|null $city
-     * @param string|null $zip
-     * @param string|null $state
-     *
-     * @return string
      */
     private function getFullAddress(?string $address = null, ?string $city = null, ?string $zip = null, ?string $state = null): string
     {
@@ -100,16 +93,10 @@ class Footer extends Component
 
     /**
      * Get the Google Map URL.
-     *
-     * @param string|null $address
-     * @param string|null $city
-     * @param string|null $zip
-     *
-     * @return string
      */
     private function getMapUrl(?string $address = null, ?string $city = null, ?string $zip = null): string
     {
-        return 'https://www.google.com/maps/place/' . collect(func_get_args())->filter()->implode(', ');
+        return 'https://www.google.com/maps/place/'.collect(func_get_args())->filter()->implode(', ');
     }
 
     /**

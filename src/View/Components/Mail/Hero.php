@@ -46,11 +46,11 @@ class Hero extends Component
     public function __construct($background = null, $height = null, $subtitle = null, $title = null, $button = null, $buttonUrl = null)
     {
         $this->background = $background ?: config('mail_components.hero.background');
-        $this->height     = $height ?: config('mail_components.hero.height');
-        $this->title      = $title;
-        $this->subtitle   = $subtitle;
-        $this->button     = $button;
-        $this->buttonUrl  = $buttonUrl;
+        $this->height = $height ?: config('mail_components.hero.height');
+        $this->title = $title;
+        $this->subtitle = $subtitle;
+        $this->button = $button;
+        $this->buttonUrl = $buttonUrl;
     }
 
     /**

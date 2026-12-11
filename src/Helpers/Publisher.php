@@ -76,24 +76,22 @@ class Publisher
 
     public function __construct()
     {
-        $this->classRoot          = __DIR__ . '\..\View\Components\Mail\\';
-        $this->viewsRoot          = __DIR__ . '\..\resources\views\components\mail\\';
-        $this->configPath         = file_exists(config_path('mail_components.php')) ? config_path('mail_components.php') : __DIR__ . '\..\config\mail_components.php';
-        $this->viewPath           = resource_path('views\components\mail\\');
-        $this->defaultNamespace   = 'Bjnstnkvc\MailComponents\View\Components\Mail';
+        $this->classRoot = __DIR__.'\..\View\Components\Mail\\';
+        $this->viewsRoot = __DIR__.'\..\resources\views\components\mail\\';
+        $this->configPath = file_exists(config_path('mail_components.php')) ? config_path('mail_components.php') : __DIR__.'\..\config\mail_components.php';
+        $this->viewPath = resource_path('views\components\mail\\');
+        $this->defaultNamespace = 'Bjnstnkvc\MailComponents\View\Components\Mail';
         $this->publishedNamespace = 'App\View\Components\Form';
-        $this->defaultPath        = 'Bjnstnkvc\MailComponents\View\Components\Mail\\';
-        $this->publishedPath      = 'App\View\Components\Form\\';
-        $this->defaultBlade       = 'mail-components::mail.';
-        $this->publishedBlade     = 'components.mail.';
+        $this->defaultPath = 'Bjnstnkvc\MailComponents\View\Components\Mail\\';
+        $this->publishedPath = 'App\View\Components\Form\\';
+        $this->defaultBlade = 'mail-components::mail.';
+        $this->publishedBlade = 'components.mail.';
     }
 
     /**
      * Returns Class location.
      *
-     * @param string $class Class name.
-     *
-     * @return string
+     * @param  string  $class  Class name.
      */
     public function getClass(string $class): string
     {
@@ -103,9 +101,7 @@ class Publisher
     /**
      * Returns View location.
      *
-     * @param string $view View name.
-     *
-     * @return string
+     * @param  string  $view  View name.
      */
     public function getView(string $view): string
     {
@@ -115,9 +111,7 @@ class Publisher
     /**
      * Returns published Class location.
      *
-     * @param string $class Class name.
-     *
-     * @return string
+     * @param  string  $class  Class name.
      */
     public function publishClass(string $class): string
     {
@@ -127,9 +121,7 @@ class Publisher
     /**
      * Returns published View location.
      *
-     * @param string $view Class name.
-     *
-     * @return string
+     * @param  string  $view  Class name.
      */
     public function publishView(string $view): string
     {
@@ -139,16 +131,15 @@ class Publisher
     /**
      * Updates Component Class file content.
      *
-     * @param string $view  Name of the view.
-     * @param string $class Class file.
-     *
+     * @param  string  $view  Name of the view.
+     * @param  string  $class  Class file.
      * @return array|string|string[]
      */
     public function updateClass(string $view, string $class)
     {
         return str_replace(
-            [$this->defaultNamespace, $this->defaultBlade . $view],
-            [$this->publishedNamespace, $this->publishedBlade . $view],
+            [$this->defaultNamespace, $this->defaultBlade.$view],
+            [$this->publishedNamespace, $this->publishedBlade.$view],
             $class
         );
     }
@@ -156,16 +147,15 @@ class Publisher
     /**
      * Updates Components' config file contents.
      *
-     * @param string $class  Name of the class.
-     * @param string $config Class config.
-     *
+     * @param  string  $class  Name of the class.
+     * @param  string  $config  Class config.
      * @return array|string|string[]
      */
     public function updateConfig(string $class, string $config)
     {
         return str_replace(
-            "{$this->defaultPath}{$class}::class",
-            "{$this->publishedPath}{$class}::class",
+            ["{$this->defaultPath}{$class}::class", "use {$this->defaultPath}{$class};"],
+            ["{$this->publishedPath}{$class}::class", "use {$this->publishedPath}{$class};"],
             $config
         );
     }
@@ -173,16 +163,15 @@ class Publisher
     /**
      * Restores published Component Classes.
      *
-     * @param string $view  Name of the view.
-     * @param string $class Class file.
-     *
+     * @param  string  $view  Name of the view.
+     * @param  string  $class  Class file.
      * @return array|string|string[]
      */
     public function restoreClass(string $view, string $class)
     {
         return str_replace(
-            [$this->publishedNamespace, $this->publishedBlade . $view],
-            [$this->defaultNamespace, $this->defaultBlade . $view],
+            [$this->publishedNamespace, $this->publishedBlade.$view],
+            [$this->defaultNamespace, $this->defaultBlade.$view],
             $class
         );
     }

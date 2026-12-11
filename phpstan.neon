@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 10
+    paths:
+        - src
+        - tests
+        - rector.php
+    excludePaths:
+        - src/resources/views
+    tmpDir: build/phpstan
+    reportUnmatchedIgnoredErrors: true

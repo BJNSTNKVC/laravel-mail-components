@@ -1,0 +1,865 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$array of static method Illuminate\\Support\\Arr\:\:only\(\) expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$class of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:getClass\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$class of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:publishClass\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$class of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:updateConfig\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$string of static method Illuminate\\Support\\Str\:\:of\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$view of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:getView\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$view of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:publishView\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#1 \$view of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:updateClass\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Parameter \#2 \$contents of method Illuminate\\Filesystem\\Filesystem\:\:put\(\) expects string, array\<string\>\|string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: src/Console/Commands/PublishesComponents.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\Console\\Commands\\RestoresComponents\:\:getPublishedComponents\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Parameter \#1 \$array of static method Illuminate\\Support\\Arr\:\:only\(\) expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,string\|false\>\:\:map\(\) expects callable\(string\|false, int\)\: string, Closure\(string\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Parameter \#1 \$class of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:publishClass\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Parameter \#1 \$string of static method Illuminate\\Support\\Str\:\:of\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Parameter \#1 \$view of method Bjnstnkvc\\MailComponents\\Helpers\\Publisher\:\:restoreClass\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Parameter \#2 \$contents of method Illuminate\\Filesystem\\Filesystem\:\:put\(\) expects string, array\<string\>\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Console/Commands/RestoresComponents.php
+
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: src/MailComponentsServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$class of static method Illuminate\\Support\\Facades\\Blade\:\:component\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/MailComponentsServiceProvider.php
+
+		-
+			message: '#^Part \$alias \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/MailComponentsServiceProvider.php
+
+		-
+			message: '#^Part \$prefix \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/MailComponentsServiceProvider.php
+
+		-
+			message: '#^Part \$separator \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/MailComponentsServiceProvider.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:__construct\(\) has parameter \$color with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:__construct\(\) has parameter \$height with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:__construct\(\) has parameter \$title with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:__construct\(\) has parameter \$url with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:__construct\(\) has parameter \$width with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:\$color \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:\$height \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:\$title \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:\$url \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Button\:\:\$width \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Button.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Content\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Content.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Content\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Content.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$address with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$city with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$country with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$email with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$phone with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$show with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$showCopyright with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$state with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:__construct\(\) has parameter \$zip with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#1 \$address of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getFullAddress\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#1 \$address of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getMapUrl\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#2 \$city of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getFullAddress\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#2 \$city of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getMapUrl\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#3 \$zip of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getFullAddress\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#3 \$zip of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getMapUrl\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Parameter \#4 \$state of method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:getFullAddress\(\) expects string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$address \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$city \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$country \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$email \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$phone \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$state \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Footer\:\:\$zip \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Footer.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$columns with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$four with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$one with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$spacing with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$three with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:__construct\(\) has parameter \$two with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$columns \(int\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$four \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$one \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$spacing \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$three \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Grid\:\:\$two \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Grid.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:__construct\(\) has parameter \$appUrl with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:__construct\(\) has parameter \$height with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:__construct\(\) has parameter \$logo with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:__construct\(\) has parameter \$showLogo with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:__construct\(\) has parameter \$width with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:\$appUrl \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:\$height \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:\$logo \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Header\:\:\$width \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Header.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:__construct\(\) has parameter \$button with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:__construct\(\) has parameter \$buttonUrl with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:__construct\(\) has parameter \$height with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:__construct\(\) has parameter \$subtitle with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:__construct\(\) has parameter \$title with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:\$button \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:\$buttonUrl \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:\$height \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:\$subtitle \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Hero\:\:\$title \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Hero.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:__construct\(\) has parameter \$alt with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:__construct\(\) has parameter \$asSection with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:__construct\(\) has parameter \$height with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:__construct\(\) has parameter \$isResponsive with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:__construct\(\) has parameter \$src with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:__construct\(\) has parameter \$width with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:\$alt \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:\$height \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:\$src \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Image\:\:\$width \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Image.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:__construct\(\) has parameter \$font with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:__construct\(\) has parameter \$fontFamily with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:__construct\(\) has parameter \$head with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:__construct\(\) has parameter \$isMarkdown with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:__construct\(\) has parameter \$title with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$font \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$fontFamily \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$head \(string\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$isMarkdown \(bool\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$stylesheet \(string\) does not accept string\|false\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Layout\:\:\$title \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Layout.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\NewLine\:\:__construct\(\) has parameter \$asTable with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/NewLine.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\NewLine\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/NewLine.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\NewLine\:\:__construct\(\) has parameter \$height with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/NewLine.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\NewLine\:\:\$asTable \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/NewLine.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\NewLine\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/NewLine.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\NewLine\:\:\$height \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/NewLine.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Subcopy\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Subcopy.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Subcopy\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Subcopy.php
+
+		-
+			message: '#^Call to an undefined method object\:\:toArray\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:__construct\(\) has parameter \$background with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:__construct\(\) has parameter \$columns with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:__construct\(\) has parameter \$headerBackground with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:__construct\(\) has parameter \$headers with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:__construct\(\) has parameter \$model with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:__construct\(\) has parameter \$rowIndex with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:getModelColumns\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:toArray\(\) has parameter \$values with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Method Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:toArray\(\) should return array but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_values expects array\<mixed\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of static method Illuminate\\Support\\Str\:\:contains\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Parameter \#1 \$string of static method Illuminate\\Support\\Str\:\:of\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$arrays of function array_merge expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:\$background \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:\$columns \(array\|string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:\$columns type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:\$headerBackground \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:\$headers type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/View/Components/Mail/Table.php
+
+		-
+			message: '#^Property Bjnstnkvc\\MailComponents\\View\\Components\\Mail\\Table\:\:\$model \(object\|null\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/View/Components/Mail/Table.php

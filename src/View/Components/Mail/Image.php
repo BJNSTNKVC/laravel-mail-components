@@ -45,12 +45,12 @@ class Image extends Component
      */
     public function __construct($src, $alt = null, $width = 'auto', $height = 'auto', $isResponsive = null, $asSection = null)
     {
-        $this->src          = $src;
-        $this->alt          = $alt;
-        $this->width        = $width;
-        $this->height       = $height;
+        $this->src = $src;
+        $this->alt = $alt;
+        $this->width = $width;
+        $this->height = $height;
         $this->isResponsive = filter_var($isResponsive ?: config('mail_components.image.is_responsive'), FILTER_VALIDATE_BOOLEAN);
-        $this->asSection    = filter_var($asSection ?: config('mail_components.image.as_section'), FILTER_VALIDATE_BOOLEAN);
+        $this->asSection = filter_var($asSection ?: config('mail_components.image.as_section'), FILTER_VALIDATE_BOOLEAN);
     }
 
     /**

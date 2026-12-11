@@ -44,10 +44,10 @@ class PublishesComponents extends Command
             : config('mail_components.components');
 
         foreach ($components as $view => $class) {
-            $class               = Str::of($class)->explode('\\')->last();
-            $class_file          = $filesystem->get($publisher->getClass($class));
-            $config              = $filesystem->get($publisher->configPath);
-            $updated_class_file  = $publisher->updateClass($view, $class_file);
+            $class = Str::of($class)->explode('\\')->last();
+            $class_file = $filesystem->get($publisher->getClass($class));
+            $config = $filesystem->get($publisher->configPath);
+            $updated_class_file = $publisher->updateClass($view, $class_file);
             $updated_config_file = $publisher->updateConfig($class, $config);
 
             $filesystem->ensureDirectoryExists($publisher->publishedPath);

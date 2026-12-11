@@ -14,8 +14,6 @@ class MailComponentsServiceProvider extends ServiceProvider
 {
     /**
      * Register services.
-     *
-     * @return void
      */
     public function register(): void
     {
@@ -29,8 +27,6 @@ class MailComponentsServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap services.
-     *
-     * @return void
      */
     public function boot(): void
     {
@@ -42,34 +38,28 @@ class MailComponentsServiceProvider extends ServiceProvider
 
     /**
      * Boot all config files.
-     *
-     * @return void
      */
     private function bootConfigs(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/config/mail_components.php', 'mail_components');
+        $this->mergeConfigFrom(__DIR__.'/config/mail_components.php', 'mail_components');
     }
 
     /**
      * Boot all blade files from resources.
-     *
-     * @return void
      */
     private function bootResources(): void
     {
-        $this->loadViewsFrom(__DIR__ . '/resources/views/components', 'mail-components');
+        $this->loadViewsFrom(__DIR__.'/resources/views/components', 'mail-components');
     }
 
     /**
      * Boot all Blade components.
-     *
-     * @return void
      */
     private function bootBladeComponents(): void
     {
-        $components   = config('mail_components.components') ?: [];
-        $prefix       = config('mail_components.prefix');
-        $separator    = config('mail_components.separator');
+        $components = config('mail_components.components') ?: [];
+        $prefix = config('mail_components.prefix');
+        $separator = config('mail_components.separator');
 
         foreach ($components as $alias => $class) {
             Blade::component($class, "{$prefix}{$separator}{$alias}");
@@ -82,17 +72,15 @@ class MailComponentsServiceProvider extends ServiceProvider
 
     /**
      * Boot all publishable files.
-     *
-     * @return void
      */
     private function bootPublishing(): void
     {
         $this->publishes([
-            __DIR__ . '/config/mail_components.php' => config_path('mail_components.php'),
+            __DIR__.'/config/mail_components.php' => config_path('mail_components.php'),
         ], 'mail-config');
 
         $this->publishes([
-            __DIR__ . '/resources/views/vendor/mail/html/themes/mail-components.css' => resource_path('/views/vendor/mail/html/themes/mail-components.css'),
+            __DIR__.'/resources/views/vendor/mail/html/themes/mail-components.css' => resource_path('/views/vendor/mail/html/themes/mail-components.css'),
         ], 'mail-styles');
     }
 }
