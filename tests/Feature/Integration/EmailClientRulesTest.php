@@ -169,6 +169,9 @@ class EmailClientRulesTest extends TestCase
             'table' => [
                 '<x-email::table headers="First name, Last name" rows="1:John|Doe, 2:Jane|Doe" row-index="true" />',
                 '<x-email::table background="transparent" header-background="transparent" headers="Name" rows="1:John" />',
+                '<x-email::table background="#1e3a8a" header-background="primary" id="orders" style="font-size: 18px;" headers="Time, Link" rows="1:10:30|https://example.com, 2:Lorem &amp; ipsum" />',
+                '<x-email::table :model="[[\'first_name\' => \'John\', \'email\' => \'john@example.com\']]" row-index="true" />',
+                '<x-email::table rows="John|Doe, Jane|Doe" />',
             ],
         ];
     }
