@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Footer\View\Components;
 
+use Bjnstnkvc\MailComponents\Concerns\FallsBackToConfig;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class Footer extends Component
 {
+    use FallsBackToConfig;
+
     /**
      * Street, city, zip, state and country, joined by commas.
      */
@@ -26,36 +30,39 @@ class Footer extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param  string|null  $email  Email address readers can write to.
+     * @param  string|null  $country  Country of the business.
+     * @param  string|null  $state  State of the business.
+     * @param  string|null  $city  City of the business.
+     * @param  string|null  $address  Street address of the business.
+     * @param  string|null  $zip  Zip code of the business.
+     * @param  string|null  $phone  Phone number of the business.
+     * @param  bool|string  $show  Whether the footer is shown.
+     * @param  bool|string  $showCopyright  Whether the copyright line is shown.
      */
     public function __construct(
-        /** Email address readers can write to. */
-        public ?string $email = null,
-        /** Country of the business. */
-        public ?string $country = null,
-        /** State of the business. */
-        public ?string $state = null,
-        /** City of the business. */
-        public ?string $city = null,
-        /** Street address of the business. */
-        public ?string $address = null,
-        /** Zip code of the business. */
-        public ?string $zip = null,
-        /** Phone number of the business. */
-        public ?string $phone = null,
-        /** Whether the footer is shown. */
-        public bool|string|null $show = null,
-        /** Whether the copyright line is shown. */
-        public bool|string|null $showCopyright = null,
+        #[Config('mail_components.footer.email')]
+        public readonly ?string $email = null,
+        #[Config('mail_components.footer.country')]
+        public readonly ?string $country = null,
+        #[Config('mail_components.footer.state')]
+        public readonly ?string $state = null,
+        #[Config('mail_components.footer.city')]
+        public readonly ?string $city = null,
+        #[Config('mail_components.footer.address')]
+        public readonly ?string $address = null,
+        #[Config('mail_components.footer.zip')]
+        public readonly ?string $zip = null,
+        #[Config('mail_components.footer.phone')]
+        public readonly ?string $phone = null,
+        #[Config('mail_components.footer.show')]
+        public bool|string $show = true,
+        #[Config('mail_components.footer.show_copyright')]
+        public bool|string $showCopyright = true,
     ) {
-        $this->email = $email ?? $this->setting('email');
-        $this->country = $country ?? $this->setting('country');
-        $this->state = $state ?? $this->setting('state');
-        $this->city = $city ?? $this->setting('city');
-        $this->address = $address ?? $this->setting('address');
-        $this->zip = $zip ?? $this->setting('zip');
-        $this->phone = $phone ?? $this->setting('phone');
-        $this->show = filter_var($show ?? config('mail_components.footer.show', true), FILTER_VALIDATE_BOOLEAN);
-        $this->showCopyright = filter_var($showCopyright ?? config('mail_components.footer.show_copyright', true), FILTER_VALIDATE_BOOLEAN);
+        $this->show = filter_var($show, FILTER_VALIDATE_BOOLEAN);
+        $this->showCopyright = filter_var($showCopyright, FILTER_VALIDATE_BOOLEAN);
 
         $this->fullAddress = implode(', ', array_filter([$this->address, $this->city, $this->zip, $this->state, $this->country], filled(...)));
         $this->mapUrl = $this->fullAddress === '' ? '' : 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(html_entity_decode($this->fullAddress, ENT_QUOTES | ENT_HTML5));
@@ -68,15 +75,5 @@ class Footer extends Component
     public function render(): View
     {
         return view('mail-components::footer');
-    }
-
-    /**
-     * Read a footer setting from the config.
-     */
-    private function setting(string $key): ?string
-    {
-        $value = config("mail_components.footer.$key");
-
-        return is_string($value) || is_int($value) ? (string) $value : null;
     }
 }

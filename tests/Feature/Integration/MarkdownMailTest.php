@@ -65,9 +65,10 @@ class MarkdownMailTest extends TestCase
         {
             /**
              * Create a new notification instance.
+             *
+             * @param  MailMessage  $message  Message to send.
              */
             public function __construct(
-                /** Message to send. */
                 private readonly MailMessage $message,
             ) {}
 

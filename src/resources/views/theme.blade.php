@@ -6,9 +6,9 @@
 @use('Bjnstnkvc\MailComponents\Helpers\MarkdownTheme')
 @use('Bjnstnkvc\MailComponents\Helpers\Theme')
 
-@php($layout = new Layout)
-@php($header = new Header)
-@php($table = new Table)
+@php($layout = Layout::resolve([]))
+@php($header = Header::resolve([]))
+@php($table = Table::resolve([]))
 
 /* Page. Laravel's wrapper is the only one directly in the body, so a Layout component keeps its own background. */
 body {
@@ -62,7 +62,7 @@ td.header .logo {
 .inner-body {
     width: 600px;
     table-layout: fixed;
-    background-color: {{ (new Content)->background }};
+    background-color: {{ Content::resolve([])->background }};
 }
 
 .content-cell {
@@ -192,7 +192,7 @@ div.table td:not([align]) {
 /* Subcopy */
 .inner-body .subcopy {
     width: 100%;
-    background-color: {{ (new Subcopy)->background }};
+    background-color: {{ Subcopy::resolve([])->background }};
 }
 
 .inner-body .subcopy td {

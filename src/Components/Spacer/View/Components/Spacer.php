@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Spacer\View\Components;
 
+use Bjnstnkvc\MailComponents\Concerns\FallsBackToConfig;
 use Bjnstnkvc\MailComponents\Helpers\Theme;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class Spacer extends Component
 {
+    use FallsBackToConfig;
+
     /**
      * Class for the background in dark mode.
      */
@@ -17,16 +21,16 @@ class Spacer extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param  int  $height  Height of the space in pixels.
+     * @param  string  $background  Background color, or the name of a theme color.
      */
     public function __construct(
-        /** Height of the space in pixels. */
-        public ?int $height = null,
-        /** Background color, or the name of a theme color. */
-        public ?string $background = null,
+        #[Config('mail_components.spacer.height')]
+        public readonly int $height = 16,
+        #[Config('mail_components.spacer.background')]
+        public string $background = 'transparent',
     ) {
-        $background = $background ?: config()->string('mail_components.spacer.background', 'transparent');
-
-        $this->height = $height ?? config()->integer('mail_components.spacer.height', 16);
         $this->background = Theme::color($background);
         $this->dark = Theme::dark('bg', $background);
     }

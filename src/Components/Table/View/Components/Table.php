@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Table\View\Components;
 
+use Bjnstnkvc\MailComponents\Concerns\FallsBackToConfig;
 use Bjnstnkvc\MailComponents\Helpers\Theme;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
@@ -13,6 +15,8 @@ use Stringable;
 
 class Table extends Component
 {
+    use FallsBackToConfig;
+
     /**
      * Class for the background in dark mode.
      */
@@ -51,37 +55,34 @@ class Table extends Component
     /**
      * Create a new component instance.
      *
-     * @param  Arrayable<array-key, mixed>|array<array-key, mixed>|null  $model
-     * @param  array<array-key, mixed>|string|null  $headers
-     * @param  array<array-key, mixed>|string|null  $rows
+     * @param  string  $background  Background color, or the name of a theme color.
+     * @param  string  $headerBackground  Background color of the header row.
+     * @param  string  $borderColor  Color of the lines between rows.
+     * @param  bool|string  $rowIndex  Whether to number the rows.
+     * @param  Arrayable<array-key, mixed>|array<array-key, mixed>|null  $model  Records whose keys become the headers.
+     * @param  array<array-key, mixed>|string|null  $headers  Headers, as a comma-separated list or an array.
+     * @param  array<array-key, mixed>|string|null  $rows  Rows, as a comma-separated list or an array.
      */
     public function __construct(
-        /** Background color, or the name of a theme color. */
-        public ?string $background = null,
-        /** Background color of the header row. */
-        public ?string $headerBackground = null,
-        /** Color of the lines between rows. */
-        public ?string $borderColor = null,
-        /** Whether to number the rows. */
-        public bool|string|null $rowIndex = null,
-        /** Records whose keys become the headers. */
-        public Arrayable|array|null $model = null,
-        /** Headers, as a comma-separated list or an array. */
+        #[Config('mail_components.table.background')]
+        public string $background = 'surface',
+        #[Config('mail_components.table.header_background')]
+        public string $headerBackground = 'muted',
+        #[Config('mail_components.table.border_color')]
+        public string $borderColor = 'border',
+        #[Config('mail_components.table.row_index')]
+        public bool|string $rowIndex = false,
+        public readonly Arrayable|array|null $model = null,
         public array|string|null $headers = null,
-        /** Rows, as a comma-separated list or an array. */
         public array|string|null $rows = null,
     ) {
-        $background = $background ?: config()->string('mail_components.table.background', 'surface');
-        $headerBackground = $headerBackground ?: config()->string('mail_components.table.header_background', 'muted');
-        $borderColor = $borderColor ?: config()->string('mail_components.table.border_color', 'border');
-
         $this->background = Theme::color($background);
         $this->dark = Theme::dark('bg', $background);
         $this->headerBackground = Theme::color($headerBackground);
         $this->darkHeader = Theme::dark('bg', $headerBackground);
         $this->borderColor = Theme::color($borderColor);
         $this->darkBorder = Theme::dark('border', $borderColor);
-        $this->rowIndex = filter_var($rowIndex ?? config('mail_components.table.row_index', false), FILTER_VALIDATE_BOOLEAN);
+        $this->rowIndex = filter_var($rowIndex, FILTER_VALIDATE_BOOLEAN);
 
         [$this->color, $this->darkText] = $this->text($background);
         [$this->headerColor, $this->darkHeaderText] = $this->text($this->headerBackground === 'transparent' ? $background : $headerBackground);

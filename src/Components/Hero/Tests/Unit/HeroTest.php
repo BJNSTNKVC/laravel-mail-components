@@ -19,7 +19,7 @@ class HeroTest extends TestCase
             'height' => 300,
         ]]);
 
-        $hero = new Hero;
+        $hero = Hero::resolve([]);
 
         $this->assertSame(['#ffffff', 'dark-bg-surface', 300], [$hero->background, $hero->dark, $hero->height]);
     }
@@ -29,7 +29,7 @@ class HeroTest extends TestCase
     {
         config(['mail_components.hero' => []]);
 
-        $hero = new Hero;
+        $hero = Hero::resolve([]);
 
         $this->assertSame(
             ['transparent', false, '', 400, null, null, null, null, null, ''],
@@ -45,7 +45,7 @@ class HeroTest extends TestCase
             'height' => 300,
         ]]);
 
-        $hero = new Hero('transparent', 200, 'Welcome', 'Lorem ipsum', 'Open', 'https://example.com');
+        $hero = Hero::resolve(['background' => 'transparent', 'height' => 200, 'title' => 'Welcome', 'subtitle' => 'Lorem ipsum', 'button' => 'Open', 'buttonUrl' => 'https://example.com']);
 
         $this->assertSame(
             ['transparent', 200, 'Welcome', 'Lorem ipsum', 'Open', 'https://example.com'],
@@ -57,7 +57,7 @@ class HeroTest extends TestCase
     #[DataProvider('backgrounds')]
     public function it_resolves_its_background(?string $background, string $expected, bool $image, string $dark): void
     {
-        $hero = new Hero(background: $background);
+        $hero = Hero::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $image, $dark], [$hero->background, $hero->heroImage, $hero->dark]);
     }
@@ -66,7 +66,7 @@ class HeroTest extends TestCase
     #[DataProvider('colors')]
     public function it_resolves_a_readable_text_color(string $background, ?string $expected, string $dark): void
     {
-        $hero = new Hero(background: $background);
+        $hero = Hero::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $dark], [$hero->color, $hero->darkText]);
     }
@@ -76,8 +76,8 @@ class HeroTest extends TestCase
     {
         config(['mail_components.layout.color' => '#333333']);
 
-        $this->assertSame('#333333', (new Hero(background: '#fef3c7'))->color);
-        $this->assertSame('#ffffff', (new Hero(background: '#1e3a8a'))->color);
+        $this->assertSame('#333333', Hero::resolve(['background' => '#fef3c7'])->color);
+        $this->assertSame('#ffffff', Hero::resolve(['background' => '#1e3a8a'])->color);
     }
 
     #[Test]
@@ -85,7 +85,7 @@ class HeroTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $hero = new Hero(background: 'primary');
+        $hero = Hero::resolve(['background' => 'primary']);
 
         $this->assertSame(['', '#ffffff', ''], [$hero->dark, $hero->color, $hero->darkText]);
     }
@@ -94,13 +94,13 @@ class HeroTest extends TestCase
     #[DataProvider('heights')]
     public function it_resolves_its_height(?int $height, int $expected): void
     {
-        $this->assertSame($expected, (new Hero(height: $height))->height);
+        $this->assertSame($expected, Hero::resolve(['height' => $height])->height);
     }
 
     #[Test]
     public function it_renders_the_hero_view(): void
     {
-        $this->assertSame('mail-components::hero', (new Hero)->render()->name());
+        $this->assertSame('mail-components::hero', Hero::resolve([])->render()->name());
     }
 
     /**

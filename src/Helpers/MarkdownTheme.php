@@ -24,11 +24,12 @@ class MarkdownTheme
 
     /**
      * Create a new class instance.
+     *
+     * @param  Markdown  $markdown  Renderer of markdown emails.
+     * @param  Factory  $views  Factory of the package's views.
      */
     public function __construct(
-        /** Renderer of markdown emails. */
         private readonly Markdown $markdown,
-        /** Factory of the package's views. */
         private readonly Factory $views,
     ) {}
 
@@ -68,7 +69,7 @@ class MarkdownTheme
             $colors[$name.'-t'] = $name.'-t';
         }
 
-        return array_map(fn (?string $color): Button => new Button('', color: $color), $colors);
+        return array_map(fn (?string $color): Button => Button::resolve(['url' => '', 'color' => $color]), $colors);
     }
 
     /**
@@ -78,20 +79,20 @@ class MarkdownTheme
      */
     public static function dark(string $html): array
     {
-        $layout = new Layout;
-        $table = new Table;
+        $layout = Layout::resolve([]);
+        $table = Table::resolve([]);
         $border = Theme::dark('border', 'border');
 
         $classes = [
             'body' => $layout->dark,
             '.wrapper' => $layout->dark.' '.$layout->darkText,
-            '.inner-body' => (new Content)->dark,
+            '.inner-body' => Content::resolve([])->dark,
             '.inner-body hr' => $border,
             '.panel-content' => Theme::dark('bg', 'surface').' '.$border,
             'div.table table' => $table->dark,
             'div.table th' => $table->darkHeader.' '.$table->darkBorder,
             'div.table td' => $table->darkBorder,
-            '.inner-body .subcopy' => (new Subcopy)->dark,
+            '.inner-body .subcopy' => Subcopy::resolve([])->dark,
         ];
 
         foreach (self::buttons() as $name => $button) {

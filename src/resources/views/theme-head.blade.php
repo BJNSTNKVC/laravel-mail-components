@@ -1,7 +1,7 @@
 @use('Bjnstnkvc\MailComponents\Components\Layout\View\Components\Layout')
 @use('Bjnstnkvc\MailComponents\Helpers\Theme')
 
-@php($layout = new Layout)
+@php($layout = Layout::resolve([]))
 @php($inherit = ['.header', '.header a', '.content-cell', '.panel-item', 'div.table td', 'div.table th', '.inner-body .subcopy td', '.footer a'])
 
 @if($layout->font)

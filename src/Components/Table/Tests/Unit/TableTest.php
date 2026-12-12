@@ -25,7 +25,7 @@ class TableTest extends TestCase
             'row_index' => true,
         ]]);
 
-        $table = new Table;
+        $table = Table::resolve([]);
 
         $this->assertSame(
             ['#f2f2f2', 'dark-bg-background', '#ffffff', 'dark-bg-surface', '#000000', 'dark-border-primary', true],
@@ -38,7 +38,7 @@ class TableTest extends TestCase
     {
         config(['mail_components.table' => []]);
 
-        $table = new Table;
+        $table = Table::resolve([]);
 
         $this->assertSame(
             ['#ffffff', 'dark-bg-surface', '#eae9e9', 'dark-bg-muted', '#dcdbdb', 'dark-border-border', false, null, [], []],
@@ -56,7 +56,7 @@ class TableTest extends TestCase
             'row_index' => true,
         ]]);
 
-        $table = new Table('#fef3c7', 'transparent', '#cccccc', false);
+        $table = Table::resolve(['background' => '#fef3c7', 'headerBackground' => 'transparent', 'borderColor' => '#cccccc', 'rowIndex' => false]);
 
         $this->assertSame(
             ['#fef3c7', 'dark-keep', 'transparent', '', '#cccccc', '', false],
@@ -68,7 +68,7 @@ class TableTest extends TestCase
     #[DataProvider('colors')]
     public function it_resolves_a_readable_text_color(string $background, ?string $expected, string $dark): void
     {
-        $table = new Table(background: $background, headerBackground: 'transparent');
+        $table = Table::resolve(['background' => $background, 'headerBackground' => 'transparent']);
 
         $this->assertSame([$expected, $dark, $expected, $dark], [$table->color, $table->darkText, $table->headerColor, $table->darkHeaderText]);
     }
@@ -76,7 +76,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_resolves_a_text_color_for_its_header_of_its_own(): void
     {
-        $table = new Table(background: 'surface', headerBackground: 'primary');
+        $table = Table::resolve(['background' => 'surface', 'headerBackground' => 'primary']);
 
         $this->assertSame(['#000000', 'dark-text-text', '#ffffff', 'dark-text-primary-text'], [$table->color, $table->darkText, $table->headerColor, $table->darkHeaderText]);
     }
@@ -86,8 +86,8 @@ class TableTest extends TestCase
     {
         config(['mail_components.layout.color' => '#333333']);
 
-        $this->assertSame('#333333', (new Table(background: '#fef3c7'))->color);
-        $this->assertSame('#ffffff', (new Table(background: '#1e3a8a'))->color);
+        $this->assertSame('#333333', Table::resolve(['background' => '#fef3c7'])->color);
+        $this->assertSame('#ffffff', Table::resolve(['background' => '#1e3a8a'])->color);
     }
 
     #[Test]
@@ -95,7 +95,7 @@ class TableTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $table = new Table(headerBackground: 'primary');
+        $table = Table::resolve(['headerBackground' => 'primary']);
 
         $this->assertSame(
             ['', '', '', '', '', '#ffffff'],
@@ -109,7 +109,7 @@ class TableTest extends TestCase
     {
         config(['mail_components.table.row_index' => $config]);
 
-        $this->assertSame($expected, (new Table(rowIndex: $rowIndex))->rowIndex);
+        $this->assertSame($expected, Table::resolve(['rowIndex' => $rowIndex])->rowIndex);
     }
 
     /**
@@ -119,7 +119,7 @@ class TableTest extends TestCase
     #[DataProvider('models')]
     public function it_takes_its_headers_and_rows_from_a_model(array|Collection $model): void
     {
-        $table = new Table(model: $model, headers: 'Lorem', rows: '1:Ipsum');
+        $table = Table::resolve(['model' => $model, 'headers' => 'Lorem', 'rows' => '1:Ipsum']);
 
         $this->assertSame(['First name', 'Email'], $table->headers);
         $this->assertSame([['John', 'john@example.com'], ['Jane', 'jane@example.com']], $table->rows);
@@ -128,7 +128,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_takes_every_key_of_its_records(): void
     {
-        $table = new Table(model: [['first_name' => 'John'], ['email' => 'jane@example.com', 'age' => 30]]);
+        $table = Table::resolve(['model' => [['first_name' => 'John'], ['email' => 'jane@example.com', 'age' => 30]]]);
 
         $this->assertSame(['First name', 'Email', 'Age'], $table->headers);
         $this->assertSame([['John', '', ''], ['', 'jane@example.com', '30']], $table->rows);
@@ -137,7 +137,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_nothing_for_a_model_without_records(): void
     {
-        $table = new Table(model: new Collection);
+        $table = Table::resolve(['model' => new Collection]);
 
         $this->assertSame([[], []], [$table->headers, $table->rows]);
     }
@@ -150,7 +150,7 @@ class TableTest extends TestCase
     #[DataProvider('headers')]
     public function it_resolves_its_headers(array|string $headers, array $expected): void
     {
-        $this->assertSame($expected, (new Table(headers: $headers))->headers);
+        $this->assertSame($expected, Table::resolve(['headers' => $headers])->headers);
     }
 
     /**
@@ -161,13 +161,13 @@ class TableTest extends TestCase
     #[DataProvider('rows')]
     public function it_resolves_its_rows(array|string $rows, array $expected): void
     {
-        $this->assertSame($expected, (new Table(rows: $rows))->rows);
+        $this->assertSame($expected, Table::resolve(['rows' => $rows])->rows);
     }
 
     #[Test]
     public function it_gives_every_row_as_many_cells_as_the_longest(): void
     {
-        $table = new Table(headers: 'First name, Last name', rows: '1:John, 2:Jane|Doe|jane@example.com');
+        $table = Table::resolve(['headers' => 'First name, Last name', 'rows' => '1:John, 2:Jane|Doe|jane@example.com']);
 
         $this->assertSame(['First name', 'Last name', ''], $table->headers);
         $this->assertSame([['John', '', ''], ['Jane', 'Doe', 'jane@example.com']], $table->rows);
@@ -176,7 +176,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_the_table_view(): void
     {
-        $this->assertSame('mail-components::table', (new Table)->render()->name());
+        $this->assertSame('mail-components::table', Table::resolve([])->render()->name());
     }
 
     /**

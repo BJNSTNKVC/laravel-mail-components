@@ -19,7 +19,7 @@ class ButtonTest extends TestCase
             'mail_components.theme.radius' => 8,
         ]);
 
-        $button = new Button('https://example.com');
+        $button = Button::resolve(['url' => 'https://example.com']);
 
         $this->assertSame([120, 50, 'red', 8], [$button->width, $button->height, $button->color, $button->radius]);
     }
@@ -29,7 +29,7 @@ class ButtonTest extends TestCase
     {
         config(['mail_components.button' => []]);
 
-        $button = new Button('https://example.com');
+        $button = Button::resolve(['url' => 'https://example.com']);
 
         $this->assertSame([200, 40, 'primary', 24], [$button->width, $button->height, $button->color, $button->radius]);
     }
@@ -39,7 +39,7 @@ class ButtonTest extends TestCase
     {
         config(['mail_components.button' => ['width' => 120, 'height' => 50, 'color' => 'red']]);
 
-        $button = new Button('https://example.com', width: 300, height: 60, color: 'blue', radius: 0);
+        $button = Button::resolve(['url' => 'https://example.com', 'width' => 300, 'height' => 60, 'color' => 'blue', 'radius' => 0]);
 
         $this->assertSame([300, 60, 'blue', 0], [$button->width, $button->height, $button->color, $button->radius]);
     }
@@ -47,7 +47,7 @@ class ButtonTest extends TestCase
     #[Test]
     public function it_takes_its_size_from_the_config_when_it_has_none(): void
     {
-        $button = new Button('https://example.com', width: 0, height: 0);
+        $button = Button::resolve(['url' => 'https://example.com', 'width' => '', 'height' => null]);
 
         $this->assertSame([200, 40], [$button->width, $button->height]);
     }
@@ -56,7 +56,7 @@ class ButtonTest extends TestCase
     #[DataProvider('colors')]
     public function it_resolves_its_colors(?string $color, string $text, string $background, string $border): void
     {
-        $button = new Button('https://example.com', color: $color);
+        $button = Button::resolve(['url' => 'https://example.com', 'color' => $color]);
 
         $this->assertSame([$text, $background, $border], [$button->text, $button->background, $button->border]);
     }
@@ -65,7 +65,7 @@ class ButtonTest extends TestCase
     #[DataProvider('textColors')]
     public function it_resolves_its_text_color(?string $textColor, string $expected, string $darkText): void
     {
-        $button = new Button('https://example.com', textColor: $textColor);
+        $button = Button::resolve(['url' => 'https://example.com', 'textColor' => $textColor]);
 
         $this->assertSame([$expected, $darkText], [$button->text, $button->darkText]);
     }
@@ -74,7 +74,7 @@ class ButtonTest extends TestCase
     #[DataProvider('darkColors')]
     public function it_has_dark_classes_for_colors_with_a_dark_version(string $color, string $dark, string $darkText): void
     {
-        $button = new Button('https://example.com', color: $color);
+        $button = Button::resolve(['url' => 'https://example.com', 'color' => $color]);
 
         $this->assertSame([$dark, $darkText], [$button->dark, $button->darkText]);
     }
@@ -84,7 +84,7 @@ class ButtonTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $button = new Button('https://example.com');
+        $button = Button::resolve(['url' => 'https://example.com']);
 
         $this->assertSame(['', ''], [$button->dark, $button->darkText]);
     }
@@ -93,7 +93,7 @@ class ButtonTest extends TestCase
     #[DataProvider('arcs')]
     public function it_measures_its_corners_for_classic_outlook(int $width, int $height, int $radius, int $expected): void
     {
-        $this->assertSame($expected, (new Button('https://example.com', width: $width, height: $height, radius: $radius))->arc);
+        $this->assertSame($expected, Button::resolve(['url' => 'https://example.com', 'width' => $width, 'height' => $height, 'radius' => $radius])->arc);
     }
 
     /**

@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Hero\View\Components;
 
+use Bjnstnkvc\MailComponents\Concerns\FallsBackToConfig;
 use Bjnstnkvc\MailComponents\Helpers\Theme;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 class Hero extends Component
 {
+    use FallsBackToConfig;
+
     /**
      * Whether the background is an image.
      */
@@ -33,26 +37,26 @@ class Hero extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param  string  $background  Background color, theme color name or image address.
+     * @param  int  $height  Smallest height in pixels.
+     * @param  string|null  $title  Heading text.
+     * @param  string|null  $subtitle  Text below the heading.
+     * @param  string|null  $button  Text of the button.
+     * @param  string|null  $buttonUrl  Address the button opens.
      */
     public function __construct(
-        /** Background color, theme color name or image address. */
-        public ?string $background = null,
-        /** Smallest height in pixels. */
-        public ?int $height = null,
-        /** Heading text. */
-        public ?string $title = null,
-        /** Text below the heading. */
-        public ?string $subtitle = null,
-        /** Text of the button. */
-        public ?string $button = null,
-        /** Address the button opens. */
-        public ?string $buttonUrl = null,
+        #[Config('mail_components.hero.background')]
+        public string $background = 'transparent',
+        #[Config('mail_components.hero.height')]
+        public readonly int $height = 400,
+        public readonly ?string $title = null,
+        public readonly ?string $subtitle = null,
+        public readonly ?string $button = null,
+        public readonly ?string $buttonUrl = null,
     ) {
-        $background = $background ?: config()->string('mail_components.hero.background', 'transparent');
-
         $this->heroImage = Str::contains($background, [':', '//']);
         $this->background = $this->heroImage ? html_entity_decode($background, ENT_QUOTES | ENT_HTML5) : Theme::color($background);
-        $this->height = $height ?? config()->integer('mail_components.hero.height', 400);
 
         $this->dark = Theme::dark('bg', $background);
 

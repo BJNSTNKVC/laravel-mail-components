@@ -21,7 +21,7 @@ class GridTest extends TestCase
             'spacing' => 'bottom',
         ]]);
 
-        $grid = new Grid;
+        $grid = Grid::resolve([]);
 
         $this->assertSame(['#ffffff', 'dark-bg-surface', 'bottom'], [$grid->background, $grid->dark, $grid->spacing]);
     }
@@ -31,7 +31,7 @@ class GridTest extends TestCase
     {
         config(['mail_components.grid' => []]);
 
-        $grid = new Grid;
+        $grid = Grid::resolve([]);
 
         $this->assertSame(['transparent', '', 1, 'top, bottom'], [$grid->background, $grid->dark, $grid->columns, $grid->spacing]);
     }
@@ -44,7 +44,7 @@ class GridTest extends TestCase
             'spacing' => 'top, bottom',
         ]]);
 
-        $grid = new Grid('transparent', 2, 'none');
+        $grid = Grid::resolve(['background' => 'transparent', 'columns' => 2, 'spacing' => 'none']);
 
         $this->assertSame(['transparent', 2, 'none'], [$grid->background, $grid->columns, $grid->spacing]);
     }
@@ -53,7 +53,7 @@ class GridTest extends TestCase
     #[DataProvider('backgrounds')]
     public function it_resolves_its_background(?string $background, string $expected, string $dark): void
     {
-        $grid = new Grid(background: $background);
+        $grid = Grid::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $dark], [$grid->background, $grid->dark]);
     }
@@ -63,14 +63,14 @@ class GridTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $this->assertSame('', (new Grid(background: 'surface'))->dark);
+        $this->assertSame('', Grid::resolve(['background' => 'surface'])->dark);
     }
 
     #[Test]
     #[DataProvider('columns')]
     public function it_takes_one_to_four_columns(int $columns): void
     {
-        $this->assertSame($columns, (new Grid(columns: $columns))->columns);
+        $this->assertSame($columns, Grid::resolve(['columns' => $columns])->columns);
     }
 
     #[Test]
@@ -80,20 +80,20 @@ class GridTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage("The Grid component takes 1 to 4 columns, [$columns] given.");
 
-        new Grid(columns: $columns);
+        Grid::resolve(['columns' => $columns]);
     }
 
     #[Test]
     #[DataProvider('spacings')]
     public function it_resolves_its_spacing(?string $spacing, string $expected): void
     {
-        $this->assertSame($expected, (new Grid(spacing: $spacing))->spacing);
+        $this->assertSame($expected, Grid::resolve(['spacing' => $spacing])->spacing);
     }
 
     #[Test]
     public function it_turns_the_text_of_its_columns_into_slots(): void
     {
-        $grid = new Grid(one: 'Lorem', two: '"Ipsum" & <b>dolor</b>', three: 'Lorem &amp; ipsum');
+        $grid = Grid::resolve(['one' => 'Lorem', 'two' => '"Ipsum" & <b>dolor</b>', 'three' => 'Lorem &amp; ipsum']);
 
         $this->assertSame(
             ['Lorem', '&quot;Ipsum&quot; &amp; &lt;b&gt;dolor&lt;/b&gt;', 'Lorem &amp; ipsum', ''],
@@ -106,13 +106,13 @@ class GridTest extends TestCase
     {
         $slot = new ComponentSlot('<b>Lorem</b>', ['id' => 'first']);
 
-        $this->assertSame($slot, (new Grid(one: $slot))->one);
+        $this->assertSame($slot, Grid::resolve(['one' => $slot])->one);
     }
 
     #[Test]
     public function it_renders_the_grid_view(): void
     {
-        $this->assertSame('mail-components::grid', (new Grid)->render()->name());
+        $this->assertSame('mail-components::grid', Grid::resolve([])->render()->name());
     }
 
     /**
