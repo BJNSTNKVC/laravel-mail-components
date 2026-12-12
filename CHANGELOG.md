@@ -70,6 +70,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Image component keeps the proportions of its file in every client but classic Outlook, which uses `height` as given.
 - The Grid component takes 1 to 4 `columns`, and any other number is an error instead of leaving columns out without a word. Text in its `one`, `two`, `three` and `four` attributes is escaped, so use slots for HTML.
 - Text on the Hero component's background takes a color that is easy to read on it, such as the theme's `primary_text` on `primary`, instead of always the Layout's text color. On phones, its text fills the width of the screen, and `height` takes whole numbers only.
+- The Table component's `columns` attribute is now `rows`, as it holds the rows.
+- Text in the Table component takes a color that is easy to read on its background and on its header's, instead of always the Layout's text color.
+- A Table with no headers and no rows renders nothing, and one with rows but no headers leaves out the header row.
 
 ### Removed
 
@@ -117,6 +120,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Attributes such as `id`, `class` and `style` on the Hero component reach its table, instead of being dropped.
 - Empty `title`, `subtitle` and `button` slots of the Hero component leave no space behind.
 - Long links and words in the Hero component break instead of running past the edge of the email.
+- The Table component splits a row on its first colon only, so values with a colon, such as times and addresses, show in full.
+- A Table row with fewer values than headers fills the rest with empty cells, instead of repeating its text in every cell.
+- `:row-index="false"` hides the Table component's numbers, instead of falling back to the config.
+- The Table component escapes its `headers` and `rows` once, so `&` and quotes in them no longer show as `&amp;`.
+- Attributes such as `id`, `class` and `style` on the Table component reach its table, instead of being dropped.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.

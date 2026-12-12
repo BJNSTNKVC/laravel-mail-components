@@ -91,7 +91,7 @@ class LayoutTest extends TestCase
         $html = (string) $this->blade(<<<'BLADE'
             <x-email::layout>
                 <x-email::content background="surface">Lorem ipsum</x-email::content>
-                <x-email::table headers="Name" columns="1:John,2:Jane" />
+                <x-email::table headers="Name" rows="1:John,2:Jane" />
                 <x-email::button url="https://example.com" />
                 <x-email::button url="https://example.com" color="primary-t" />
                 <x-email::button url="https://example.com" color="black" />

@@ -56,7 +56,7 @@ class InlineStylesTest extends TestCase
                 </x-email::grid>
                 <x-email::table
                     headers="First name, Last name, Email, Job, City, Country"
-                    columns="1:John|Doe|john@example.com|Lorem|Rome|Italy, 2:Jane|Doe|jane@example.com|Ipsum|Madrid|Spain"
+                    rows="1:John|Doe|john@example.com|Lorem|Rome|Italy, 2:Jane|Doe|jane@example.com|Ipsum|Madrid|Spain"
                 />
                 <x-email::image
                     src="data:image/gif;base64,R0lGODlhAQABAAAAACw="

@@ -37,7 +37,7 @@ class DarkMailTest extends TestCase
                 <x-email::hero background="data:image/gif;base64,R0lGODlhAQABAAAAACw=" height="100">
                     <x-slot:title><h1 id="image">Welcome</h1></x-slot:title>
                 </x-email::hero>
-                <x-email::table headers="Name" columns="1:John,2:Jane" row-index="true" />
+                <x-email::table headers="Name" rows="1:John,2:Jane" row-index="true" />
                 <x-email::subcopy>Lorem ipsum</x-email::subcopy>
                 <x-email::footer email="john@example.com" city="Rome" phone="+1 555 0100" />
             </x-email::layout>

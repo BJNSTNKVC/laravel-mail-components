@@ -17,15 +17,15 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_an_empty_table(): void
     {
-        $this->blade('<x-email::table />')
-            ->assertSee('class="table table__small dark-bg-surface"', false)
+        $this->blade('<x-email::table headers="Name" />')
+            ->assertSee('class="table__data dark-bg-surface"', false)
             ->assertDontSee('align="left"', false);
     }
 
     #[Test]
     public function it_renders_a_custom_background(): void
     {
-        $this->blade('<x-email::table background="#ffffff" />')->assertSee('background-color: #ffffff', false);
+        $this->blade('<x-email::table background="#ffffff" headers="Name" />')->assertSee('background-color: #ffffff', false);
     }
 
     #[Test]
@@ -39,7 +39,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_a_custom_border_color(): void
     {
-        $this->blade('<x-email::table border-color="#cccccc" headers="Name" columns="1:John,2:Jane" />')
+        $this->blade('<x-email::table border-color="#cccccc" headers="Name" rows="1:John,2:Jane" />')
             ->assertSee('border-bottom: 2px solid #cccccc;', false)
             ->assertSee('border-bottom: 1px solid #cccccc;', false);
     }
@@ -47,9 +47,9 @@ class TableTest extends TestCase
     #[Test]
     public function it_turns_the_header_and_lines_dark(): void
     {
-        $this->blade('<x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" />')
-            ->assertSee('class="dark-bg-muted dark-border-border"', false)
-            ->assertSee('class="dark-border-border"', false);
+        $this->blade('<x-email::table row-index="true" headers="Name" rows="1:John,2:Jane" />')
+            ->assertSee('class="dark-bg-muted dark-text-text dark-border-border"', false)
+            ->assertSee('class="dark-text-text dark-border-border"', false);
     }
 
     #[Test]
@@ -63,13 +63,13 @@ class TableTest extends TestCase
 
         $this->blade('<x-email::table headers="Name" />')
             ->assertSee('style="background-color: #fafafa;"', false)
-            ->assertSee('background-color: #e0e7ff; border-bottom: 2px solid #c7d2fe;', false);
+            ->assertSee('background-color: #e0e7ff; color: #000000; border-bottom: 2px solid #c7d2fe;', false);
     }
 
     #[Test]
     public function it_numbers_the_rows(): void
     {
-        $this->blade('<x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" />')
+        $this->blade('<x-email::table row-index="true" headers="Name" rows="1:John,2:Jane" />')
             ->assertSeeInOrder(['>#</th>', '>1</td>', '>John</td>', '>2</td>', '>Jane</td>'], false);
     }
 
@@ -88,7 +88,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_headers_and_rows_from_text(): void
     {
-        $this->blade('<x-email::table headers="first_name, last_name" columns="1:John|Doe, 2:Jane|Doe" />')
+        $this->blade('<x-email::table headers="first_name, last_name" rows="1:John|Doe, 2:Jane|Doe" />')
             ->assertSeeInOrder([
                 '>First name</th>', '>Last name</th>',
                 '>John</td>', '>Doe</td>',
@@ -99,9 +99,9 @@ class TableTest extends TestCase
     #[Test]
     public function it_renders_headers_and_rows_from_arrays(): void
     {
-        $this->blade('<x-email::table :headers="$headers" :columns="$columns" />', [
+        $this->blade('<x-email::table :headers="$headers" :rows="$rows" />', [
             'headers' => ['First name', 'Last name'],
-            'columns' => [['John', 'Doe'], ['Jane', 'Doe']],
+            'rows' => [['John', 'Doe'], ['Jane', 'Doe']],
         ])->assertSeeInOrder([
             '>First name</th>', '>Last name</th>',
             '>John</td>', '>Doe</td>',
@@ -112,7 +112,7 @@ class TableTest extends TestCase
     #[Test]
     public function it_tells_screen_readers_what_its_headers_describe(): void
     {
-        $html = (string) $this->blade('<x-email::table row-index="true" headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" />');
+        $html = (string) $this->blade('<x-email::table row-index="true" headers="First name, Last name" rows="1:John|Doe, 2:Jane|Doe" />');
 
         $this->assertSame(3, preg_match_all('/<th\s+scope="col"/', $html));
     }
@@ -121,7 +121,7 @@ class TableTest extends TestCase
     #[DataProvider('directions')]
     public function it_aligns_its_cells_with_the_start_of_a_line(string $lang, string $expected): void
     {
-        $html = (string) $this->blade('<x-email::layout :lang="$lang"><x-email::table row-index="true" headers="Name" columns="1:John,2:Jane" /></x-email::layout>', ['lang' => $lang]);
+        $html = (string) $this->blade('<x-email::layout :lang="$lang"><x-email::table row-index="true" headers="Name" rows="1:John,2:Jane" /></x-email::layout>', ['lang' => $lang]);
 
         $this->assertSame(4, substr_count($html, sprintf('align="%s"', $expected)));
     }
@@ -131,9 +131,9 @@ class TableTest extends TestCase
     {
         $this->assertSame(
             "First name: John\nLast name: Doe\n\nFirst name: Jane\nLast name: Doe",
-            $this->text('<x-email::table headers="first_name, Last name" columns="1:John|Doe, 2:Jane|Doe" />'),
+            $this->text('<x-email::table headers="first_name, Last name" rows="1:John|Doe, 2:Jane|Doe" />'),
         );
-        $this->assertSame("#1\nName: John\n\n#2\nName: Jane", $this->text('<x-email::table headers="Name" columns="John, Jane" row-index="true" />'));
+        $this->assertSame("#1\nName: John\n\n#2\nName: Jane", $this->text('<x-email::table headers="Name" rows="John, Jane" row-index="true" />'));
     }
 
     #[Test]

@@ -37,7 +37,7 @@ class AccessibleMailTest extends TestCase
                 </x-email::grid>
                 <x-email::image src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Freddie waving" />
                 <x-email::image src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
-                <x-email::table headers="Name" columns="1:John,2:Jane" />
+                <x-email::table headers="Name" rows="1:John,2:Jane" />
                 <x-email::subcopy>Dolor sit amet <a href="https://example.com/verify">https://example.com/verify</a></x-email::subcopy>
                 <x-email::footer email="john@example.com" city="Rome" country="Italy" phone="+1 555 0100" />
             </x-email::layout>

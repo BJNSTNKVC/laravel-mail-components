@@ -32,7 +32,7 @@
 
     <x-email::image src="https://example.com/image.png" alt="Freddie waving" width="100" />
 
-    <x-email::table headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" row-index="true" />
+    <x-email::table headers="First name, Last name" rows="1:John|Doe, 2:Jane|Doe" row-index="true" />
 
     <x-email::subcopy>Unsubscribe from this list — any time.</x-email::subcopy>
 
