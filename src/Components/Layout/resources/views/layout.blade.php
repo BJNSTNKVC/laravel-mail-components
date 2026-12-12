@@ -134,7 +134,7 @@
                 color: {{ Theme::hex($color) }};
             }
 
-            .header__link, .footer__link {
+            .header__link, .footer__link, .notification__link {
                 color: {{ Theme::hex($color) }} !important;
             }
 

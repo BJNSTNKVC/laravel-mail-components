@@ -51,6 +51,9 @@ return [
     // Send a plain-text version with every email built from the Layout component, unless the email has its own.
     'plain_text' => true,
 
+    // Send Laravel's notifications, such as password resets, with a template built from the components.
+    'notifications' => false,
+
     // Your brand. Components below can use its colors by name (E.g. 'surface'). Values you leave out keep their defaults.
     'theme' => [
         'primary' => '#000000',

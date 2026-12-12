@@ -49,6 +49,9 @@ when images are blocked.
 The text follows your app's locale, or the one a Mailable is sent in with the `locale` method, in the HTML and
 plain-text versions alike. Languages without a translation use your app's fallback locale, then English.
 
+The [notification template](#notification-template) uses Laravel's own lines instead, so it follows the translations
+your app has for Laravel's notifications.
+
 ### Styles
 
 Components carry their styles inline, so emails look the same in clients that strip stylesheets, and there is nothing
@@ -233,6 +236,36 @@ Open
 Without a `color` they follow the Button component's default, while `success` is green and `error` is red. Panels use
 the theme's `surface` and `border` colors. Classic Outlook shows these buttons with square corners and only as wide as
 their text.
+
+#### Notification template
+
+The theme styles Laravel's own notification template, so its logo and footer still come from Laravel's layout. To send
+notifications with a template built from the components instead, with the Header and Footer as you set them up, turn it
+on in the config file:
+
+```php
+'notifications' => true,
+```
+
+Every notification that uses Laravel's template, such as password reset and email verification, then goes out with the
+Layout, Header, Content, Button, Subcopy and Footer components, also when you preview it by returning its `MailMessage`
+from a route. The greeting, lines, button, sign-off and the address below the button stay where Laravel puts them:
+
+```php
+return (new MailMessage)
+    ->greeting('Hello John Doe!')
+    ->line('Please verify your email address, or read the **docs** first.')
+    ->action('Verify Email Address', 'https://example.com/verify')
+    ->salutation('Thanks, Freddie');
+```
+
+Lines keep their markdown, such as `**bold**` and `[links](https://example.com)`, and the button is green for `success()`
+notifications and red for `error()` ones. The text comes from Laravel's own lines, such as `Hello!` and `Regards,`, so
+the translations your app has for Laravel's notifications apply as they are. The plain-text version is built from the
+components, like the text of every other email.
+
+The template doesn't need the markdown theme, as the components bring their own styles. Notifications that set a
+template of their own with the `markdown`, `view` or `template` method keep it.
 
 ### Mail Components
 
@@ -477,6 +510,10 @@ now, our email looks as follows:
 
 - **plain_text** - *Determines whether emails are sent with a plain-text version (defaults to `true`). See
   [Plain text](#plain-text).*
+
+
+- **notifications** - *Determines whether Laravel's notifications use the template built from the components (defaults
+  to `false`). See [Notification template](#notification-template).*
 
 
 - **theme** - *Array containing the colors, font and corners of every component. See [Theme](#theme).*

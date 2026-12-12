@@ -158,7 +158,7 @@ class FooterTest extends TestCase
     public function it_gives_the_links_the_text_color_in_classic_outlook(): void
     {
         $this->blade('<x-email::layout><x-email::footer email="john@example.com" /></x-email::layout>')
-            ->assertSee('.header__link, .footer__link {', false);
+            ->assertSee('.header__link, .footer__link, .notification__link {', false);
     }
 
     #[Test]
