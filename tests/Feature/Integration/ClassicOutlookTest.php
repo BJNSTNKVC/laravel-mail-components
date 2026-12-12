@@ -78,7 +78,7 @@ class ClassicOutlookTest extends TestCase
                     <x-slot:one>First</x-slot:one>
                     <x-slot:two>Second</x-slot:two>
                 </x-email::grid>
-                <x-email::table headers="Name" columns="1:John,2:Jane" />
+                <x-email::table headers="Name" rows="1:John,2:Jane" />
                 <x-email::subcopy>Lorem ipsum</x-email::subcopy>
                 <x-email::footer email="john@example.com" />
             </x-email::layout>

@@ -61,7 +61,7 @@ class MarkdownMailTest extends TestCase
                     <x-email::button id="success" url="https://example.com" title="Success" color="green" />
                     <x-email::button id="outlined" url="https://example.com" title="Outlined" color="blue-t" />
                 </x-email::content>
-                <x-email::table headers="Name" columns="1:John" />
+                <x-email::table headers="Name" rows="1:John" />
                 <x-email::subcopy>Lorem ipsum</x-email::subcopy>
                 <x-email::footer><span id="footer">Lorem ipsum</span></x-email::footer>
             </x-email::layout>
@@ -84,8 +84,8 @@ class MarkdownMailTest extends TestCase
                 'header' => '.header__link',
                 'heading' => 'h1',
                 'text' => '#content p',
-                'head cell' => '.table th',
-                'cell' => '.table td',
+                'head cell' => '.table__data th',
+                'cell' => '.table__data td',
                 'subcopy' => '.subcopy__content',
                 'footer' => '#footer',
             ], ['primary' => '#primary', 'success' => '#success', 'outlined' => '#outlined'], 'td');

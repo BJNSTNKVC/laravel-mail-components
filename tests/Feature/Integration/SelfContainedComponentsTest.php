@@ -49,7 +49,7 @@ class SelfContainedComponentsTest extends TestCase
             'image' => ['<x-email::image src="https://example.com/image.png" alt="Lorem ipsum" />'],
             'spacer' => ['<x-email::spacer />'],
             'subcopy' => ['<x-email::subcopy>Lorem ipsum</x-email::subcopy>'],
-            'table' => ['<x-email::table headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" />'],
+            'table' => ['<x-email::table headers="First name, Last name" rows="1:John|Doe, 2:Jane|Doe" />'],
         ];
     }
 }

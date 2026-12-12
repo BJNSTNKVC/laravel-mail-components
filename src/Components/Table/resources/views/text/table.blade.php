@@ -1,10 +1,11 @@
-@foreach($columns as $column)
+@foreach($rows as $row)
     <section>
         @if($rowIndex)
             <div>#{{ $loop->iteration }}</div>
         @endif
-        @foreach($headers as $header)
-            <div>{{ Str::ucfirst(str_replace(['_'], [' '], $header)) }}: {{ $model ? $column[$header] : (is_string($column) ? $column : $column[$loop->index]) }}</div>
+        @foreach($row as $value)
+            @continue($value === '')
+            <div>{{ filled($headers[$loop->index] ?? '') ? $headers[$loop->index].': ' : '' }}{{ $value }}</div>
         @endforeach
     </section>
 @endforeach

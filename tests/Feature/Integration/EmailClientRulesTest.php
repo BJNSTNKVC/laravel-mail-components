@@ -167,8 +167,11 @@ class EmailClientRulesTest extends TestCase
                 '<x-email::subcopy background="#fef3c7" id="help" style="font-size: 14px;"><p>Lorem <a href="https://example.com">ipsum</a></p></x-email::subcopy>',
             ],
             'table' => [
-                '<x-email::table headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" row-index="true" />',
-                '<x-email::table background="transparent" header-background="transparent" headers="Name" columns="1:John" />',
+                '<x-email::table headers="First name, Last name" rows="1:John|Doe, 2:Jane|Doe" row-index="true" />',
+                '<x-email::table background="transparent" header-background="transparent" headers="Name" rows="1:John" />',
+                '<x-email::table background="#1e3a8a" header-background="primary" id="orders" style="font-size: 18px;" headers="Time, Link" rows="1:10:30|https://example.com, 2:Lorem &amp; ipsum" />',
+                '<x-email::table :model="[[\'first_name\' => \'John\', \'email\' => \'john@example.com\']]" row-index="true" />',
+                '<x-email::table rows="John|Doe, Jane|Doe" />',
             ],
         ];
     }

@@ -172,10 +172,16 @@ div.table th, div.table td {
 
 div.table th {
     background-color: {{ $table->headerBackground }};
+@if($table->headerColor)
+    color: {{ $table->headerColor }};
+@endif
     border-bottom: 2px solid {{ $table->borderColor }};
 }
 
 div.table td {
+@if($table->color)
+    color: {{ $table->color }};
+@endif
     border-bottom: 1px solid {{ $table->borderColor }};
 }
 

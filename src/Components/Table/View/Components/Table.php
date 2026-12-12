@@ -1,128 +1,195 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\MailComponents\Components\Table\View\Components;
 
 use Bjnstnkvc\MailComponents\Helpers\Theme;
-use Closure;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use Stringable;
 
 class Table extends Component
 {
     /**
-     * @var string Table background color.
-     */
-    public $background;
-
-    /**
      * Class for the background in dark mode.
      */
-    public string $dark;
-
-    /**
-     * @var string Table Header background color.
-     */
-    public $headerBackground;
+    public readonly string $dark;
 
     /**
      * Class for the header background in dark mode.
      */
-    public string $darkHeader;
-
-    /**
-     * Color of the lines between rows.
-     */
-    public string $borderColor;
+    public readonly string $darkHeader;
 
     /**
      * Class for the lines between rows in dark mode.
      */
-    public string $darkBorder;
+    public readonly string $darkBorder;
 
     /**
-     * @var bool Determine whether to show table row index column.
+     * Text color readable on the background, if it has one.
      */
-    public $rowIndex;
+    public readonly ?string $color;
 
     /**
-     * @var object|null Table Eloquent model.
+     * Class for the text color in dark mode.
      */
-    public $model;
+    public readonly string $darkText;
 
     /**
-     * @var string|array Table headers.
+     * Text color readable on the header background, if any.
      */
-    public $headers;
+    public readonly ?string $headerColor;
 
     /**
-     * @var string|array Table columns.
+     * Class for the header text color in dark mode.
      */
-    public $columns;
+    public readonly string $darkHeaderText;
 
     /**
      * Create a new component instance.
      *
-     * @return void
+     * @param  Arrayable<array-key, mixed>|array<array-key, mixed>|null  $model
+     * @param  array<array-key, mixed>|string|null  $headers
+     * @param  array<array-key, mixed>|string|null  $rows
      */
-    public function __construct($background = null, $headerBackground = null, ?string $borderColor = null, $rowIndex = false, $model = null, $headers = null, $columns = null)
-    {
-        $this->background = Theme::color($background ?: config('mail_components.table.background'));
-        $this->dark = Theme::dark('bg', $background ?: config('mail_components.table.background'));
-        $this->headerBackground = Theme::color($headerBackground ?: config('mail_components.table.header_background'));
-        $this->darkHeader = Theme::dark('bg', $headerBackground ?: config('mail_components.table.header_background'));
-        $this->borderColor = Theme::color($borderColor ?: config('mail_components.table.border_color', 'border'));
-        $this->darkBorder = Theme::dark('border', $borderColor ?: config('mail_components.table.border_color', 'border'));
-        $this->rowIndex = filter_var($rowIndex ?: config('mail_components.table.row_index'), FILTER_VALIDATE_BOOLEAN);
-        $this->model = $model;
-        $this->columns = $this->model ?: $this->toArray($columns);
-        $this->headers = $this->model ? $this->getModelColumns() : $this->toArray($headers);
-    }
+    public function __construct(
+        /** Background color, or the name of a theme color. */
+        public ?string $background = null,
+        /** Background color of the header row. */
+        public ?string $headerBackground = null,
+        /** Color of the lines between rows. */
+        public ?string $borderColor = null,
+        /** Whether to number the rows. */
+        public bool|string|null $rowIndex = null,
+        /** Records whose keys become the headers. */
+        public Arrayable|array|null $model = null,
+        /** Headers, as a comma-separated list or an array. */
+        public array|string|null $headers = null,
+        /** Rows, as a comma-separated list or an array. */
+        public array|string|null $rows = null,
+    ) {
+        $background = $background ?: config()->string('mail_components.table.background', 'surface');
+        $headerBackground = $headerBackground ?: config()->string('mail_components.table.header_background', 'muted');
+        $borderColor = $borderColor ?: config()->string('mail_components.table.border_color', 'border');
 
-    /**
-     * Convert String values to array.
-     */
-    protected function toArray($values): array
-    {
-        // Initialize values array.
-        $preparedValues = [];
+        $this->background = Theme::color($background);
+        $this->dark = Theme::dark('bg', $background);
+        $this->headerBackground = Theme::color($headerBackground);
+        $this->darkHeader = Theme::dark('bg', $headerBackground);
+        $this->borderColor = Theme::color($borderColor);
+        $this->darkBorder = Theme::dark('border', $borderColor);
+        $this->rowIndex = filter_var($rowIndex ?? config('mail_components.table.row_index', false), FILTER_VALIDATE_BOOLEAN);
 
-        if (is_null($values)) {
-            return [];
+        [$this->color, $this->darkText] = $this->text($background);
+        [$this->headerColor, $this->darkHeaderText] = $this->text($this->headerBackground === 'transparent' ? $background : $headerBackground);
+
+        if ($model !== null) {
+            $records = array_map($this->record(...), array_values($model instanceof Arrayable ? $model->toArray() : $model));
+            $keys = array_values(array_unique(array_merge(...array_map(array_keys(...), $records))));
+
+            $headers = array_map(strval(...), $keys);
+            $rows = array_map(fn (array $record): array => array_map(fn (int|string $key): mixed => $record[$key] ?? null, $keys), $records);
         }
 
-        if (is_string($values)) {
-            foreach (Str::of($values)->split('/(\s*,*\s*)*,+(\s*,*\s*)*/') as $value) {
-                $exploded = Str::of($value)->explode(':');
+        $headers = is_string($headers) ? array_map($this->decode(...), $this->split($headers)) : array_map($this->cell(...), array_values($headers ?? []));
+        $rows = is_string($rows) ? array_map($this->row(...), $this->split($rows)) : array_map($this->cells(...), array_values($rows ?? []));
 
-                if (Str::contains($exploded->last(), '|')) {
-                    $preparedValues[$exploded->first()] = Str::of($exploded->last())->explode('|');
-                } else {
-                    $preparedValues[$exploded->first()] = $exploded->last();
-                }
-            }
+        $count = max([count($headers), ...array_map(count(...), $rows)]);
 
-            return $preparedValues;
-        }
-
-        return $values;
+        $this->headers = $headers === [] ? [] : array_map(
+            fn (string $header): string => Str::ucfirst(str_replace('_', ' ', $header)),
+            array_pad($headers, $count, ''),
+        );
+        $this->rows = array_map(fn (array $row): array => array_pad($row, $count, ''), $rows);
     }
 
     /**
-     * Get Model column names.
+     * Get the view that represents the component.
      */
-    public function getModelColumns(): array
-    {
-        return array_keys(array_merge(...array_values(is_object($this->model) ? $this->model->toArray() : $this->model)));
-    }
-
-    /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
-     */
-    public function render()
+    public function render(): View
     {
         return view('mail-components::table');
+    }
+
+    /**
+     * Text color and its dark class readable on a background.
+     *
+     * @return array{string|null, string}
+     */
+    private function text(string $background): array
+    {
+        if (Theme::color($background) === 'transparent') {
+            return [null, ''];
+        }
+
+        $named = $background.'_text';
+        $text = is_string(config('mail_components.theme.'.$named))
+            ? $named
+            : Theme::readable([config()->string('mail_components.layout.color', 'text'), '#000000', '#ffffff'], $background);
+
+        // Only theme colors turn dark, so only their text needs a dark color.
+        $dark = str_starts_with(Theme::dark('bg', $background), 'dark-bg-') ? (Theme::dark('text', $named) ?: Theme::dark('text', 'text')) : '';
+
+        return [Theme::color($text), $dark];
+    }
+
+    /**
+     * Turn a record into an array of its values.
+     *
+     * @return array<array-key, mixed>
+     */
+    private function record(mixed $record): array
+    {
+        return $record instanceof Arrayable ? $record->toArray() : (array) $record;
+    }
+
+    /**
+     * Turn a row written as text into its cells.
+     *
+     * @return list<string>
+     */
+    private function row(string $row): array
+    {
+        // Anything before the first colon names the row and is left out.
+        return array_map($this->decode(...), explode('|', Str::contains($row, ':') ? Str::after($row, ':') : $row));
+    }
+
+    /**
+     * Turn a row given as an array or a value into cells.
+     *
+     * @return list<string>
+     */
+    private function cells(mixed $row): array
+    {
+        return array_map($this->cell(...), is_array($row) ? array_values($row) : [$row]);
+    }
+
+    /**
+     * Turn a value into the text of its cell.
+     */
+    private function cell(mixed $value): string
+    {
+        return is_scalar($value) || $value instanceof Stringable ? (string) $value : '';
+    }
+
+    /**
+     * Trim text and undo the escaping Blade gives attributes.
+     */
+    private function decode(string $text): string
+    {
+        return html_entity_decode(trim($text), ENT_QUOTES | ENT_HTML5);
+    }
+
+    /**
+     * Split a list at its commas, leaving blank parts out.
+     *
+     * @return list<string>
+     */
+    private function split(string $text): array
+    {
+        return array_values(array_filter(array_map(trim(...), explode(',', $text)), fn (string $part): bool => $part !== ''));
     }
 }

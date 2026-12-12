@@ -83,7 +83,7 @@ class ThemedComponentsTest extends TestCase
                 <x-email::hero title="Welcome" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />
                 <x-email::content>Lorem ipsum</x-email::content>
                 <x-email::grid>Lorem ipsum</x-email::grid>
-                <x-email::table headers="Name" columns="1:John,2:Jane" />
+                <x-email::table headers="Name" rows="1:John,2:Jane" />
                 <x-email::button url="https://example.com" color="primary-t" title="Open" />
                 <x-email::subcopy>Lorem ipsum</x-email::subcopy>
                 <x-email::footer email="john@example.com" />
@@ -113,7 +113,7 @@ class ThemedComponentsTest extends TestCase
             'layout' => ['<x-email::layout background="surface" />'],
             'spacer' => ['<x-email::spacer background="surface" />'],
             'subcopy' => ['<x-email::subcopy background="surface" />'],
-            'table' => ['<x-email::table background="surface" />'],
+            'table' => ['<x-email::table background="surface" headers="Name" />'],
             'table header' => ['<x-email::table background="transparent" header-background="surface" headers="Name" />'],
         ];
     }
