@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-12
+
 ### Added
 
 - A changelog recording notable changes for each release.
@@ -217,7 +219,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `mail-components` theme for Laravel's markdown emails.
 - `components:publish` and `components:restore` commands, which copy components into an app and switch back to the package ones.
 
-[Unreleased]: https://github.com/BJNSTNKVC/laravel-mail-components/compare/1.1.5...HEAD
+[Unreleased]: https://github.com/BJNSTNKVC/laravel-mail-components/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/BJNSTNKVC/laravel-mail-components/compare/1.1.5...2.0.0
 [1.1.5]: https://github.com/BJNSTNKVC/laravel-mail-components/compare/1.1.4...1.1.5
 [1.1.4]: https://github.com/BJNSTNKVC/laravel-mail-components/compare/1.1.3...1.1.4
 [1.1.3]: https://github.com/BJNSTNKVC/laravel-mail-components/compare/1.1.2...1.1.3
