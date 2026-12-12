@@ -161,6 +161,7 @@ return [
 
     // Mail Image component settings.
     'image' => [
+        'width' => 600,
         'is_responsive' => false,
         'as_section' => true,
     ],

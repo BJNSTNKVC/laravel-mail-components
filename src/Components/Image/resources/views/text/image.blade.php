@@ -1,5 +1,5 @@
 @if($asSection)
-    <p>{{ $alt }}</p>
+    <p>{!! e($alt, false) !!}</p>
 @else
-    {{ $alt }}
+    {!! e($alt, false) !!}
 @endif
