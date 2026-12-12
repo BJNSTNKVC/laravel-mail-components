@@ -10,9 +10,10 @@ class CopiedButton extends Component
 {
     /**
      * Create a new component instance.
+     *
+     * @param  string|null  $title  Label of the button.
      */
     public function __construct(
-        /** Label of the button. */
         public readonly ?string $title = null,
     ) {}
 

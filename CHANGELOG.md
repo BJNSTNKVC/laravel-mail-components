@@ -79,6 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Table with no headers and no rows renders nothing, and one with rows but no headers leaves out the header row.
 - The README is a short landing page with light and dark artwork, a quick start and links to each component's docs and the guides.
 - The config file explains each value in a comment block in the style of Laravel's own config files.
+- Component classes take every attribute as a promoted constructor parameter, with Laravel's `#[Config]` attribute on those the config file sets, so a published copy shows each attribute and its default in one place.
+- An attribute bound to `null`, such as `:width="null"`, takes its value from the config like one left out, and so does an empty one, unless it can be empty, such as the Footer component's details. A `width` or `height` of `0` on the Button and Header components is kept, instead of falling back to the config.
 
 ### Removed
 

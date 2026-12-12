@@ -20,7 +20,7 @@ class ImageTest extends TestCase
             'as_section' => false,
         ]]);
 
-        $image = new Image('https://example.com/image.png');
+        $image = Image::resolve(['src' => 'https://example.com/image.png']);
 
         $this->assertSame([300, null, true, false], [$image->width, $image->height, $image->isResponsive, $image->asSection]);
     }
@@ -30,7 +30,7 @@ class ImageTest extends TestCase
     {
         config(['mail_components.image' => []]);
 
-        $image = new Image('https://example.com/image.png');
+        $image = Image::resolve(['src' => 'https://example.com/image.png']);
 
         $this->assertSame([null, 568, null, false, true], [$image->alt, $image->width, $image->height, $image->isResponsive, $image->asSection]);
     }
@@ -44,7 +44,7 @@ class ImageTest extends TestCase
             'as_section' => true,
         ]]);
 
-        $image = new Image('https://example.com/image.png', 'Freddie', 200, 100, true, false);
+        $image = Image::resolve(['src' => 'https://example.com/image.png', 'alt' => 'Freddie', 'width' => 200, 'height' => 100, 'isResponsive' => true, 'asSection' => false]);
 
         $this->assertSame(
             ['https://example.com/image.png', 'Freddie', 200, 100, true, false],
@@ -56,7 +56,7 @@ class ImageTest extends TestCase
     #[DataProvider('sizes')]
     public function it_fits_the_email(?int $width, ?int $height, bool $asSection, int $expectedWidth, ?int $expectedHeight): void
     {
-        $image = new Image('https://example.com/image.png', width: $width, height: $height, asSection: $asSection);
+        $image = Image::resolve(['src' => 'https://example.com/image.png', 'width' => $width, 'height' => $height, 'asSection' => $asSection]);
 
         $this->assertSame([$expectedWidth, $expectedHeight], [$image->width, $image->height]);
     }
@@ -67,7 +67,7 @@ class ImageTest extends TestCase
     {
         config(['mail_components.image.width' => $config]);
 
-        $this->assertSame($expected, (new Image('https://example.com/image.png'))->width);
+        $this->assertSame($expected, Image::resolve(['src' => 'https://example.com/image.png'])->width);
     }
 
     #[Test]
@@ -76,7 +76,7 @@ class ImageTest extends TestCase
     {
         config(['mail_components.image.is_responsive' => $config]);
 
-        $this->assertSame($expected, (new Image('https://example.com/image.png', isResponsive: $given))->isResponsive);
+        $this->assertSame($expected, Image::resolve(['src' => 'https://example.com/image.png', 'isResponsive' => $given])->isResponsive);
     }
 
     #[Test]
@@ -85,13 +85,13 @@ class ImageTest extends TestCase
     {
         config(['mail_components.image.as_section' => $config]);
 
-        $this->assertSame($expected, (new Image('https://example.com/image.png', asSection: $given))->asSection);
+        $this->assertSame($expected, Image::resolve(['src' => 'https://example.com/image.png', 'asSection' => $given])->asSection);
     }
 
     #[Test]
     public function it_renders_the_image_view(): void
     {
-        $this->assertSame('mail-components::image', (new Image('https://example.com/image.png'))->render()->name());
+        $this->assertSame('mail-components::image', Image::resolve(['src' => 'https://example.com/image.png'])->render()->name());
     }
 
     /**

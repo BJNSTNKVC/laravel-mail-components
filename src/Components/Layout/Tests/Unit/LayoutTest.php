@@ -15,7 +15,7 @@ class LayoutTest extends TestCase
     #[DataProvider('backgrounds')]
     public function it_resolves_its_background(?string $background, string $expected, string $dark): void
     {
-        $layout = new Layout(background: $background);
+        $layout = Layout::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $dark], [$layout->background, $layout->dark]);
     }
@@ -25,7 +25,7 @@ class LayoutTest extends TestCase
     {
         config(['mail_components.layout' => ['background' => 'surface', 'color' => '#333333']]);
 
-        $layout = new Layout;
+        $layout = Layout::resolve([]);
 
         $this->assertSame(['#ffffff', '#333333'], [$layout->background, $layout->color]);
     }
@@ -35,7 +35,7 @@ class LayoutTest extends TestCase
     {
         config(['mail_components.layout' => []]);
 
-        $layout = new Layout;
+        $layout = Layout::resolve([]);
 
         $this->assertSame(['#f2f2f2', '#000000', null], [$layout->background, $layout->color, $layout->font]);
     }
@@ -45,7 +45,7 @@ class LayoutTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $layout = new Layout;
+        $layout = Layout::resolve([]);
 
         $this->assertSame(['', ''], [$layout->dark, $layout->darkText]);
     }
@@ -54,7 +54,7 @@ class LayoutTest extends TestCase
     #[DataProvider('colors')]
     public function it_resolves_its_text_color(?string $color, string $expected, string $dark): void
     {
-        $layout = new Layout(color: $color);
+        $layout = Layout::resolve(['color' => $color]);
 
         $this->assertSame([$expected, $dark], [$layout->color, $layout->darkText]);
     }
@@ -64,15 +64,15 @@ class LayoutTest extends TestCase
     {
         config(['app.name' => 'Example']);
 
-        $this->assertSame('Example', (new Layout)->title);
-        $this->assertSame('Welcome', (new Layout(title: 'Welcome'))->title);
+        $this->assertSame('Example', Layout::resolve([])->title);
+        $this->assertSame('Welcome', Layout::resolve(['title' => 'Welcome'])->title);
     }
 
     #[Test]
     public function it_has_no_preview_text_by_default(): void
     {
-        $this->assertNull((new Layout)->preview);
-        $this->assertSame('Lorem ipsum', (new Layout(preview: 'Lorem ipsum'))->preview);
+        $this->assertNull(Layout::resolve([])->preview);
+        $this->assertSame('Lorem ipsum', Layout::resolve(['preview' => 'Lorem ipsum'])->preview);
     }
 
     #[Test]
@@ -81,7 +81,7 @@ class LayoutTest extends TestCase
     {
         config(['mail_components.layout.font_link' => 'https://example.com/config.css']);
 
-        $this->assertSame($expected, (new Layout(font: $font))->font);
+        $this->assertSame($expected, Layout::resolve(['font' => $font])->font);
     }
 
     #[Test]
@@ -89,8 +89,8 @@ class LayoutTest extends TestCase
     {
         config(['mail_components.theme.font' => 'Georgia']);
 
-        $this->assertSame('Georgia', (new Layout)->fontFamily);
-        $this->assertSame('Verdana', (new Layout(fontFamily: 'Verdana'))->fontFamily);
+        $this->assertSame('Georgia', Layout::resolve([])->fontFamily);
+        $this->assertSame('Verdana', Layout::resolve(['fontFamily' => 'Verdana'])->fontFamily);
     }
 
     #[Test]
@@ -98,15 +98,15 @@ class LayoutTest extends TestCase
     {
         app()->setLocale('pt_BR');
 
-        $this->assertSame('pt-BR', (new Layout)->lang);
-        $this->assertSame('es', (new Layout(lang: 'es'))->lang);
+        $this->assertSame('pt-BR', Layout::resolve([])->lang);
+        $this->assertSame('es', Layout::resolve(['lang' => 'es'])->lang);
     }
 
     #[Test]
     #[DataProvider('directions')]
     public function it_takes_its_direction_from_the_language(string $lang, ?string $dir, string $expected): void
     {
-        $this->assertSame($expected, (new Layout(lang: $lang, dir: $dir))->dir);
+        $this->assertSame($expected, Layout::resolve(['lang' => $lang, 'dir' => $dir])->dir);
     }
 
     /**

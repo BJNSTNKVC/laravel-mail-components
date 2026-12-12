@@ -16,7 +16,7 @@ class SpacerTest extends TestCase
     {
         config(['mail_components.spacer' => ['height' => 24, 'background' => 'surface']]);
 
-        $spacer = new Spacer;
+        $spacer = Spacer::resolve([]);
 
         $this->assertSame([24, '#ffffff'], [$spacer->height, $spacer->background]);
     }
@@ -26,7 +26,7 @@ class SpacerTest extends TestCase
     {
         config(['mail_components.spacer' => []]);
 
-        $spacer = new Spacer;
+        $spacer = Spacer::resolve([]);
 
         $this->assertSame([16, 'transparent'], [$spacer->height, $spacer->background]);
     }
@@ -37,14 +37,14 @@ class SpacerTest extends TestCase
     {
         config(['mail_components.spacer.height' => 24]);
 
-        $this->assertSame($expected, (new Spacer(height: $height))->height);
+        $this->assertSame($expected, Spacer::resolve(['height' => $height])->height);
     }
 
     #[Test]
     #[DataProvider('backgrounds')]
     public function it_resolves_its_background(?string $background, string $expected, string $dark): void
     {
-        $spacer = new Spacer(background: $background);
+        $spacer = Spacer::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $dark], [$spacer->background, $spacer->dark]);
     }
@@ -54,7 +54,7 @@ class SpacerTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $this->assertSame('', (new Spacer(background: 'surface'))->dark);
+        $this->assertSame('', Spacer::resolve(['background' => 'surface'])->dark);
     }
 
     /**

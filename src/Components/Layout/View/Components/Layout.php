@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Layout\View\Components;
 
+use Bjnstnkvc\MailComponents\Concerns\FallsBackToConfig;
 use Bjnstnkvc\MailComponents\Helpers\Theme;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
@@ -12,6 +14,8 @@ use Illuminate\View\Component;
 
 class Layout extends Component
 {
+    use FallsBackToConfig;
+
     /**
      * Languages written from right to left.
      */
@@ -34,43 +38,41 @@ class Layout extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param  string  $background  Background color, or the name of a theme color.
+     * @param  string  $color  Text color, or the name of a theme color.
+     * @param  string  $title  Title of the email, defaulting to the app's name.
+     * @param  string|null  $preview  Text inboxes show next to the subject.
+     * @param  string|null  $font  Address or link tag of a web font.
+     * @param  string  $fontFamily  Font family of the email, defaulting to the theme's.
+     * @param  Htmlable|string|null  $head  Markup added to the head of the email.
+     * @param  string  $lang  Language of the email, defaulting to the app's locale.
+     * @param  string|null  $dir  Direction its text is read in: ltr or rtl.
      */
     public function __construct(
-        /** Background color, or the name of a theme color. */
-        public ?string $background = null,
-        /** Text color, or the name of a theme color. */
-        public ?string $color = null,
-        /** Title of the email, defaulting to the app's name. */
-        public ?string $title = null,
-        /** Text inboxes show next to the subject. */
+        #[Config('mail_components.layout.background')]
+        public string $background = 'background',
+        #[Config('mail_components.layout.color')]
+        public string $color = 'text',
+        #[Config('app.name')]
+        public readonly string $title = 'Laravel',
         public readonly ?string $preview = null,
-        /** Address or link tag of a web font. */
-        public ?string $font = null,
-        /** Font family of the email, defaulting to the theme's. */
-        public ?string $fontFamily = null,
-        /** Markup added to the head of the email. */
+        #[Config('mail_components.layout.font_link')]
+        public readonly ?string $font = null,
+        #[Config('mail_components.theme.font')]
+        public readonly string $fontFamily = 'Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial',
         public readonly Htmlable|string|null $head = null,
-        /** Language of the email, defaulting to the app's locale. */
-        public ?string $lang = null,
-        /** Direction its text is read in: ltr or rtl. */
+        #[Config('app.locale')]
+        public string $lang = 'en',
         public ?string $dir = null,
     ) {
-        /** @var string|null $link */
-        $link = config('mail_components.layout.font_link');
-
-        $background = $background ?: config()->string('mail_components.layout.background', 'background');
-        $color = $color ?: config()->string('mail_components.layout.color', 'text');
-
         $this->background = Theme::color($background);
         $this->dark = Theme::dark('bg', $background);
         $this->color = Theme::color($color);
         $this->darkText = $this->dark === 'dark-keep'
             ? $this->dark
             : (Theme::dark('text', $color) ?: Theme::dark('text', 'text'));
-        $this->title = $title ?: config()->string('app.name');
-        $this->font = $font ?? $link;
-        $this->fontFamily = $fontFamily ?: config()->string('mail_components.theme.font');
-        $this->lang = str_replace('_', '-', $lang ?: app()->getLocale());
+        $this->lang = str_replace('_', '-', $lang);
         $this->dir = $dir ?: $this->direction($this->lang);
     }
 

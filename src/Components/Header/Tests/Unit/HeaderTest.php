@@ -22,7 +22,7 @@ class HeaderTest extends TestCase
             'height' => 50,
         ]]);
 
-        $header = new Header;
+        $header = Header::resolve([]);
 
         $this->assertSame(
             ['https://example.com', 'https://example.com/logo.png', 120, 50, false],
@@ -35,7 +35,7 @@ class HeaderTest extends TestCase
     {
         config(['app.url' => 'https://example.com', 'mail_components.header' => []]);
 
-        $header = new Header;
+        $header = Header::resolve([]);
 
         $this->assertSame(
             ['https://example.com', null, 75, 75, true],
@@ -54,7 +54,7 @@ class HeaderTest extends TestCase
             'height' => 50,
         ]]);
 
-        $header = new Header('https://example.org', 'https://example.org/logo.png', 200, 80, false);
+        $header = Header::resolve(['appUrl' => 'https://example.org', 'logo' => 'https://example.org/logo.png', 'width' => 200, 'height' => 80, 'showLogo' => false]);
 
         $this->assertSame(
             ['https://example.org', 'https://example.org/logo.png', 200, 80, false],
@@ -68,7 +68,7 @@ class HeaderTest extends TestCase
     {
         config(['app.url' => $app, 'mail_components.header.app_url' => $config]);
 
-        $this->assertSame($expected, (new Header($appUrl))->appUrl);
+        $this->assertSame($expected, Header::resolve(['appUrl' => $appUrl])->appUrl);
     }
 
     #[Test]
@@ -76,13 +76,13 @@ class HeaderTest extends TestCase
     {
         config(['mail_components.header.logo' => 'https://example.com/logo.png']);
 
-        $this->assertSame('', (new Header(logo: ''))->logo);
+        $this->assertSame('', Header::resolve(['logo' => ''])->logo);
     }
 
     #[Test]
     public function it_takes_its_size_from_the_config_when_it_has_none(): void
     {
-        $header = new Header(width: 0, height: 0);
+        $header = Header::resolve(['width' => '', 'height' => null]);
 
         $this->assertSame([75, 75], [$header->width, $header->height]);
     }
@@ -93,13 +93,13 @@ class HeaderTest extends TestCase
     {
         config(['mail_components.header.show' => $config]);
 
-        $this->assertSame($expected, (new Header(showLogo: $given))->showLogo);
+        $this->assertSame($expected, Header::resolve(['showLogo' => $given])->showLogo);
     }
 
     #[Test]
     public function it_renders_the_header_view(): void
     {
-        $this->assertSame('mail-components::header', (new Header)->render()->name());
+        $this->assertSame('mail-components::header', Header::resolve([])->render()->name());
     }
 
     /**

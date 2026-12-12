@@ -16,7 +16,7 @@ class ContentTest extends TestCase
     {
         config(['mail_components.content.background' => 'surface']);
 
-        $content = new Content;
+        $content = Content::resolve([]);
 
         $this->assertSame(['#ffffff', 'dark-bg-surface'], [$content->background, $content->dark]);
     }
@@ -26,7 +26,7 @@ class ContentTest extends TestCase
     {
         config(['mail_components.content' => []]);
 
-        $this->assertSame('transparent', (new Content)->background);
+        $this->assertSame('transparent', Content::resolve([])->background);
     }
 
     #[Test]
@@ -34,14 +34,14 @@ class ContentTest extends TestCase
     {
         config(['mail_components.content.background' => 'surface']);
 
-        $this->assertSame('transparent', (new Content(background: 'transparent'))->background);
+        $this->assertSame('transparent', Content::resolve(['background' => 'transparent'])->background);
     }
 
     #[Test]
     #[DataProvider('backgrounds')]
     public function it_resolves_its_background(?string $background, string $expected, string $dark): void
     {
-        $content = new Content(background: $background);
+        $content = Content::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $dark], [$content->background, $content->dark]);
     }
@@ -51,7 +51,7 @@ class ContentTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $this->assertSame('', (new Content(background: 'surface'))->dark);
+        $this->assertSame('', Content::resolve(['background' => 'surface'])->dark);
     }
 
     /**

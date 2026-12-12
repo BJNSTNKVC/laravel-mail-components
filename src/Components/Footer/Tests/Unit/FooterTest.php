@@ -26,7 +26,7 @@ class FooterTest extends TestCase
             'phone' => '+1 555 0100',
         ]]);
 
-        $footer = new Footer;
+        $footer = Footer::resolve([]);
 
         $this->assertSame(
             ['john@example.com', 'Italy', 'Lazio', 'Rome', '123 Main Street', '100', '+1 555 0100', false, false],
@@ -39,7 +39,7 @@ class FooterTest extends TestCase
     {
         config(['mail_components.footer' => []]);
 
-        $footer = new Footer;
+        $footer = Footer::resolve([]);
 
         $this->assertSame(
             [null, null, null, null, null, null, null, true, true, '', '', ''],
@@ -62,7 +62,7 @@ class FooterTest extends TestCase
             'phone' => '+1 555 0100',
         ]]);
 
-        $footer = new Footer('jane@example.com', 'Spain', 'Madrid', 'Madrid', '456 Side Street', '28001', '+1 555 0199', false, false);
+        $footer = Footer::resolve(['email' => 'jane@example.com', 'country' => 'Spain', 'state' => 'Madrid', 'city' => 'Madrid', 'address' => '456 Side Street', 'zip' => '28001', 'phone' => '+1 555 0199', 'show' => false, 'showCopyright' => false]);
 
         $this->assertSame(
             ['jane@example.com', 'Spain', 'Madrid', 'Madrid', '456 Side Street', '28001', '+1 555 0199', false, false],
@@ -75,7 +75,7 @@ class FooterTest extends TestCase
     {
         config(['mail_components.footer' => ['email' => 'john@example.com', 'city' => 'Rome', 'phone' => '+1 555 0100']]);
 
-        $footer = new Footer(email: '', city: '', phone: '');
+        $footer = Footer::resolve(['email' => '', 'city' => '', 'phone' => '']);
 
         $this->assertSame(['', '', '', ''], [$footer->email, $footer->fullAddress, $footer->mapUrl, $footer->phoneUrl]);
     }
@@ -87,13 +87,13 @@ class FooterTest extends TestCase
     #[DataProvider('addresses')]
     public function it_joins_the_full_address(array $parts, string $expected): void
     {
-        $this->assertSame($expected, (new Footer(...$parts))->fullAddress);
+        $this->assertSame($expected, Footer::resolve($parts)->fullAddress);
     }
 
     #[Test]
     public function it_searches_the_full_address_on_a_map(): void
     {
-        $footer = new Footer(country: 'Italy', state: 'Lazio', city: 'Rome', address: '123 Main Street', zip: '00100');
+        $footer = Footer::resolve(['country' => 'Italy', 'state' => 'Lazio', 'city' => 'Rome', 'address' => '123 Main Street', 'zip' => '00100']);
 
         $this->assertSame('https://www.google.com/maps/search/?api=1&query=123%20Main%20Street%2C%20Rome%2C%2000100%2C%20Lazio%2C%20Italy', $footer->mapUrl);
     }
@@ -102,7 +102,7 @@ class FooterTest extends TestCase
     #[DataProvider('phones')]
     public function it_dials_the_phone(string $phone, string $expected): void
     {
-        $this->assertSame($expected, (new Footer(phone: $phone))->phoneUrl);
+        $this->assertSame($expected, Footer::resolve(['phone' => $phone])->phoneUrl);
     }
 
     #[Test]
@@ -111,7 +111,7 @@ class FooterTest extends TestCase
     {
         config(['mail_components.footer.show' => $config]);
 
-        $this->assertSame($expected, (new Footer(show: $given))->show);
+        $this->assertSame($expected, Footer::resolve(['show' => $given])->show);
     }
 
     #[Test]
@@ -120,13 +120,13 @@ class FooterTest extends TestCase
     {
         config(['mail_components.footer.show_copyright' => $config]);
 
-        $this->assertSame($expected, (new Footer(showCopyright: $given))->showCopyright);
+        $this->assertSame($expected, Footer::resolve(['showCopyright' => $given])->showCopyright);
     }
 
     #[Test]
     public function it_renders_the_footer_view(): void
     {
-        $this->assertSame('mail-components::footer', (new Footer)->render()->name());
+        $this->assertSame('mail-components::footer', Footer::resolve([])->render()->name());
     }
 
     /**

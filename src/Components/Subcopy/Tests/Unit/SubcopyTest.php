@@ -16,7 +16,7 @@ class SubcopyTest extends TestCase
     {
         config(['mail_components.subcopy.background' => 'surface']);
 
-        $subcopy = new Subcopy;
+        $subcopy = Subcopy::resolve([]);
 
         $this->assertSame(['#ffffff', 'dark-bg-surface'], [$subcopy->background, $subcopy->dark]);
     }
@@ -26,7 +26,7 @@ class SubcopyTest extends TestCase
     {
         config(['mail_components.subcopy' => []]);
 
-        $this->assertSame('transparent', (new Subcopy)->background);
+        $this->assertSame('transparent', Subcopy::resolve([])->background);
     }
 
     #[Test]
@@ -34,14 +34,14 @@ class SubcopyTest extends TestCase
     {
         config(['mail_components.subcopy.background' => 'surface']);
 
-        $this->assertSame('transparent', (new Subcopy(background: 'transparent'))->background);
+        $this->assertSame('transparent', Subcopy::resolve(['background' => 'transparent'])->background);
     }
 
     #[Test]
     #[DataProvider('backgrounds')]
     public function it_resolves_its_background(?string $background, string $expected, string $dark): void
     {
-        $subcopy = new Subcopy(background: $background);
+        $subcopy = Subcopy::resolve(['background' => $background]);
 
         $this->assertSame([$expected, $dark], [$subcopy->background, $subcopy->dark]);
     }
@@ -51,13 +51,13 @@ class SubcopyTest extends TestCase
     {
         config(['mail_components.dark_mode' => false]);
 
-        $this->assertSame('', (new Subcopy(background: 'surface'))->dark);
+        $this->assertSame('', Subcopy::resolve(['background' => 'surface'])->dark);
     }
 
     #[Test]
     public function it_renders_the_subcopy_view(): void
     {
-        $this->assertSame('mail-components::subcopy', (new Subcopy)->render()->name());
+        $this->assertSame('mail-components::subcopy', Subcopy::resolve([])->render()->name());
     }
 
     /**

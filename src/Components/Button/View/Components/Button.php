@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\MailComponents\Components\Button\View\Components;
 
+use Bjnstnkvc\MailComponents\Concerns\FallsBackToConfig;
 use Bjnstnkvc\MailComponents\Helpers\Theme;
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 class Button extends Component
 {
+    use FallsBackToConfig;
+
     /**
      * Text color.
      */
@@ -43,30 +47,30 @@ class Button extends Component
 
     /**
      * Create a new component instance.
+     *
+     * @param  string  $url  Address the button opens.
+     * @param  string|null  $title  Label of a button without a slot.
+     * @param  int  $width  Width inside the border in pixels.
+     * @param  int  $height  Height inside the border in pixels.
+     * @param  string  $color  Name of a button color, or a CSS color.
+     * @param  string|null  $textColor  Text color, or the name of a theme color.
+     * @param  int  $radius  Corner radius in pixels.
      */
     public function __construct(
-        /** Address the button opens. */
         public readonly string $url,
-        /** Label of a button without a slot. */
         public readonly ?string $title = null,
-        /** Width inside the border in pixels. */
-        public ?int $width = null,
-        /** Height inside the border in pixels. */
-        public ?int $height = null,
-        /** Name of a button color, or a CSS color. */
-        public ?string $color = null,
-        /** Text color, or the name of a theme color. */
+        #[Config('mail_components.button.width')]
+        public readonly int $width = 200,
+        #[Config('mail_components.button.height')]
+        public readonly int $height = 40,
+        #[Config('mail_components.button.color')]
+        public readonly string $color = 'primary',
         public readonly ?string $textColor = null,
-        /** Corner radius in pixels. */
-        public ?int $radius = null,
+        #[Config('mail_components.theme.radius')]
+        public readonly int $radius = 24,
     ) {
-        $this->width = $width ?: config()->integer('mail_components.button.width', 200);
-        $this->height = $height ?: config()->integer('mail_components.button.height', 40);
-        $this->color = $color ?: config()->string('mail_components.button.color', 'primary');
-        $this->radius = $radius ?? config()->integer('mail_components.theme.radius', 24);
-
-        $name = Str::chopEnd($this->color, '-t');
-        $outlined = Str::endsWith($this->color, '-t');
+        $name = Str::chopEnd($color, '-t');
+        $outlined = Str::endsWith($color, '-t');
 
         [$background, $label] = $this->colors($name);
 
