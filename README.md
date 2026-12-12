@@ -494,33 +494,12 @@ Component above will render following table:
 
 #### Image
 
-List of all properties Image component accepts is as follows:
-
-| Property      | Description                                                           |
-|---------------|-----------------------------------------------------------------------|
-| src           | Image source.                                                         |
-| alt           | Description of the image (screen readers skip an image without one).  |
-| width         | Image width (defaults to `auto`).                                     |
-| height        | Image height (defaults to `auto`).                                    |
-| is-responsive | Determine whether the Image is Responsive (defaults to `false`).      |
-| as-section    | Determine whether to display Image as a section (defaults to `true`). |
-
-In order to render the component, use the following syntax:
-
 ```blade
-<x-email::image />
+<x-email::image src="https://example.com/hills.png" alt="Green hills under a sunny sky" width="300" />
 ```
 
-By default, rendered image will not take more than it's width, no matter the screen size. If you add `is-responsive`
-property, and set it to `true`, image will take full screen width on smaller size screens.
-
-![Image responsiveness](docs/images/Image.gif)
-
-Image component by default is rendered as a mail section, meaning `img` tag is wrapped
-within [Mail Content component](#content) which will result in an image taking its own table row.
-
-In case you'd like to include an image as a part of another component or simply render it as it is, add `is-section`
-property and set it to `false`.
+A picture in a section of its own, or inside other components with `as-section="false"`. Without a `width`, it is as
+wide as the email. See the [Image docs](src/Components/Image/docs/README.md) for everything it does.
 
 #### Button
 
@@ -727,6 +706,7 @@ now, our email looks as follows:
 
 
 - **image** - *Array containing Mail Components Image settings.*
+    - **width** - *Image width in pixels when none is given (defaults to `600`, the width of the email).*
     - **is_responsive** - *Determines whether the Image component will be responsive.*
     - **as_section** - *Determines whether the Image component will be rendered as a section or as plain image.*
 
