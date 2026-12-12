@@ -142,6 +142,8 @@ class EmailClientRulesTest extends TestCase
             'hero' => [
                 '<x-email::hero background="surface" title="Welcome" subtitle="Lorem ipsum" button="Open" button-url="https://example.com" />',
                 '<x-email::hero background="https://example.com/hero.png" title="Welcome" button="Open" button-url="https://example.com" />',
+                '<x-email::hero background="#1e3a8a" height="0" id="welcome" style="font-size: 18px;" title="Lorem & ipsum" subtitle="Dolor" />',
+                '<x-email::hero background="primary"><x-slot:title><h2>Welcome</h2></x-slot:title> <x-slot:button><x-email::button url="https://example.com" color="white">Open</x-email::button></x-slot:button> </x-email::hero>',
             ],
             'image' => [
                 '<x-email::image src="https://example.com/image.png" width="300" />',
