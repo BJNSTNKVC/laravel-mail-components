@@ -2,6 +2,7 @@
 
 namespace Bjnstnkvc\MailComponents;
 
+use Bjnstnkvc\MailComponents\Console\Commands\InstallsComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\PublishesComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\RestoresComponents;
 use Bjnstnkvc\MailComponents\Helpers\MarkdownTheme;
@@ -28,6 +29,7 @@ class MailComponentsServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([
+                InstallsComponents::class,
                 PublishesComponents::class,
                 RestoresComponents::class,
             ]);
