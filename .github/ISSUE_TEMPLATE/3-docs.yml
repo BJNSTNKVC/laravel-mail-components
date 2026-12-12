@@ -1,5 +1,5 @@
 name: Documentation
-description: Something in the README or the component docs is missing, wrong or unclear.
+description: Something in the README, the guides or the component docs is missing, wrong or unclear.
 labels:
   - docs
 body:

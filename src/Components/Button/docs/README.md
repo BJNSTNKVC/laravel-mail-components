@@ -95,7 +95,7 @@ an `align` attribute, as `text-align` doesn't move it:
 ```
 
 Buttons one after another stack without a gap, so add a [Spacer](../../Spacer/docs/README.md) between them. To place
-them side by side, use a [Grid](../../../../README.md#grid).
+them side by side, use a [Grid](../../Grid/docs/README.md).
 
 ## Colors
 
@@ -111,7 +111,7 @@ outline, unless that is too pale to read, as with `yellow-t`:
 <x-email::button url="https://example.com" color="blue-t">Open</x-email::button>
 ```
 
-Change these colors or add your own in the [theme](../../../../README.md#theme):
+Change these colors or add your own in the [theme](../../../../docs/theming.md):
 
 ```php
 'theme' => [
@@ -149,8 +149,8 @@ same name:
 ```
 
 A `text-color` of its own shows in light mode only on buttons with a dark version, as it could be hard to read on the
-dark one. Use the name of a theme color to keep it in both. See [Dark mode](../../../../README.md#dark-mode) for the
-palette.
+dark one. Use the name of a theme color to keep it in both. See [Dark mode](../../../../docs/theming.md#dark-mode) for
+the palette.
 
 ## Classic Outlook
 
@@ -164,7 +164,7 @@ with the same address, label and colors. A few things differ there:
 ## Plain text
 
 In the plain-text version, a button is its label followed by the address, such as `Open: https://example.com`. See
-[Plain text](../../../../README.md#plain-text) for how the version is made.
+[Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is made.
 
 ## Accessibility
 

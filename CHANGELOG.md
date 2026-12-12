@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Grid component.
 - A docs page for the Hero component.
 - A docs page for the Table component.
+- Guides for installation, writing emails, configuration, theming, markdown emails and notifications, and publishing components, and a contributing guide for working on the package locally.
 
 ### Changed
 
@@ -76,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Table component's `columns` attribute is now `rows`, as it holds the rows.
 - Text in the Table component takes a color that is easy to read on its background and on its header's, instead of always the Layout's text color.
 - A Table with no headers and no rows renders nothing, and one with rows but no headers leaves out the header row.
+- The README is a short landing page with light and dark artwork, a quick start and links to each component's docs and the guides.
 
 ### Removed
 

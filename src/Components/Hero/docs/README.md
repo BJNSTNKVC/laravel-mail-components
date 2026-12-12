@@ -93,7 +93,7 @@ The config values live in `mail_components.php`:
 
 ## Background
 
-A color is the name of a [theme](../../../../README.md#theme) color, such as `surface` or `primary`, or any CSS color,
+A color is the name of a [theme](../../../../docs/theming.md) color, such as `surface` or `primary`, or any CSS color,
 such as `#1e3a8a` or `rgb(30, 58, 138)`. The text takes a color that is easy to read on it: the theme's text color
 named after the background when there is one, such as `primary_text` on `primary`, or else the Layout's text color, or
 black or white when that one is too hard to read.
@@ -194,13 +194,13 @@ Colors behind the text work as everywhere else.
 Without a background, the color behind the Hero shows in both modes. A theme color turns dark with the email, along
 with the text on it. A color of its own, such as `#1e3a8a`, stays the same and keeps its readable text. An image stays
 as it is, with the Layout's light background behind it and the Layout's light text color, so the text stays readable
-on images made for light mode. See [Dark mode](../../../../README.md#dark-mode) for the palette.
+on images made for light mode. See [Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Plain text
 
 In the plain-text version, the title, the subtitle and the button are blocks of their own, one below the other, with
 the button's text followed by its address. The background is left out. See
-[Plain text](../../../../README.md#plain-text) for how the version is made.
+[Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is made.
 
 ## Accessibility
 

@@ -80,8 +80,8 @@ component. Add a Spacer above and below for room around it:
 ## Dark mode
 
 Without a background, the color behind the Spacer shows in both modes. The name of a
-[theme](../../../../README.md#theme) color, such as `border`, turns dark with the email. A color of its own, such as
-`#fef3c7`, stays the same. See [Dark mode](../../../../README.md#dark-mode) for the palette.
+[theme](../../../../docs/theming.md) color, such as `border`, turns dark with the email. A color of its own, such as
+`#fef3c7`, stays the same. See [Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Classic Outlook
 
@@ -91,7 +91,7 @@ so a low one, such as a line of `1` pixel, keeps its height.
 ## Plain text
 
 In the plain-text version, a Spacer is an empty line, whatever its `height` or `background`. Several in a row add only
-one. See [Plain text](../../../../README.md#plain-text) for how the version is made.
+one. See [Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is made.
 
 ## Accessibility
 

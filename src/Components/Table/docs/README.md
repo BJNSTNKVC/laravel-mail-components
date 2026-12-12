@@ -164,7 +164,7 @@ with `$users->map->only(['first_name', 'email'])`, and rename a column with `as`
 
 ## Colors
 
-`background`, `header-background` and `border-color` take the name of a [theme](../../../../README.md#theme) color,
+`background`, `header-background` and `border-color` take the name of a [theme](../../../../docs/theming.md) color,
 such as `surface`, or any CSS color, such as `#fef3c7`. `transparent` leaves the color of whatever the Table is in.
 
 Text takes a color that is easy to read on its background: the theme's text color named after the background when
@@ -195,13 +195,13 @@ The Table fits the screen. Rows wider than the screen can be scrolled sideways i
 ## Dark mode
 
 A theme color turns dark with the email, along with the text on it. A color of its own, such as `#fef3c7`, stays the
-same and keeps its readable text. See [Dark mode](../../../../README.md#dark-mode) for the palette.
+same and keeps its readable text. See [Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Plain text
 
 In the plain-text version, every row is a block of its own, with each value on its own line after its header, such as
 `First name: John`. Empty values are left out, and a numbered row starts with its number, such as `#1`. See
-[Plain text](../../../../README.md#plain-text) for how the version is made.
+[Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is made.
 
 ## Accessibility
 

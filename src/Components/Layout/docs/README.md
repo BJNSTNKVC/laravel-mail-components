@@ -123,7 +123,7 @@ Some inboxes, such as Apple Mail, may show a summary of their own instead.
 The background covers the whole email. It sits on a table around your content as well as on the `<body>`, since clients
 such as Gmail and Outlook.com drop the one on the `<body>`.
 
-Both colors take the name of a [theme](../../../../README.md#theme) color, or any hex, `rgb()` or `hsl()` color:
+Both colors take the name of a [theme](../../../../docs/theming.md) color, or any hex, `rgb()` or `hsl()` color:
 
 ```blade
 <x-email::layout background="surface">
@@ -136,7 +136,7 @@ Both colors take the name of a [theme](../../../../README.md#theme) color, or an
 In dark mode, theme colors switch to their dark versions, for the Layout and everything inside it. A background of its
 own, such as `background="#fef3c7"`, looks the same in both modes and keeps its dark text. To give it a dark version,
 add it to the theme. The Layout prints the dark colors the email uses and no others, which keeps its `<style>` tag small
-enough for Gmail. See [Dark mode](../../../../README.md#dark-mode) for the palette and for turning it off.
+enough for Gmail. See [Dark mode](../../../../docs/theming.md#dark-mode) for the palette and for turning it off.
 
 ## Fonts
 
@@ -182,13 +182,13 @@ by side and the images at their own size. The column itself is styled inline and
 
 Classic Outlook for Windows ignores `max-width`, so it gets a table of its own that keeps the column 600px wide. The
 Layout also gives nested tables its text color and size there, and stops Windows display scaling from enlarging images.
-See [Classic Outlook](../../../../README.md#classic-outlook) for what looks different.
+See [Classic Outlook](../../../../docs/writing-emails.md#classic-outlook) for what looks different.
 
 ## Plain text
 
 Emails built from the Layout are sent with a plain-text version, made from the same template. The Layout adds nothing to
 it, so it holds your content alone, without the `title` and `preview`. See
-[Plain text](../../../../README.md#plain-text) for how it is made and for turning it off.
+[Plain text](../../../../docs/writing-emails.md#plain-text) for how it is made and for turning it off.
 
 ## Accessibility
 

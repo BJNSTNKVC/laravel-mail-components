@@ -113,13 +113,13 @@ Set the config's `as_section` to `false` to make this the default.
 
 Images look the same in both modes, and the color behind a section shows around them. An image with a transparent
 background, such as a dark logo, can be hard to see in dark mode, so give it a background of its own. See
-[Dark mode](../../../../README.md#dark-mode) for the palette.
+[Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Plain text
 
 In the plain-text version, the image is its `alt` text, as a block of its own, or inside the text around it with
-`as-section="false"`. An image without `alt` leaves nothing. See [Plain text](../../../../README.md#plain-text) for how
-the version is made.
+`as-section="false"`. An image without `alt` leaves nothing. See
+[Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is made.
 
 ## Accessibility
 

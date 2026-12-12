@@ -2,6 +2,8 @@
 
 /src/Components/*/Tests export-ignore
 /src/Components/*/docs export-ignore
+/docs export-ignore
+/CONTRIBUTING.md export-ignore
 
 *.php text
 *.css text
