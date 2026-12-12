@@ -3,9 +3,9 @@
 @if($show)
     <section>{{ $slot }}</section>
 
-    <p>{{ $email }}</p>
+    <p>{!! e($email, false) !!}</p>
 
-    <p>{{ $fullAddress }}{{ $fullAddress && $phone ? ' • ' : '' }}{{ $phone }}</p>
+    <p>{!! e($fullAddress, false) !!}{{ $fullAddress && $phone ? ' • ' : '' }}{!! e($phone, false) !!}</p>
 
     @if($showCopyright)
         <p>{{ Translation::line('footer.copyright', ['year' => date('Y'), 'app' => config('app.name')]) }}</p>
