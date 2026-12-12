@@ -1,78 +1,69 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\MailComponents\Components\Grid\View\Components;
 
 use Bjnstnkvc\MailComponents\Helpers\Theme;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Illuminate\View\ComponentSlot;
+use InvalidArgumentException;
 
 class Grid extends Component
 {
     /**
-     * @var string Grid Background color.
-     */
-    public $background;
-
-    /**
      * Class for the background in dark mode.
      */
-    public string $dark;
-
-    /**
-     * @var int Number of Grid Columns.
-     */
-    public $columns;
-
-    /**
-     * @var string Grid spacing.
-     */
-    public $spacing;
-
-    /**
-     * @var string|null Grid Column first Slot.
-     */
-    public $one;
-
-    /**
-     * @var string|null Grid Column second Slot.
-     */
-    public $two;
-
-    /**
-     * @var string|null Grid Column third Slot.
-     */
-    public $three;
-
-    /**
-     * @var string|null Grid Column fourth Slot.
-     */
-    public $four;
+    public readonly string $dark;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($background = null, $columns = 1, $spacing = null, $one = null, $two = null, $three = null, $four = null)
-    {
-        $this->background = Theme::color($background ?: config('mail_components.grid.background'));
-        $this->dark = Theme::dark('bg', $background ?: config('mail_components.grid.background'));
-        $this->columns = $columns;
-        $this->spacing = $spacing ?: config('mail_components.grid.spacing');
-        $this->one = $one;
-        $this->two = $two;
-        $this->three = $three;
-        $this->four = $four;
+    public function __construct(
+        /** Background color, or the name of a theme color. */
+        public ?string $background = null,
+        /** Number of columns, from one to four. */
+        public int $columns = 1,
+        /** Sides with space around the columns, such as top. */
+        public ?string $spacing = null,
+        /** Text of the first column. */
+        public ComponentSlot|string|null $one = null,
+        /** Text of the second column. */
+        public ComponentSlot|string|null $two = null,
+        /** Text of the third column. */
+        public ComponentSlot|string|null $three = null,
+        /** Text of the fourth column. */
+        public ComponentSlot|string|null $four = null,
+    ) {
+        if ($columns < 1 || $columns > 4) {
+            throw new InvalidArgumentException("The Grid component takes 1 to 4 columns, [$columns] given.");
+        }
+
+        $background = $background ?: config()->string('mail_components.grid.background', 'transparent');
+
+        $this->background = Theme::color($background);
+        $this->dark = Theme::dark('bg', $background);
+        $this->spacing = $spacing ?: config()->string('mail_components.grid.spacing', 'top, bottom');
+        $this->one = $this->column($one);
+        $this->two = $this->column($two);
+        $this->three = $this->column($three);
+        $this->four = $this->column($four);
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('mail-components::grid');
+    }
+
+    /**
+     * Turn the text of a column into a slot.
+     */
+    private function column(ComponentSlot|string|null $column): ComponentSlot
+    {
+        return $column instanceof ComponentSlot ? $column : new ComponentSlot(e($column ?? '', false));
     }
 }

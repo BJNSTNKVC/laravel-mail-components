@@ -66,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Spacer with a `height` of `0` adds no space, instead of falling back to the config.
 - The Image component is as wide as the email when it has no `width`, or the new `image.width` config, instead of the size of its file, so classic Outlook no longer shows it unsized. `width` and `height` take whole numbers only.
 - The Image component keeps the proportions of its file in every client but classic Outlook, which uses `height` as given.
+- The Grid component takes 1 to 4 `columns`, and any other number is an error instead of leaving columns out without a word. Text in its `one`, `two`, `three` and `four` attributes is escaped, so use slots for HTML.
 
 ### Removed
 
@@ -103,6 +104,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `:is-responsive="false"` and `:as-section="false"` turn off the Image component's switches, instead of falling back to the config.
 - The Image component escapes its `src` and `alt` once, so quotes and `&` in them no longer break the image.
 - In classic Outlook, images wider than the email no longer stretch it.
+- The Grid component renders columns given as attributes, such as `one="Lorem ipsum"`, instead of failing, as its docs showed.
+- A Grid with more `columns` than slots renders the missing ones empty, instead of failing.
+- Attributes such as `align` on a Grid column's slot replace the column's own, instead of being added a second time.
+- In classic Outlook, a font size set on the Grid component with `style` reaches its columns.
+- Long links and words in a Grid column break instead of running past its edge.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.

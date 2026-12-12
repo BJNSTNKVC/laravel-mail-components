@@ -12,7 +12,6 @@ return RectorConfig::configure()
     ->withRootFiles()
     ->withSkip([
         '*.blade.php',
-        __DIR__.'/src/Components/Grid/View/Components/Grid.php',
         __DIR__.'/src/Components/Hero/View/Components/Hero.php',
         __DIR__.'/src/Components/Table/View/Components/Table.php',
         __DIR__.'/src/config/mail_components.php',

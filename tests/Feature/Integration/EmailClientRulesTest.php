@@ -130,6 +130,8 @@ class EmailClientRulesTest extends TestCase
             'grid' => [
                 '<x-email::grid>Lorem ipsum</x-email::grid>',
                 '<x-email::grid background="surface" columns="3"><x-slot:one style="color: #000000;">One</x-slot:one><x-slot:two>Two</x-slot:two><x-slot:three>Three</x-slot:three></x-email::grid>',
+                '<x-email::grid columns="4" spacing="none" one="Lorem & ipsum" two="Dolor" three="Sit" four="Amet" />',
+                '<x-email::grid columns="2" background="#fef3c7" spacing="top" id="features" style="font-size: 14px;"><x-slot:one align="left" valign="middle">Lorem</x-slot:one><x-slot:two>Ipsum</x-slot:two></x-email::grid>',
             ],
             'header' => [
                 '<x-email::header />',
