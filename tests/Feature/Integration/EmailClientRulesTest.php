@@ -158,6 +158,7 @@ class EmailClientRulesTest extends TestCase
             'subcopy' => [
                 '<x-email::subcopy>Lorem ipsum</x-email::subcopy>',
                 '<x-email::subcopy background="surface">Lorem ipsum</x-email::subcopy>',
+                '<x-email::subcopy background="#fef3c7" id="help" style="font-size: 14px;"><p>Lorem <a href="https://example.com">ipsum</a></p></x-email::subcopy>',
             ],
             'table' => [
                 '<x-email::table headers="First name, Last name" columns="1:John|Doe, 2:Jane|Doe" row-index="true" />',

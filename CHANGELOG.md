@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Button component.
 - A docs page for the Header component.
 - A docs page for the Footer component.
+- A docs page for the Subcopy component.
 
 ### Changed
 
@@ -79,7 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Layout component's background shows in clients that ignore the one on the `<body>` tag, such as Gmail.
 - The Layout component's `font` accepts a `<link>` tag, instead of showing it as text.
 - Wide images and tables no longer stretch the email past the screen on phones.
-- Long links and words in the Content component break instead of running past the edge of the email.
+- Long links and words in the Content and Subcopy components break instead of running past the edge of the email.
 - In classic Outlook, web fonts no longer turn text into Times New Roman, text inside components keeps its size and color, links in the Footer component have the color of the text around them, and the Spacer component is no taller than its `height`.
 - The Button component's `width` takes effect below `200` too.
 - `:show-logo="false"` hides the Header component's logo, instead of falling back to the config.

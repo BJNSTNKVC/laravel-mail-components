@@ -387,19 +387,14 @@ standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
 
 #### Subcopy
 
-List of all properties Subcopy component accepts is as follows:
-
-| Property   | Description               |
-|------------|---------------------------|
-| background | Subcopy Background color. |
-
-In order to render the component, use the following syntax:
-
 ```blade
 <x-email::subcopy>
-    ...
+    <p>If the button doesn't work, copy this address into your browser: https://example.com/verify</p>
 </x-email::subcopy>
 ```
+
+Small print in smaller, centered text with room around it, such as the address of a link in case its button doesn't work.
+See the [Subcopy docs](src/Components/Subcopy/docs/README.md) for everything it does.
 
 #### Table
 
@@ -721,7 +716,7 @@ now, our email looks as follows:
 
 
 - **subcopy** - *Array containing Mail Components Subcopy settings.*
-    - **background** - *Subcopy Component background color.*
+    - **background** - *Subcopy background color.*
 
 
 - **table** - *Array containing Mail Components Table settings.*
