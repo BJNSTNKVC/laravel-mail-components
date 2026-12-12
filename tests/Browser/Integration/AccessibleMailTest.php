@@ -39,7 +39,7 @@ class AccessibleMailTest extends TestCase
                 <x-email::image src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
                 <x-email::table headers="Name" columns="1:John,2:Jane" />
                 <x-email::subcopy>Lorem ipsum</x-email::subcopy>
-                <x-email::footer email="john@example.com" city="Rome" phone="+1 555 0100" />
+                <x-email::footer email="john@example.com" city="Rome" country="Italy" phone="+1 555 0100" />
             </x-email::layout>
             BLADE;
     }
@@ -61,6 +61,9 @@ class AccessibleMailTest extends TestCase
             $this->assertEqualsCanonicalizing(['John', 'Jane'], $spoken['cell']);
             $this->assertContains('Laravel logo', $spoken['link']);
             $this->assertContains('Laravel', $spoken['link']);
+            $this->assertContains('john@example.com', $spoken['link']);
+            $this->assertContains('Rome, Italy', $spoken['link']);
+            $this->assertContains('+1 555 0100', $spoken['link']);
             $this->assertNotContains('', $spoken['link']);
             $this->assertNotContains('•', array_map(trim(...), $spoken['StaticText']));
             $this->assertNotContains("\u{A0}", $spoken['StaticText']);
