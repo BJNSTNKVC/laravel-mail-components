@@ -46,3 +46,17 @@ Then [publish the config file](configuration.md) and turn on the notification te
 ```
 
 Leave out either one to keep Laravel's own look for those emails. The components don't need them.
+
+## AI assistants
+
+The package ships guidelines and a `mail-components-development` skill for
+[Laravel Boost](https://github.com/laravel/boost), so AI assistants write emails with the components instead of
+guessing at them. Boost offers them when you install it or run its update command:
+
+```bash
+php artisan boost:install
+```
+
+```bash
+php artisan boost:update
+```

@@ -84,7 +84,7 @@ and inside the components.
 
 ## Guides
 
-- [Installation](docs/installation.md): what the install command does, and setting it up by hand.
+- [Installation](docs/installation.md): what the install command does, setting it up by hand, and AI assistants.
 - [Writing emails](docs/writing-emails.md): a whole email step by step, plain text, accessibility and classic Outlook.
 - [Configuration](docs/configuration.md): the config file, its defaults, the tags and the translations.
 - [Theming](docs/theming.md): colors, fonts, corners and dark mode.
