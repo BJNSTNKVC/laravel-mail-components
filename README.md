@@ -90,6 +90,7 @@ and inside the components.
 - [Theming](docs/theming.md): colors, fonts, corners and dark mode.
 - [Markdown emails and notifications](docs/markdown.md): the markdown theme and the notification template.
 - [Publishing components](docs/publishing.md): copying a component into your app to change it freely.
+- [Upgrading to 2.0](docs/upgrading.md): every breaking change since 1.x and what to do about it.
 
 ## Changelog
 
