@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Content component.
 - A docs page for the Button component.
 - A docs page for the Header component.
+- A docs page for the Footer component.
 
 ### Changed
 
@@ -57,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Header component shows the app's name, linked to the app, instead of a placeholder logo from `via.placeholder.com`, a service that no longer exists. Set its `logo` attribute or the config's `header.logo` to show a logo.
 - The Header component's logo keeps the proportions of its image and shrinks to fit narrow screens, so `height` applies only in classic Outlook. `width` and `height` take whole numbers only, also in the config file.
 - The Header component's `app_url` config value is `null`, which falls back to the app's `APP_URL`, instead of reading it in the config file. An empty `app-url` leaves out the link.
+- The Footer component's address links to a Google Maps search for the whole address, instead of a `maps/place` address with raw spaces that left out the state.
+- An empty attribute on the Footer component, such as `email=""`, leaves that detail out, instead of falling back to the config.
 - The New Line component is now called Spacer, as it adds vertical space, so `<x-email::new-line>` becomes `<x-email::spacer>`. In a config file published before, rename `new-line` in `components` and the `new_line` section to `spacer`.
 - A Spacer with a `height` of `0` adds no space, instead of falling back to the config.
 
@@ -83,6 +86,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Header component escapes its `app-url` and `logo` once, so quotes and `&` in an address no longer break the link or the image.
 - Attributes such as `id`, `class` and `style` on the Header component reach its table, instead of being dropped.
 - In classic Outlook, the Header component's link has the color of the text around it.
+- The Footer component shows its `country`, and reads `email` and `country` from the config, which now has both.
+- The Footer component's phone link keeps a leading `+`, so numbers with a country code dial the right place.
+- `:show="false"` and `:show-copyright="false"` hide the Footer component or its copyright line, instead of falling back to the config.
+- The Footer component escapes its details once, so quotes and `&` in them no longer break its links.
+- Attributes such as `id`, `class` and `style` on the Footer component reach its table, instead of being dropped.
+- The Footer component has the same space between its parts when some are left out, instead of a double gap above the copyright line.
 - The Button component escapes its `url`, so quotes in an address no longer break the link.
 - `target` and `rel` attributes on the Button component replace its own, instead of being added a second time.
 - The Spacer component no longer renders two `style` attributes like New Line did, which made browsers drop the one setting its line height.

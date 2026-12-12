@@ -125,6 +125,7 @@ class EmailClientRulesTest extends TestCase
             'footer' => [
                 '<x-email::footer />',
                 '<x-email::footer email="john@example.com" address="123 Main Street" city="Rome" phone="+1 555 0100">Lorem ipsum</x-email::footer>',
+                '<x-email::footer address="123 Main Street" city="Rome" zip="00100" state="Lazio" country="Italy" show-copyright="false" id="bottom" />',
             ],
             'grid' => [
                 '<x-email::grid>Lorem ipsum</x-email::grid>',

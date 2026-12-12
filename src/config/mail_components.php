@@ -120,10 +120,12 @@ return [
     'footer' => [
         'show' => true,
         'show_copyright' => true,
+        'email' => null,
         'address' => null,
         'city' => null,
         'state' => null,
         'zip' => null,
+        'country' => null,
         'phone' => null,
     ],
 
