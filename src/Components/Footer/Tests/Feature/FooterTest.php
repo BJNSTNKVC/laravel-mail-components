@@ -31,7 +31,7 @@ class FooterTest extends TestCase
     public function it_links_the_full_address_to_a_map(): void
     {
         $this->blade('<x-email::footer state="Lazio" city="Rome" address="123 Main Street" zip="00100" />')
-            ->assertSee('href="https://www.google.com/maps/place/123 Main Street, Rome, 00100', false)
+            ->assertSee('href="https://www.google.com/maps/search/?api=1&amp;query=123%20Main%20Street%2C%20Rome%2C%2000100%2C%20Lazio"', false)
             ->assertSee('>123 Main Street, Rome, 00100, Lazio</a>', false)
             ->assertDontSee('tel:', false);
     }
@@ -40,7 +40,7 @@ class FooterTest extends TestCase
     public function it_links_the_phone(): void
     {
         $this->blade('<x-email::footer phone="+1 555 0100" />')
-            ->assertSeeInOrder(['href="tel:15550100"', 'dir="ltr"', '>+1 555 0100</a>'], false)
+            ->assertSeeInOrder(['href="tel:+15550100"', 'dir="ltr"', '>+1 555 0100</a>'], false)
             ->assertDontSee('•');
     }
 
