@@ -3,8 +3,9 @@
         @if($rowIndex)
             <div>#{{ $loop->iteration }}</div>
         @endif
-        @foreach($headers as $header)
-            <div>{{ $header }}: {{ $row[$loop->index] }}</div>
+        @foreach($row as $value)
+            @continue($value === '')
+            <div>{{ filled($headers[$loop->index] ?? '') ? $headers[$loop->index].': ' : '' }}{{ $value }}</div>
         @endforeach
     </section>
 @endforeach
