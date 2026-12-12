@@ -16,15 +16,15 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Mail Components
+    | Components
     |--------------------------------------------------------------------------
     |
-    | Here you may specify which components you would like to use as well
-    | as their default behaviours.
+    | Here you may specify which components are registered, keyed by the tag
+    | name they are rendered with. Comment out any component you don't use
+    | and it will no longer be loaded by the package.
     |
     */
 
-    // List of all Components that are going to be loaded. Feel free to comment out the components you don't need.
     'components' => [
         'button' => Button::class,
         'content' => Content::class,
@@ -39,22 +39,79 @@ return [
         'table' => Table::class,
     ],
 
-    // Mail Components prefix (E.g. <x-email::button>). The 'mail::' tags belong to Laravel, so 'email::' takes their place.
+    /*
+    |--------------------------------------------------------------------------
+    | Tag Prefix & Separator
+    |--------------------------------------------------------------------------
+    |
+    | The prefix and separator make up the start of every component tag. By
+    | default components are rendered as <x-email::button>, while setting the
+    | separator to "-" renders them as <x-email-button> instead. The "mail::"
+    | tags belong to Laravel's markdown mail, so they fall back to "email::".
+    |
+    */
+
     'prefix' => 'email',
 
-    // Mail Components separator (E.g. <x-email::button>).
     'separator' => '::',
 
-    // Switch to the theme's dark colors for readers in dark mode, in the email clients that allow it.
+    /*
+    |--------------------------------------------------------------------------
+    | Dark Mode
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether emails switch to the theme's dark colors
+    | for readers in dark mode, in the email clients that allow it. Disable
+    | it to send every email in its light colors only.
+    |
+    */
+
     'dark_mode' => true,
 
-    // Send a plain-text version with every email built from the Layout component, unless the email has its own.
+    /*
+    |--------------------------------------------------------------------------
+    | Plain Text
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether every email built from the Layout is
+    | sent with a plain-text version, taken from the same template. Emails
+    | that define a text view of their own keep it.
+    |
+    */
+
     'plain_text' => true,
 
-    // Send Laravel's notifications, such as password resets, with a template built from the components.
+    /*
+    |--------------------------------------------------------------------------
+    | Notification Template
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether Laravel's notifications, such as the
+    | password reset email, are sent with a template built from the package
+    | components instead of Laravel's own. The install command enables it.
+    |
+    */
+
     'notifications' => false,
 
-    // Your brand. Components below can use its colors by name (E.g. 'surface'). Values you leave out keep their defaults.
+    /*
+    |--------------------------------------------------------------------------
+    | Theme
+    |--------------------------------------------------------------------------
+    |
+    | Here you may define your brand's colors, font and corner radius, which
+    | every component and the package's markdown theme follow. Colors may be
+    | used by name in the settings below, such as "surface", and any value
+    | you leave out keeps its default.
+    |
+    | The font is always followed by "sans-serif" and the radius is given in
+    | pixels. Buttons may use any of the named colors, and adding "-t" to a
+    | name outlines the button instead, such as "blue-t". The "dark" colors
+    | replace the ones above in dark mode, and colors without a dark version
+    | look the same in both modes.
+    |
+    */
+
     'theme' => [
         'primary' => '#000000',
         'primary_text' => '#ffffff',
@@ -64,13 +121,10 @@ return [
         'muted' => '#eae9e9',
         'border' => '#dcdbdb',
 
-        // Font family, followed by 'sans-serif' in every email.
         'font' => 'Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial',
 
-        // Corner radius in pixels.
         'radius' => 24,
 
-        // Button colors besides 'primary'. Adding '-t' to a name outlines the button instead (E.g. 'blue-t').
         'buttons' => [
             'black' => ['background' => '#000000', 'text' => '#ffffff'],
             'white' => ['background' => '#ffffff', 'text' => '#000000'],
@@ -86,7 +140,6 @@ return [
             'disabled' => ['background' => 'muted', 'text' => '#696564'],
         ],
 
-        // The colors above in dark mode. Colors without a dark version look the same in both modes.
         'dark' => [
             'primary' => '#ffffff',
             'primary_text' => '#000000',
@@ -103,14 +156,34 @@ return [
         ],
     ],
 
-    // Mail Layout component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Layout
+    |--------------------------------------------------------------------------
+    |
+    | These options control the Layout every email is wrapped in. The font
+    | link is the address of a web font's stylesheet, loaded in every email,
+    | while the background and color set the email's own colors.
+    |
+    */
+
     'layout' => [
         'font_link' => null,
         'background' => 'background',
         'color' => 'text',
     ],
 
-    // Mail Header component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Header
+    |--------------------------------------------------------------------------
+    |
+    | These options control the Header at the top of an email. It shows the
+    | logo, or the application's name without one, linked to the given URL
+    | or the application's own. The logo's size is given in pixels.
+    |
+    */
+
     'header' => [
         'show' => true,
         'app_url' => null,
@@ -119,7 +192,17 @@ return [
         'height' => 75,
     ],
 
-    // Mail Footer component info.
+    /*
+    |--------------------------------------------------------------------------
+    | Footer
+    |--------------------------------------------------------------------------
+    |
+    | These options control the Footer at the bottom of an email and the
+    | contact details it lists. Details you leave empty are not shown, and
+    | the copyright line may be hidden on its own.
+    |
+    */
+
     'footer' => [
         'show' => true,
         'show_copyright' => true,
@@ -132,29 +215,76 @@ return [
         'phone' => null,
     ],
 
-    // Mail Content component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Content
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the background of the Content component, as the
+    | name of a theme color or a CSS color.
+    |
+    */
+
     'content' => [
         'background' => 'transparent',
     ],
 
-    // Mail Grid component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Grid
+    |--------------------------------------------------------------------------
+    |
+    | These options control the background of the Grid component and the
+    | space it leaves above and below its columns.
+    |
+    | Supported spacing: "top", "bottom", "top, bottom", "none"
+    |
+    */
+
     'grid' => [
         'background' => 'transparent',
         'spacing' => 'top, bottom',
     ],
 
-    // Mail Hero component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Hero
+    |--------------------------------------------------------------------------
+    |
+    | These options control the background of the Hero component, as a theme
+    | color, a CSS color or an image, and its smallest height in pixels.
+    |
+    */
+
     'hero' => [
         'background' => 'transparent',
         'height' => 400,
     ],
 
-    // Mail Subcopy component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Subcopy
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the background of the Subcopy component, as the
+    | name of a theme color or a CSS color.
+    |
+    */
+
     'subcopy' => [
         'background' => 'transparent',
     ],
 
-    // Mail Table component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Table
+    |--------------------------------------------------------------------------
+    |
+    | These options control the colors of the Table component's rows, header
+    | and lines, and whether a first column numbers the rows.
+    |
+    */
+
     'table' => [
         'row_index' => false,
         'background' => 'surface',
@@ -162,23 +292,52 @@ return [
         'border_color' => 'border',
     ],
 
-    // Mail Image component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Image
+    |--------------------------------------------------------------------------
+    |
+    | These options control the width of the Image component in pixels,
+    | whether it fills the screen on phones and whether it is rendered as a
+    | section of its own.
+    |
+    */
+
     'image' => [
         'width' => 600,
         'is_responsive' => false,
         'as_section' => true,
     ],
 
-    // Mail Button component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Button
+    |--------------------------------------------------------------------------
+    |
+    | These options control the size of the Button component in pixels and
+    | its color, as the name of a button color from the theme or a CSS color.
+    |
+    */
+
     'button' => [
         'width' => 200,
         'height' => 40,
         'color' => 'primary',
     ],
 
-    // Mail Spacer component settings.
+    /*
+    |--------------------------------------------------------------------------
+    | Spacer
+    |--------------------------------------------------------------------------
+    |
+    | These options control the height of the Spacer component in pixels and
+    | its background, as the name of a theme color or a CSS color.
+    |
+    */
+
     'spacer' => [
         'height' => 16,
         'background' => 'transparent',
     ],
+
 ];
