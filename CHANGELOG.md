@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Hero component.
 - A docs page for the Table component.
 - Guides for installation, writing emails, configuration, theming, markdown emails and notifications, and publishing components, and a contributing guide for working on the package locally.
+- An upgrade guide listing every breaking change since 1.x and what to do about it.
 
 ### Changed
 
