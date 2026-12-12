@@ -168,14 +168,15 @@ keep the color each email client gives them, which can be hard to read in dark m
 ## Dark mode
 
 Without a background, the color behind the Grid shows in both modes. The name of a
-[theme](../../../../README.md#theme) color, such as `surface`, turns dark with the email, and the text inside turns
+[theme](../../../../docs/theming.md) color, such as `surface`, turns dark with the email, and the text inside turns
 light. A color of its own, such as `#fef3c7`, stays the same and keeps its dark text. See
-[Dark mode](../../../../README.md#dark-mode) for the palette.
+[Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Plain text
 
 In the plain-text version, each column is a block of its own, one below the other, with an empty line between them.
-Empty columns leave nothing. See [Plain text](../../../../README.md#plain-text) for how the version is made.
+Empty columns leave nothing. See [Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is
+made.
 
 ## Accessibility
 

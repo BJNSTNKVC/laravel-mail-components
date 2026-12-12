@@ -103,8 +103,8 @@ of every Footer.
 ## Dark mode
 
 The details, their links and the slot take the email's text color, which turns light in dark mode. In classic Outlook,
-which colors links on its own, the links get the text color too. See [Dark mode](../../../../README.md#dark-mode) for the
-palette.
+which colors links on its own, the links get the text color too. See [Dark mode](../../../../docs/theming.md#dark-mode)
+for the palette.
 
 ## Plain text
 
@@ -119,10 +119,10 @@ john@example.com
 Copyright © 2026 Laravel. All rights reserved.
 ```
 
-See [Plain text](../../../../README.md#plain-text) for how the version is made.
+See [Plain text](../../../../docs/writing-emails.md#plain-text) for how the version is made.
 
 ## Accessibility
 
 Screen readers announce each detail as a link named after its text, and skip the dot between the address and phone.
 The copyright line reads "Copyright © 2026 Laravel. All rights reserved.", with the current year and your app's name.
-Change or translate it in the `footer.php` [translations](../../../../README.md#translations).
+Change or translate it in the `footer.php` [translations](../../../../docs/configuration.md#translations).

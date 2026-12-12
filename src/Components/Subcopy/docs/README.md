@@ -96,14 +96,15 @@ Links keep the color each email client gives them, which can be hard to read in 
 ## Dark mode
 
 Without a background, the color behind the Subcopy shows in both modes. The name of a
-[theme](../../../../README.md#theme) color, such as `surface`, turns dark with the email, and the text inside turns
+[theme](../../../../docs/theming.md) color, such as `surface`, turns dark with the email, and the text inside turns
 light. A color of its own, such as `#fef3c7`, stays the same and keeps its dark text. See
-[Dark mode](../../../../README.md#dark-mode) for the palette.
+[Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Plain text
 
 In the plain-text version, the subcopy is a block of its own, with an empty line before and after it. Paragraphs and
-links inside are turned into text too. See [Plain text](../../../../README.md#plain-text) for how the version is made.
+links inside are turned into text too. See [Plain text](../../../../docs/writing-emails.md#plain-text) for how the
+version is made.
 
 ## Accessibility
 

@@ -85,15 +85,15 @@ To show only the slot, turn the logo off with `show-logo="false"`, or `:show-log
 
 The app's name and the slot take the email's text color, which turns light in dark mode. The logo stays as it is, so
 pick one that is readable on both the light and dark background, or give it a background of its own. See
-[Dark mode](../../../../README.md#dark-mode) for the palette.
+[Dark mode](../../../../docs/theming.md#dark-mode) for the palette.
 
 ## Plain text
 
 In the plain-text version, the header is your app's name followed by the address, such as
-`Laravel: https://example.com`, then the slot. See [Plain text](../../../../README.md#plain-text) for how the version is
-made.
+`Laravel: https://example.com`, then the slot. See [Plain text](../../../../docs/writing-emails.md#plain-text) for how
+the version is made.
 
 ## Accessibility
 
 Screen readers announce the logo as a link named after its `alt`, "Laravel logo", which also shows when images are
-blocked. Change that text in the `header.php` [translations](../../../../README.md#translations).
+blocked. Change that text in the `header.php` [translations](../../../../docs/configuration.md#translations).
