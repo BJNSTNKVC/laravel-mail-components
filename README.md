@@ -316,99 +316,12 @@ See the [Subcopy docs](src/Components/Subcopy/docs/README.md) for everything it 
 
 #### Table
 
-List of all properties Table component accepts is as follows:
-
-| Property          | Description                                       |
-|-------------------|---------------------------------------------------|
-| background        | Table background color.                           |
-| header-background | Table Header background color.                    |
-| border-color      | Color of the lines between rows.                  |
-| row-index         | Determine whether to show table row index column. |
-| model             | Table Eloquent model.                             |
-| columns           | Table headers.                                    |
-| headers           | Table columns.                                    |
-
-Table component comes with three ways in which you can populate the table with data:
-
-###### String
-
 ```blade
-<x-email::table headers="First Name, Last Name, Email" columns="1:John|Doe|john.doe@example.com, 2:Jane|Doe|jane.doe@example.com" />
+<x-email::table headers="First name, Last name, Email" rows="1:John|Doe|john@example.com, 2:Jane|Doe|jane@example.com" />
 ```
 
-###### Array
-
-```php
-$headers = ['First Name', 'Last Name', 'Email'];
-$columns = [
-    ['John', 'Doe', 'john.doe@example.com'],
-    ['Jane', 'Doe', 'jane.doe@example.com'],
-];
-```
-
-```blade
-<x-email::table row-index="false" :headers="$headers" :columns="$columns" />
-```
-
-In both cases, following table would be generated:
-
-![Hero Component content as a Slot](docs/images/Table%201.png)
-
-###### Model
-
-Let's say we have users table with the following data:
-
-| id | first_name | last_name | email                | email_verified_at   | created_at          | updated_at          | role_id |
-|----|------------|-----------|----------------------|---------------------|---------------------|---------------------|---------|
-| 1  | John       | Doe       | john.doe@example.com | 2022-09-01 12:00:00 | 2022-09-30 22:00:00 | 2022-09-01 12:00:00 | 2       |
-| 2  | Jane       | Doe       | jane.doe@example.com | 2022-09-01 10:00:00 | 2022-09-30 23:00:00 | 2022-09-01 12:00:00 | 3       |
-
-passed from the controller:
-
-```php
-return view('welcome', [
-    'users' => User::all();
-]);
-```
-
-In order to use it with Table component, following syntax is used:
-
-```blade
-<x-email::table :model="$users" />
-```
-
-will generate following table:
-
-![Table content using string or an array](docs/images/Table%202.png)
-
-Table generated with model will create a header for each property of the model. For example, if we'd pass following
-data:
-
-```php
-return view('welcome', [
-    'users' => User::get([
-        'first_name', 
-        'last_name', 
-        'email', 
-        'email_verified_at as verified_at'
-    ]);
-]);
-```
-
-to the same blade from the example above, we'll ge the following output:
-
-![Table content using model](docs/images/Table%203.png)
-
-Table component comes with an option to render the content with Row Index cell by adding `row-index` property and
-setting it to `true`.
-
-```blade
-<x-email::table row-index="true" :model="$users" />
-```
-
-Component above will render following table:
-
-![Table content with row index](docs/images/Table%204.png)
+Rows of data under a header row, written as text, given as arrays or taken from a collection of models.
+See the [Table docs](src/Components/Table/docs/README.md) for everything it does.
 
 #### Image
 
@@ -616,7 +529,7 @@ now, our email looks as follows:
 
 
 - **table** - *Array containing Mail Components Table settings.*
-    - **row_index** - *Determines whether the Table component will be rendered with Row index column.*
+    - **row_index** - *Whether the Table component numbers its rows.*
     - **background** - *Table Component background color (defaults to the theme's `surface`).*
     - **header_background** - *Table Component header background color (defaults to the theme's `muted`).*
     - **border_color** - *Color of the lines between rows (defaults to the theme's `border`).*

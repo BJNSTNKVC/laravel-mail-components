@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Image component.
 - A docs page for the Grid component.
 - A docs page for the Hero component.
+- A docs page for the Table component.
 
 ### Changed
 
