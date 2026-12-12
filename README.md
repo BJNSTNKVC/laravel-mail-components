@@ -10,7 +10,18 @@ You can install the package via composer:
 
     composer require bjnstnkvc/mail-components
 
-The package will automatically register its service provider.
+The package will automatically register its service provider. Then make Laravel's markdown emails and notifications
+match the components with:
+
+    php artisan mail-components:install
+
+This publishes the `mail_components.php` config file if your app doesn't have it, and turns on the
+[notification template](#notification-template) there. It also sets the
+[markdown theme](#markdown-emails-and-notifications) in `config/mail.php`, adding a `markdown` section to the file when
+it has none, or publishing Laravel's file first when your app doesn't have it. The theme stays the default of
+`MAIL_MARKDOWN_THEME`, so the command warns you when your `.env` file sets another one. Running it again changes
+nothing, and a setting it can't find is left for you to change by hand, with a message saying which one. If your app
+caches its config, run `php artisan config:clear` afterwards.
 
 ## Usage
 
@@ -203,7 +214,8 @@ the `assertSeeInText` method of a Mailable. Emails that set a `text` view of the
 
 Laravel's [Markdown emails](https://laravel.com/docs/mail#markdown-mailables) and
 [notifications](https://laravel.com/docs/notifications#mail-notifications), such as password reset and email
-verification, can look like the components too. Set their theme in your `.env` file, and there is nothing to publish:
+verification, can look like the components too. `php artisan mail-components:install` sets their theme for you, or set
+it in your `.env` file yourself, and there is nothing to publish:
 
 ```dotenv
 MAIL_MARKDOWN_THEME=mail-components::theme
@@ -241,7 +253,7 @@ their text.
 
 The theme styles Laravel's own notification template, so its logo and footer still come from Laravel's layout. To send
 notifications with a template built from the components instead, with the Header and Footer as you set them up, turn it
-on in the config file:
+on in the config file, or let `php artisan mail-components:install` do it:
 
 ```php
 'notifications' => true,

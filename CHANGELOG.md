@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Button component's `color` accepts any hex, `rgb()` or `hsl()` color, names added to the theme's `buttons`, and `-t` after every name for an outline.
 - Dark mode. Emails switch to the theme's `dark` colors in the email clients that allow it, and components with a background of their own stay readable. Set `dark_mode` to `false` in the config file to turn it off.
 - Classic Outlook for Windows shows buttons with their shape, color and rounded corners, the Hero component's background image, and the email at its 600px width.
-- A `mail-components::theme` theme for Laravel's markdown emails and notifications, which makes them look like the components in light and dark mode. It comes from the package, uses the same settings as the components and needs no publishing. Turn it on with `MAIL_MARKDOWN_THEME=mail-components::theme`.
+- A `mail-components::theme` theme for Laravel's markdown emails and notifications, which makes them look like the components in light and dark mode. It comes from the package, uses the same settings as the components and needs no publishing. Turn it on with `php artisan mail-components:install` or `MAIL_MARKDOWN_THEME=mail-components::theme`.
 - Laravel's markdown button accepts every button color of the theme, e.g. `color="blue-t"`, when using the package's theme.
 - A plain-text version of every email built from the Layout component, made from the same template when the email is sent. Emails with a `text` view of their own keep it. Set `plain_text` to `false` in the config file to turn it off.
 - `mail-components:publish` copies a component's plain-text version along with its class and view, so an unchanged copy sends the same email as the package. Without that file, the text is read from the copy's HTML.
@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `:font="false"` on the Layout component leaves out the web font set in the config.
 - A `preview` attribute for the Layout component sets the preview text inboxes show next to the subject.
 - A notification template built from the components. Set `notifications` to `true` in the config file, and Laravel's notifications, such as password reset and email verification, show the Header and Footer as you set them up, keep Laravel's text and its translations, and get a plain-text version built from the components, instead of having to rewrite Laravel's template by hand.
+- `mail-components:install` command, which turns on the notification template and sets the markdown theme in `config/mail.php`, publishing the config files it needs first, so markdown emails and notifications match the components after a single command. It warns when the `.env` file sets another markdown theme, and tells you what to change by hand when it can't find a setting.
 - A docs page for the Layout component.
 - A docs page for the Spacer component.
 - A docs page for the Content component.
