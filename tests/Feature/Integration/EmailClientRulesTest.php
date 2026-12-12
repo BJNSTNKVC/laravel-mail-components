@@ -144,6 +144,8 @@ class EmailClientRulesTest extends TestCase
             'image' => [
                 '<x-email::image src="https://example.com/image.png" width="300" />',
                 '<x-email::image src="https://example.com/image.png" alt="Lorem ipsum" width="600" height="200" is-responsive="true" />',
+                '<x-email::image src="https://example.com/image.png" />',
+                '<x-email::content><p>Lorem</p><x-email::image src="https://example.com/image.png?a=1&b=2" alt="Lorem & ipsum" width="1200" height="400" as-section="false" id="photo" style="border-radius: 8px;" /></x-email::content>',
             ],
             'layout' => [
                 '<x-email::layout>Lorem ipsum</x-email::layout>',

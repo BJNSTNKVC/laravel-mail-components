@@ -63,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An empty attribute on the Footer component, such as `email=""`, leaves that detail out, instead of falling back to the config.
 - The New Line component is now called Spacer, as it adds vertical space, so `<x-email::new-line>` becomes `<x-email::spacer>`. In a config file published before, rename `new-line` in `components` and the `new_line` section to `spacer`.
 - A Spacer with a `height` of `0` adds no space, instead of falling back to the config.
+- The Image component is as wide as the email when it has no `width`, or the new `image.width` config, instead of the size of its file, so classic Outlook no longer shows it unsized. `width` and `height` take whole numbers only.
+- The Image component keeps the proportions of its file in every client but classic Outlook, which uses `height` as given.
 
 ### Removed
 
@@ -97,6 +99,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `target` and `rel` attributes on the Button component replace its own, instead of being added a second time.
 - The Spacer component no longer renders two `style` attributes like New Line did, which made browsers drop the one setting its line height.
 - Attributes such as `id`, `class` and `style` on the Spacer component reach its table, instead of being dropped.
+- `:is-responsive="false"` and `:as-section="false"` turn off the Image component's switches, instead of falling back to the config.
+- The Image component escapes its `src` and `alt` once, so quotes and `&` in them no longer break the image.
+- In classic Outlook, images wider than the email no longer stretch it.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.

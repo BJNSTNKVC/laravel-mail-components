@@ -19,7 +19,7 @@ class ImageTest extends TestCase
             ->assertSee('src="https://example.com/image.png"', false)
             ->assertSee('alt="Lorem ipsum"', false)
             ->assertSee('class="img"', false)
-            ->assertSee('display: block; max-width: 100%;', false);
+            ->assertSee('max-width: 100%; height: auto;', false);
     }
 
     #[Test]
@@ -37,8 +37,8 @@ class ImageTest extends TestCase
             ->assertDontSee('height=', false);
 
         $this->blade('<x-email::image src="https://example.com/image.png" as-section="false" />')
-            ->assertDontSee(' width=', false)
-            ->assertDontSee('auto', false);
+            ->assertSee('width="600"', false)
+            ->assertDontSee('"auto"', false);
     }
 
     #[Test]
