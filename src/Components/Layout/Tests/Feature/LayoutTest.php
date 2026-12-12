@@ -152,7 +152,7 @@ class LayoutTest extends TestCase
         $html = (string) $this->blade('<x-email::layout color="rgb(51, 51, 51)" />');
 
         $this->assertMatchesRegularExpression('/table \{[^}]*font-size: 16px;\s+color: #333333;/', $this->outlook($html));
-        $this->assertMatchesRegularExpression('/\.footer__link \{\s+color: #333333 !important;/', $this->outlook($html));
+        $this->assertMatchesRegularExpression('/\.notification__link \{\s+color: #333333 !important;/', $this->outlook($html));
         $this->assertStringNotContainsString('.footer__link', $this->others($html));
     }
 

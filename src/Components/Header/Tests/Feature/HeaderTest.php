@@ -122,7 +122,7 @@ class HeaderTest extends TestCase
     public function it_gives_the_link_the_text_color_in_classic_outlook(): void
     {
         $this->blade('<x-email::layout><x-email::header /></x-email::layout>')
-            ->assertSee('.header__link, .footer__link {', false);
+            ->assertSee('.header__link, .footer__link, .notification__link {', false);
     }
 
     #[Test]

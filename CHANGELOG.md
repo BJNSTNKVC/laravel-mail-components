@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `text-color` and `radius` attributes for the Button component, `color` for the Layout component and `border-color` for the Table component.
 - `:font="false"` on the Layout component leaves out the web font set in the config.
 - A `preview` attribute for the Layout component sets the preview text inboxes show next to the subject.
+- A notification template built from the components. Set `notifications` to `true` in the config file, and Laravel's notifications, such as password reset and email verification, show the Header and Footer as you set them up, keep Laravel's text and its translations, and get a plain-text version built from the components, instead of having to rewrite Laravel's template by hand.
 - A docs page for the Layout component.
 - A docs page for the Spacer component.
 - A docs page for the Content component.

@@ -5,8 +5,10 @@ namespace Bjnstnkvc\MailComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\PublishesComponents;
 use Bjnstnkvc\MailComponents\Console\Commands\RestoresComponents;
 use Bjnstnkvc\MailComponents\Helpers\MarkdownTheme;
+use Bjnstnkvc\MailComponents\Helpers\NotificationMarkdown;
 use Bjnstnkvc\MailComponents\Helpers\PlainTextPart;
 use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Mail\Markdown;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\View;
@@ -20,6 +22,9 @@ class MailComponentsServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(PlainTextPart::class);
+
+        // Notifications switch to the components' template while the config says so.
+        $this->app->extend(Markdown::class, NotificationMarkdown::from(...));
 
         if ($this->app->runningInConsole()) {
             $this->commands([

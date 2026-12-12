@@ -86,11 +86,22 @@ class PlainTextPart
         $message = $data['message'] ?? null;
         $view = $message instanceof Message ? $this->emails[$message] ?? null : null;
 
-        $text = PlainText::from($view === null ? $html : $this->render($view, $data));
+        $text = $view === null ? PlainText::from($html) : $this->text($view, $data);
 
         if ($text !== '') {
             $event->message->text($text);
         }
+    }
+
+    /**
+     * Plain-text version of a view built from the components.
+     *
+     * @param  view-string  $view
+     * @param  array<string, mixed>  $data
+     */
+    public function text(string $view, array $data = []): string
+    {
+        return PlainText::from($this->render($view, $data));
     }
 
     /**
