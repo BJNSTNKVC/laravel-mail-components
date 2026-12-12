@@ -65,6 +65,10 @@
                     padding-top: 16px !important;
                 }
 
+                .hero__container {
+                    width: 100% !important;
+                }
+
                 .img--responsive {
                     width: 100% !important;
                     height: auto !important;
