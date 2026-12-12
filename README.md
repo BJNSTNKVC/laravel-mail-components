@@ -296,51 +296,12 @@ See the [Grid docs](src/Components/Grid/docs/README.md) for everything it does.
 
 #### Hero
 
-Hero component creates a boilerplate HTML structure suitable for any injected 'hero-like' content.
-
-List of all properties Hero component accepts is as follows:
-
-| Property   | Description                             |
-|------------|-----------------------------------------|
-| background | Hero section background Image.          |
-| height     | Hero section height (default is `400`). |
-| title      | Hero section Title.                     |
-| subtitle   | Hero section Subtitle.                  |
-| button     | Hero section button.                    |
-| button-url | Hero section button url.                |
-
-In order to render a Hero component use the following syntax:
-
 ```blade
-<x-email::hero background="https://via.placeholder.com/1200x800" title="Hello" subtitle="How are you doing?" button="Answer" button-url="{{ route('answer') }}" />
+<x-email::hero title="Welcome, John Doe" subtitle="Lorem ipsum dolor sit amet." button="Get started" button-url="https://example.com/start" />
 ```
 
-![Hero Component content as a property](docs/images/Hero%201.png)
-
-However, if you'd like to inject more complex syntax, use the
-standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
-
-```blade
-<x-email::hero background="https://via.placeholder.com/1200x800">
-    <x-slot:title>
-        <h1>Title</h1>
-    </x-slot>
-
-    <x-slot:subtitle>
-        <ol>
-            <li>Item 1</li>
-            <li>Item 2</li>
-            <li>Item 3</li>
-        </ol>
-    </x-slot>
-
-    <x-slot:button>
-        <x-email::button url="#">Button</x-email::button>
-    </x-slot>
-</x-email::hero>
-```
-
-![Hero Component content as a Slot](docs/images/Hero%202.png)
+A large banner with a heading, a line of text and a button, centered on a background color or image.
+See the [Hero docs](src/Components/Hero/docs/README.md) for everything it does.
 
 #### Subcopy
 
@@ -646,8 +607,8 @@ now, our email looks as follows:
 
 
 - **hero** - *Array containing Mail Components Hero settings.*
-    - **background** - *Hero Component background color.*
-    - **height** - *Hero Component height.*
+    - **background** - *Hero Component background, as a color or an image address.*
+    - **height** - *Hero Component smallest height in pixels.*
 
 
 - **subcopy** - *Array containing Mail Components Subcopy settings.*
