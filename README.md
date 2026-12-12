@@ -266,33 +266,12 @@ See the [Header docs](src/Components/Header/docs/README.md) for everything it do
 
 #### Footer
 
-List of all properties Footer component accepts is as follows:
-
-| Property       | Description                                                             |
-|----------------|-------------------------------------------------------------------------|
-| email          | Footer Email address.                                                   |
-| country        | Footer country.                                                         |
-| state          | Footer state.                                                           |
-| city           | Footer city.                                                            |
-| address        | Footer street address.                                                  |
-| zip            | Footer zip code.                                                        |
-| phone          | Footer phone number.                                                    |
-| show           | Determine whether to display the Footer (defaults to `true`).           |
-| show-copyright | Determine whether to display the Footer copyright (defaults to `true`). |
-
-In order to render the component, use the following syntax:
-
 ```blade
-<x-email::footer />
+<x-email::footer email="john@example.com" address="123 Main Street" city="Rome" country="Italy" phone="+1 555 0100" />
 ```
 
-If you'd like to add additional content to the header, use the following syntax:
-
-```blade
-<x-email::footer>
-    ...
-</x-email::footer>
-```
+Your contact details, linked so readers can write, find or call you, above a copyright line.
+See the [Footer docs](src/Components/Footer/docs/README.md) for everything it does.
 
 #### Content
 
@@ -717,10 +696,12 @@ now, our email looks as follows:
     - **show** - *Determines whether the Footer Mail Component will be visible (defaults to `true`).*
     - **show_copyright** - *Determines whether the Footer Mail Component copyright line will be visible (defaults
       to `true`).*
+    - **email** - *Email address of your business.*
     - **address** - *Street address of your business.*
     - **city** - *City of your business.*
     - **state** - *State of your business.*
     - **zip** - *Zip code of your business.*
+    - **country** - *Country of your business.*
     - **phone** - *Phone number of your business.*
 
 
