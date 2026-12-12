@@ -68,6 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Image component is as wide as the email when it has no `width`, or the new `image.width` config, instead of the size of its file, so classic Outlook no longer shows it unsized. `width` and `height` take whole numbers only.
 - The Image component keeps the proportions of its file in every client but classic Outlook, which uses `height` as given.
 - The Grid component takes 1 to 4 `columns`, and any other number is an error instead of leaving columns out without a word. Text in its `one`, `two`, `three` and `four` attributes is escaped, so use slots for HTML.
+- Text on the Hero component's background takes a color that is easy to read on it, such as the theme's `primary_text` on `primary`, instead of always the Layout's text color. On phones, its text fills the width of the screen, and `height` takes whole numbers only.
 
 ### Removed
 
@@ -110,6 +111,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Attributes such as `align` on a Grid column's slot replace the column's own, instead of being added a second time.
 - In classic Outlook, a font size set on the Grid component with `style` reaches its columns.
 - Long links and words in a Grid column break instead of running past its edge.
+- The Hero component's `background` takes an image address, as its docs showed, as well as a color, and classic Outlook shows the image too.
+- The Hero component escapes its `background` once, so `&` in an image address no longer breaks the image, and its `title` and `subtitle` show HTML as written instead of printing it. Use slots for HTML.
+- Attributes such as `id`, `class` and `style` on the Hero component reach its table, instead of being dropped.
+- Empty `title`, `subtitle` and `button` slots of the Hero component leave no space behind.
+- Long links and words in the Hero component break instead of running past the edge of the email.
 - Laravel's markdown emails and notifications, such as password reset and email verification, render with Laravel's own components again, instead of the ones from the package.
 - Buttons in Laravel's markdown emails have a background when using the package's theme.
 - Components used inside other components, such as the Button in the Hero, follow the copies an app has published.

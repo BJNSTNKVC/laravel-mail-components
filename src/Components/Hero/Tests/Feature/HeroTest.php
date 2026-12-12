@@ -43,7 +43,7 @@ class HeroTest extends TestCase
         $this->blade('<x-email::hero :background="$image" />', ['image' => $image])
             ->assertSee(sprintf('background="%s"', $image), false)
             ->assertSee('class="hero hero--image dark-keep"', false)
-            ->assertSee(sprintf("background-image: url('%s');", $image), false)
+            ->assertSee(sprintf('background-image: url(%s);', $image), false)
             ->assertDontSee('background-color: '.$image, false)
             ->assertDontSee('bgcolor="'.$image, false);
     }

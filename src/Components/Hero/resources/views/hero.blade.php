@@ -2,9 +2,15 @@
 @aware(['fontFamily' => config('mail_components.theme.font')])
 
 @php($behind = Theme::color(config('mail_components.layout.background')))
+@php($image = str_replace([' ', '"', "'", '(', ')'], ['%20', '%22', '%27', '%28', '%29'], $background))
 
 <table
-    @class(['hero', 'hero--image' => $heroImage, $dark => $dark])
+    {{ $attributes->merge([
+        'class' => trim('hero'.($heroImage ? ' hero--image' : '')." $dark"),
+        'style' => "width: 100%; table-layout: fixed; height: {$height}px; "
+            .($heroImage ? "background-image: url($image); background-position: center; background-size: cover; background-repeat: no-repeat;" : "background-color: $background;")
+            .' font-size: 16px;',
+    ]) }}
     role="presentation"
     width="100%"
     height="{{ $height }}"
@@ -13,10 +19,8 @@
     border="0"
     @if($heroImage)
         background="{{ $background }}"
-        style="width: 100%; table-layout: fixed; height: {{ $height }}px; background-image: url('{{ $background }}'); background-position: center; background-size: cover; font-size: 16px;"
-    @else
-        @if($background !== 'transparent') bgcolor="{{ Theme::hex($background) }}" @endif
-        style="width: 100%; table-layout: fixed; height: {{ $height }}px; background-color: {{ $background }}; font-size: 16px;"
+    @elseif($background !== 'transparent')
+        bgcolor="{{ Theme::hex($background) }}"
     @endif
 >
     <tr>
@@ -26,6 +30,7 @@
             height="{{ $height }}"
         >
             @if($heroImage)
+                {{-- Classic Outlook shows background images only in a shape, always as wide as the email. --}}
                 <!--[if mso]>
                 <v:rect
                     xmlns:v="urn:schemas-microsoft-com:vml"
@@ -65,32 +70,32 @@
             <x-mail-components::spacer />
 
             <table
-                class="hero__container"
+                class="{{ trim("hero__container $darkText") }}"
                 role="presentation"
                 width="75%"
                 cellpadding="0"
                 cellspacing="0"
                 border="0"
-                style="width: 75%;"
+                style="width: 75%;{{ $color ? " color: $color;" : '' }}"
             >
-                @isset($title)
+                @if(filled($title))
                     <tr>
                         <td
                             class="hero__title"
                             align="center"
-                            style="font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6;"
+                            style="padding: 0 16px; font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6; word-break: break-word;"
                         >
                             @if(is_string($title))
-                                <h1 style="margin: 0; font-size: 32px; font-weight: 700;">{!! $title !!}</h1>
+                                <h1 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.25;">{!! e($title, false) !!}</h1>
                             @else
-                                {!! $title !!}
+                                {{ $title }}
                             @endif
                         </td>
                     </tr>
-                @endisset
+                @endif
 
-                @isset($subtitle)
-                    @if($title)
+                @if(filled($subtitle))
+                    @if(filled($title))
                         <tr>
                             <td>
                                 <x-mail-components::spacer />
@@ -101,19 +106,19 @@
                         <td
                             class="hero__subtitle"
                             align="center"
-                            style="font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6;"
+                            style="padding: 0 16px; font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6; word-break: break-word;"
                         >
                             @if(is_string($subtitle))
-                                <p style="margin: 0;">{!! $subtitle !!}</p>
+                                <p style="margin: 0;">{!! e($subtitle, false) !!}</p>
                             @else
-                                {!! $subtitle !!}
+                                {{ $subtitle }}
                             @endif
                         </td>
                     </tr>
-                @endisset
+                @endif
 
-                @isset($button)
-                    @if($title || $subtitle)
+                @if(filled($button))
+                    @if(filled($title) || filled($subtitle))
                         <tr>
                             <td>
                                 <x-mail-components::spacer />
@@ -124,16 +129,19 @@
                         <td
                             class="hero__button"
                             align="center"
-                            style="font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6;"
+                            style="padding: 0 16px; font-family: {{ $fontFamily }}, sans-serif; line-height: 1.6;"
                         >
                             @if(is_string($button))
-                                <x-mail-components::button title="{!! $button !!}" url="{{ $buttonUrl }}" />
+                                <x-mail-components::button
+                                    :title="$button"
+                                    :url="$buttonUrl"
+                                />
                             @else
-                                {!! $button !!}
+                                {{ $button }}
                             @endif
                         </td>
                     </tr>
-                @endisset
+                @endif
             </table>
 
             <x-mail-components::spacer />
