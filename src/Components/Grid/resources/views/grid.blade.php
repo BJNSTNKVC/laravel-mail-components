@@ -1,8 +1,8 @@
 @use('Bjnstnkvc\MailComponents\Helpers\Theme')
 @aware(['fontFamily' => config('mail_components.theme.font')])
 
-@php($slots = array_slice([$one ?: $slot, $two, $three, $four], 0, max(1, (int) $columns)))
-@php($width = round(100 / count($slots), 2).'%')
+@php($cells = array_slice([$one->hasActualContent() ? $one : $slot, $two, $three, $four], 0, $columns))
+@php($width = round(100 / $columns, 2).'%')
 
 <table
     {{ $attributes->merge([
@@ -18,42 +18,35 @@
 >
     @if(Str::contains($spacing, 'top'))
         <tr>
-            <td>
+            <td
+                class="grid__space"
+                colspan="{{ $columns }}"
+            >
                 <x-mail-components::spacer />
             </td>
         </tr>
     @endif
     <tr>
-        <td align="center" valign="top">
-            <table
-                role="presentation"
-                width="100%"
-                cellpadding="0"
-                cellspacing="0"
-                border="0"
-                style="width: 100%; table-layout: fixed;"
+        @foreach($cells as $column)
+            <td
+                {{ $column->attributes->merge([
+                    'class' => 'grid__column',
+                    'style' => "width: $width; padding: 0 8px; font-family: $fontFamily, sans-serif; line-height: 1.6; word-break: break-word;",
+                    'width' => $width,
+                    'align' => 'center',
+                    'valign' => 'top',
+                ]) }}
             >
-                <tr>
-                    @foreach($slots as $column)
-                        <td
-                            {{ $column->attributes->merge([
-                                'class' => 'grid__column',
-                                'style' => "width: $width; padding: 0 8px; font-family: $fontFamily, sans-serif; line-height: 1.6;",
-                            ]) }}
-                            width="{{ $width }}"
-                            align="center"
-                            valign="top"
-                        >
-                            {{ $column }}
-                        </td>
-                    @endforeach
-                </tr>
-            </table>
-        </td>
+                {{ $column }}
+            </td>
+        @endforeach
     </tr>
     @if(Str::contains($spacing, 'bottom'))
         <tr>
-            <td>
+            <td
+                class="grid__space"
+                colspan="{{ $columns }}"
+            >
                 <x-mail-components::spacer />
             </td>
         </tr>

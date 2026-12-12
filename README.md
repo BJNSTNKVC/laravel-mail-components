@@ -287,55 +287,12 @@ See the [Content docs](src/Components/Content/docs/README.md) for everything it 
 
 #### Grid
 
-Grid component creates a boilerplate HTML structure suitable for any injected 'grid-like' content. It can create up to 4
-grid columns that are fully responsive.
-
-List of all properties Grid component accepts is as follows:
-
-| Property   | Description                                                  |
-|------------|--------------------------------------------------------------|
-| background | Grid Background color.                                       |
-| columns    | Number of Grid Columns (defaults to `1`).                    |
-| spacing    | Grid Grid spacing (options: `top`, `bottom`, `top, bottom`). |
-| one        | Grid Column first Slot.                                      |
-| two        | Grid Column second Slot.                                     |
-| three      | Grid Column third Slot.                                      |
-| four       | Grid Column fourth Slot.                                     |
-
-In order to render a Grid component with different number of columns, simply add `columns` property to the component
-followed by number of columns.
-
 ```blade
-<x-email::grid columns="2">
-    ...
-</x-email::grid>
+<x-email::grid columns="2" one="Lorem ipsum dolor sit amet." two="Consectetur adipiscing elit." />
 ```
 
-If your columns are containing simple text, you can pass them as a property as well using the following syntax:
-
-```blade
-<x-email::grid columns="2" one="Lorem ipsum dolor sit amet..." two="Lorem ipsum dolor sit amet..." />
-```
-
-![Grid Component content as a Property](docs/images/Grid%201.png)
-
-However, if you'd like to inject more complex HTML, use the
-standard [Blade Slot syntax](https://laravel.com/docs/9.x/blade#slots):
-
-```blade
-<x-email::grid columns="2">
-    <x-slot:one>
-        <h2>Column 1 Title</h2>
-        <p>Column 1 paragraph</p>
-    </x-slot>
-    <x-slot:two>
-        <h2>Column 2 Title</h2>
-        <p>Column 2 paragraph</p>
-    </x-slot>
-</x-email::grid>
-```
-
-![Grid Component content as a Slot](docs/images/Grid%202.png)
+Up to four columns side by side, from attributes or slots, which stack below each other on phones.
+See the [Grid docs](src/Components/Grid/docs/README.md) for everything it does.
 
 #### Hero
 
@@ -685,8 +642,7 @@ now, our email looks as follows:
 
 - **grid** - *Array containing Mail Components Grid settings.*
     - **background** - *Grid Component background color.*
-    - **spacing** - *Renders spacing between Grid and other components (
-      options: `none`, `top`, `bottom`, `top, bottom`).*
+    - **spacing** - *Space above and below the Grid's columns (options: `none`, `top`, `bottom`, `top, bottom`).*
 
 
 - **hero** - *Array containing Mail Components Hero settings.*

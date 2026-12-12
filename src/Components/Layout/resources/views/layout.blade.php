@@ -55,7 +55,7 @@
             }
 
             @media all and (max-width: 575px) {
-                .grid__column {
+                .grid__column, .grid__space {
                     display: block !important;
                     box-sizing: border-box !important;
                     width: 100% !important;
